@@ -1,0 +1,107 @@
+<template lang="pug">
+    .relative
+        input.input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :placeholder="placeholder" :value="value" :checked="value" @input="inputType != 'checkbox' ? $emit('change', $event.target.value) : ''" @change="inputType == 'checkbox' ? $emit('change', $event.target.checked) : ''")
+        i.isIcon(:class="icon" v-if="icon")
+</template>
+
+<script>
+export default {
+    name: 'ApInput',
+    model: {
+        prop: 'value',
+        event: 'change'
+    },
+    props: {
+        type: {
+            type: String,
+            default: 'default',
+            validator: (value) => {
+                return ['default', 'success', 'info', 'warning', 'danger', 'dismiss'].includes(value)
+            }
+        },
+        placeholder: {
+            type: String,
+            default: ''
+        },
+        inputType: {
+            type: String,
+            default: 'text'
+        },
+        value: {
+            default: ''
+        },
+        icon: {
+            type: String,
+            default: undefined
+        }
+    }
+}
+</script>
+
+<style lang="postcss" scoped>
+.input {
+    @apply text-sm text-black placeholder-gray-500 border border-gray-200 rounded-md py-2 pl-2 transition duration-200 focus:ring-1 focus:outline-none relative;
+}
+.input[type="text"], .input[type="password"], .input[type="email"], .input[type="number"] {
+    @apply w-full;
+}
+.input[type="checkbox"] {
+    @apply h-4 w-4 text-light-blue-600 rounded cursor-pointer focus:ring-light-blue-500 duration-300;
+    &:focus:not(:checked) {
+        @apply border-gray-400 !important;
+    }
+}
+.input.default {
+    @apply focus:border-light-blue-500 focus:ring-light-blue-500;
+}
+.input.success {
+    @apply focus:border-green-500 focus:ring-green-500;
+    &[type="checkbox"]:checked {
+        @apply bg-green-500;
+    }
+}
+.input.info {
+    @apply focus:border-blue-500 focus:ring-blue-500;
+    &[type="checkbox"]:checked {
+        @apply bg-blue-500;
+    }
+}
+.input.warning {
+    @apply focus:border-yellow-500 focus:ring-yellow-500;
+    &[type="checkbox"]:checked {
+        @apply bg-yellow-500;
+    }
+}
+.input.danger {
+    @apply focus:border-red-500 focus:ring-red-500;
+    &[type="checkbox"]:checked {
+        @apply bg-red-500;
+    }
+}
+.input.dismiss {
+    @apply focus:border-gray-500 focus:ring-gray-500;
+    &[type="checkbox"]:checked {
+        @apply bg-gray-500;
+    }
+}
+.input.hasIcon {
+    @apply pl-10;
+}
+.isIcon {
+    @apply absolute left-3 transform text-gray-400 top-1/2 -translate-y-1/2;
+}
+
+@media (prefers-color-scheme: dark) {
+    .input[type="text"], .input[type="password"], .input[type="email"], .input[type="number"] {
+        @apply bg-gray-700 text-gray-200 border-none focus:border focus:ring-2;
+    }
+    .input[type="checkbox"] {
+        &:not(:focus) {
+            @apply border-none;
+            &:not(:checked) {
+                @apply bg-gray-700;
+            }
+        }
+    }
+}
+</style>

@@ -1,0 +1,91 @@
+<template lang="pug">
+  div.app.p-5
+    h1.text-3xl.font-bold AppieDesignSystem Test Page
+    hr.my-2
+
+    h2.text-2xl.font-semibold.py-2 ap-button
+    ap-button.spacer-left(@click="showAlert('Default Button Clicked')") Default
+    ap-button.spacer-left(@click="showAlert('Success Button Clicked')" type="success") Success
+    ap-button.spacer-left(@click="showAlert('Info Button Clicked')" type="info") Info
+    ap-button.spacer-left(@click="showAlert('Warning Button Clicked')" type="warning") Warning
+    ap-button.spacer-left(@click="showAlert('Danger Button Clicked')" type="danger") Danger
+    ap-button.spacer-left(@click="showAlert('Dismiss Button Clicked')" type="dismiss") Dismiss
+
+    
+    h2.text-2xl.font-semibold.py-2 ap-input
+    p.pb-2 Input string: {{ inputString }}
+    ap-input.spacer-top(placeholder="Default" v-model="inputString")
+    ap-input.spacer-top(placeholder="Default with Icon" icon="far fa-search" v-model="inputString")
+    ap-input.spacer-top(type="success" placeholder="Success" v-model="inputString")
+    ap-input.spacer-top(type="success" placeholder="Success with Password inputType" inputType="password" v-model="inputString")
+    ap-input.spacer-top(type="info" placeholder="Info" v-model="inputString")
+    ap-input.spacer-top(type="warning" placeholder="Warning" v-model="inputString")
+    ap-input.spacer-top(type="danger" placeholder="Danger" v-model="inputString")
+    ap-input.spacer-top(type="dismiss" placeholder="Dismiss" v-model="inputString")
+    p.spacer-top Input string: {{ inputString2 }}
+    .flex.spacer-top
+      ap-input.spacer-left(type="default" v-model="inputString2" inputType="checkbox")
+      ap-input.spacer-left(type="success" v-model="inputString2" inputType="checkbox")
+      ap-input.spacer-left(type="info" v-model="inputString2" inputType="checkbox")
+      ap-input.spacer-left(type="warning" v-model="inputString2" inputType="checkbox")
+      ap-input.spacer-left(type="danger" v-model="inputString2" inputType="checkbox")
+
+      
+    h2.text-2xl.font-semibold.py-2 ap-alert
+    ap-alert.spacer-top Default alert
+    ap-alert.spacer-top(type="default" icon="fas fa-exclamation-triangle") Default alert with Icon
+    ap-alert.spacer-top(type="success" icon="fas fa-exclamation-triangle") Success alert with Icon
+    ap-alert.spacer-top(type="info" icon="fas fa-exclamation-triangle") Info alert with Icon
+    ap-alert.spacer-top(type="warning" icon="fas fa-exclamation-triangle") Warning alert with Icon
+    ap-alert.spacer-top(type="danger" icon="fas fa-exclamation-triangle") Danger alert with Icon
+    ap-alert.spacer-top(type="dismiss" icon="fas fa-exclamation-triangle") Dismiss alert with Icon
+
+
+</template>
+
+<script>
+export default {
+  name: 'App',
+  data () {
+    return {
+      inputString: 'Test',
+      inputString2: true
+    }
+  },
+  mounted() {
+    let polyfill = document.createElement('script')
+    polyfill.setAttribute('src', 'https://polyfill.appie.dev/polyfill.min.js')
+    document.head.appendChild(polyfill)
+  },
+  methods: {
+    showAlert(msg) {
+      alert(msg)
+    }
+  }
+}
+</script>
+
+<style lang="postcss">
+@import "https://use.typekit.net/lzi5ris.css"; /* proxima-soft */
+@import "https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@1.0/nanumsquare.css"; /* NanumSquare */
+@import "https://fontawesome.appie.dev/css/all.min.css"; /* fontawesome */
+
+* {
+  font-family: "proxima-soft", "NanumSquare";
+}
+
+.spacer-left + .spacer-left {
+  margin-left: 10px;
+}
+
+.spacer-top + .spacer-top {
+  margin-top: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: rgba(31, 41, 55);
+    color: white;
+  }
+}
+</style>

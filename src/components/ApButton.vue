@@ -1,0 +1,52 @@
+<template lang="pug">
+	button.button(:class="type", @click="$emit('click')")
+		slot
+</template>
+
+<script>
+export default {
+	name: 'ApButton',
+	props: {
+		type: {
+			type: String,
+			default: 'default',
+			validator: (value) => {
+				return ['default', 'success', 'info', 'warning', 'danger', 'dismiss'].includes(value)
+			}
+		}
+	}
+}
+</script>
+
+<style lang="postcss" scoped>
+:focus {outline:none;}
+::-moz-focus-inner {border:0;}
+
+.button {
+	@apply rounded-md text-sm font-medium px-4 py-2 transition;
+}
+.button.default {
+	@apply bg-light-blue-200 text-light-blue-600 hover:bg-light-blue-300 hover:text-light-blue-800;
+}
+.button.success {
+	@apply bg-green-200 text-green-600 hover:bg-green-300 hover:text-green-800;
+}
+.button.info {
+	@apply bg-blue-200 text-blue-600 hover:bg-blue-300 hover:text-blue-800;
+}
+.button.warning {
+	@apply bg-yellow-200 text-yellow-600 hover:bg-yellow-300 hover:text-yellow-800;
+}
+.button.danger {
+	@apply bg-red-200 text-red-600 hover:bg-red-300 hover:text-red-800;
+}
+.button.dismiss {
+	@apply bg-gray-100 text-gray-600 hover:bg-gray-200 hover:text-gray-800;
+}
+
+@media (prefers-color-scheme: dark) {
+	.button.dismiss {
+		@apply bg-gray-600 text-gray-200 hover:bg-gray-700 hover:text-gray-200;
+	}
+}
+</style>
