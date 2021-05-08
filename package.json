@@ -8,7 +8,7 @@
     "lint": "vue-cli-service lint",
     "build-bundle": "vue-cli-service build --target lib ./src/main.module.js"
   },
-  "main": "./dist/appiedesignsystem.common.js",
+  "main": "./dist/designsystem.common.js",
   "files": [
     "dist"
   ],
