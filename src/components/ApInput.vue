@@ -42,7 +42,7 @@ export default {
 .input {
     @apply text-sm text-black placeholder-gray-500 border border-gray-200 rounded-md py-2 pl-2 transition duration-200 focus:ring-1 focus:outline-none relative;
 }
-.input[type="text"], .input[type="password"], .input[type="email"], .input[type="number"] {
+.input:not([type="checkbox"]) {
     @apply w-full;
 }
 .input[type="checkbox"] {
@@ -92,7 +92,7 @@ export default {
 }
 
 @media (prefers-color-scheme: dark) {
-    .input[type="text"], .input[type="password"], .input[type="email"], .input[type="number"] {
+    .input:not([type="checkbox"]) {
         @apply bg-gray-700 text-gray-200 border-none focus:border focus:ring-2;
     }
     .input[type="checkbox"] {

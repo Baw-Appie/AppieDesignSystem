@@ -1,7 +1,7 @@
 <template lang="pug">
     .rounded-lg.px-5.py-3.my-3.background(:class="type")
         .flex.items-center.text(:class="type")
-            i.text-2xl.icon(v-if="icon" :class="icon+' mr-3'")
+            i.text-2xl.icon(v-if="icon" :class="icon+' mx-3'")
             p
                 slot
                 
