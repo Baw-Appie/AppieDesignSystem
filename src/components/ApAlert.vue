@@ -1,7 +1,7 @@
 <template lang="pug">
-    .rounded-lg.px-5.py-3.my-3.background(:class="type")
-        .flex.items-center.text(:class="type")
-            i.text-2xl.icon(v-if="icon" :class="icon+' mx-3'")
+    .background(:class="type")
+        .text(:class="type")
+            i.icon(v-if="icon" :class="icon+' mr-3'")
             p
                 slot
                 
@@ -27,6 +27,15 @@ export default {
 </script>
 
 <style lang="postcss" scoped>
+.background {
+    @apply rounded-lg py-3 px-5 my-3;
+}
+.text {
+    @apply flex items-center;
+}
+.icon {
+    @apply text-2xl;
+}
 
 .default {
     &.background { @apply bg-light-blue-500; }
