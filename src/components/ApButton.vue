@@ -46,22 +46,10 @@ export default {
 
 @media (prefers-color-scheme: dark) {
 	.button.default {
-		@apply bg-light-blue-300 text-light-blue-800 hover:bg-light-blue-500 hover:text-light-blue-900;
-	}
-	.button.success {
-		@apply bg-green-300 text-green-800 hover:bg-green-500 hover:text-green-900;
-	}
-	.button.info {
-		@apply bg-blue-300 text-blue-800 hover:bg-blue-500 hover:text-blue-900;
-	}
-	.button.warning {
-		@apply bg-yellow-300 text-yellow-800 hover:bg-yellow-500 hover:text-yellow-900;
-	}
-	.button.danger {
-		@apply bg-red-300 text-red-800 hover:bg-red-500 hover:text-red-900;
+		@apply bg-white text-gray-800 hover:bg-gray-700 hover:text-gray-100 !important;
 	}
 	.button.dismiss {
-		@apply bg-gray-900 text-gray-200 hover:bg-gray-700 hover:text-gray-200;
+		@apply bg-gray-700 text-gray-300 hover:bg-gray-600 hover:text-gray-200 !important;
 	}
 }
 </style>
