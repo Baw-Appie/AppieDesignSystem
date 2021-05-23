@@ -1,6 +1,8 @@
 <template lang="pug">
-	button.button(:class="type", @click="$emit('click')")
-		slot
+	button.button(:class="type", @click="$emit('click')" :disabled="disabled" :data-loading="isLoading")
+		.flex.items-center
+			i.fas.fa-circle-notch.fa-spin.loadingIcon
+			slot
 </template>
 
 <script>
@@ -13,6 +15,14 @@ export default {
 			validator: (value) => {
 				return ['default', 'success', 'info', 'warning', 'danger', 'dismiss'].includes(value)
 			}
+		},
+		disabled: {
+			type: Boolean,
+			default: false
+		},
+		isLoading: {
+			type: Boolean,
+			default: false
 		}
 	}
 }
@@ -23,7 +33,17 @@ export default {
 ::-moz-focus-inner {border:0;}
 
 .button {
-	@apply rounded-md text-sm font-medium px-4 py-2 transition;
+	@apply rounded-md text-sm font-medium px-4 py-2 transition duration-300;
+
+	& .loadingIcon {
+		@apply transition-all;
+		width: 0px;
+		overflow: hidden;
+	}
+	&[data-loading] .loadingIcon {
+		@apply mr-2;
+		width: auto;
+	}
 }
 .button.default {
 	@apply bg-light-blue-200 text-light-blue-600 hover:bg-light-blue-300 hover:text-light-blue-800;
@@ -44,9 +64,15 @@ export default {
 	@apply bg-gray-100 text-gray-600 hover:bg-gray-200 hover:text-gray-800;
 }
 
+
+.button[disabled] {
+	@apply bg-opacity-50 !important;
+}
+
+
 @media (prefers-color-scheme: dark) {
 	.button.default {
-		@apply bg-blue-500 text-white hover:bg-blue-700 hover:text-white !important;
+		@apply bg-light-blue-500 text-white hover:bg-light-blue-700 hover:text-white !important;
 	}
 	.button.success {
 		@apply bg-green-500 text-white hover:bg-green-700 hover:text-white !important;
@@ -62,6 +88,11 @@ export default {
 	}
 	.button.dismiss {
 		@apply bg-gray-700 text-gray-300 hover:bg-gray-600 hover:text-gray-200 !important;
+	}
+
+	
+	.button[disabled] {
+		@apply bg-opacity-50 !important;
 	}
 }
 </style>

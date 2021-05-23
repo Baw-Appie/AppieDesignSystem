@@ -10,6 +10,7 @@
     ap-button.spacer-left(@click="showAlert('Warning Button Clicked')" type="warning") Warning
     ap-button.spacer-left(@click="showAlert('Danger Button Clicked')" type="danger") Danger
     ap-button.spacer-left(@click="showAlert('Dismiss Button Clicked')" type="dismiss") Dismiss
+    ap-button.spacer-left(@click="setLoading" :disabled="isLoading" :isLoading="isLoading") Disabled
 
     
     h2.text-2xl.font-semibold.py-2 ap-input
@@ -56,6 +57,8 @@ export default {
   name: 'App',
   data () {
     return {
+      isLoading: false,
+
       inputString: 'Test',
       inputString2: true,
       inputString3: '',
@@ -69,6 +72,10 @@ export default {
   methods: {
     showAlert(msg) {
       alert(msg)
+    },
+    setLoading() {
+      this.isLoading = true
+      setTimeout(() => this.isLoading = false, 1000)
     }
   }
 }
