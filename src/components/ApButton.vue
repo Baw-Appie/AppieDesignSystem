@@ -1,6 +1,6 @@
 <template lang="pug">
 	button.button(:class="type", @click="$emit('click')" :disabled="disabled" :data-loading="isLoading")
-		.flex.items-center
+		.flex-center
 			i.fas.fa-circle-notch.fa-spin.loadingIcon
 			slot
 </template>
@@ -32,8 +32,20 @@ export default {
 :focus {outline:none;}
 ::-moz-focus-inner {border:0;}
 
+.flex-center {
+	@apply flex items-center justify-center;
+}
+
 .button {
 	@apply rounded-md text-sm font-medium px-4 py-2 transition duration-300;
+
+	&:not([data-loading]) i:not(.loadingIcon) {
+		@apply mr-2;
+	}
+	&[data-loading] i:not(.loadingIcon) {
+		width: 0px;
+		overflow: hidden;
+	}
 
 	& .loadingIcon {
 		@apply transition-all;
@@ -72,7 +84,7 @@ export default {
 
 @media (prefers-color-scheme: dark) {
 	.button.default {
-		@apply bg-light-blue-500 text-white hover:bg-light-blue-700 hover:text-white !important;
+		@apply bg-blue-500 text-white hover:bg-blue-700 hover:text-white !important;
 	}
 	.button.success {
 		@apply bg-green-500 text-white hover:bg-green-700 hover:text-white !important;

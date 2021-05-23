@@ -11,6 +11,9 @@
     ap-button.spacer-left(@click="showAlert('Danger Button Clicked')" type="danger") Danger
     ap-button.spacer-left(@click="showAlert('Dismiss Button Clicked')" type="dismiss") Dismiss
     ap-button.spacer-left(@click="setLoading" :disabled="isLoading" :isLoading="isLoading") Disabled
+    ap-button.w-full.mt-2(@click="setLoading" :disabled="isLoading" :isLoading="isLoading")
+      i.fas.fa-plus
+      | Button with Icon
 
     
     h2.text-2xl.font-semibold.py-2 ap-input
