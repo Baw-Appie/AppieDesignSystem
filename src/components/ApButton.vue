@@ -1,8 +1,8 @@
 <template lang="pug">
 	button.button(:class="type", @click="$emit('click')" :disabled="disabled" :data-loading="isLoading")
-		.flex-center
-			i.fas.fa-circle-notch.fa-spin.loadingIcon
-			slot
+		.loadingIcon
+			i.fas.fa-circle-notch.fa-spin
+		slot
 </template>
 
 <script>
@@ -37,24 +37,19 @@ export default {
 }
 
 .button {
-	@apply rounded-md text-sm font-medium px-4 py-2 transition duration-300;
-
-	&:not([data-loading]) i:not(.loadingIcon) {
+	@apply rounded-md text-sm font-medium px-4 py-2 transition-all relative ease-in;
+	& i:not(.loadingIcon) {
 		@apply mr-2;
 	}
-	&[data-loading] i:not(.loadingIcon) {
-		width: 0px;
-		overflow: hidden;
+	
+	& > .loadingIcon {
+		@apply opacity-0 z-0 transition-all ease-in absolute left-3;
 	}
-
-	& .loadingIcon {
-		@apply transition-all;
-		width: 0px;
-		overflow: hidden;
-	}
-	&[data-loading] .loadingIcon {
-		@apply mr-2;
-		width: auto;
+	&[data-loading] {
+		@apply pl-8 !important;
+		& > .loadingIcon {
+			@apply opacity-100 z-auto;
+		}
 	}
 }
 .button.default {
