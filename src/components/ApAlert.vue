@@ -31,7 +31,7 @@ export default {
     @apply rounded-lg py-3 px-5 my-3;
 }
 .text {
-    @apply flex items-center;
+    @apply flex items-center h-full;
 }
 .icon {
     @apply text-2xl;

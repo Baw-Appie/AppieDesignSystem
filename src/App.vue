@@ -32,14 +32,22 @@
 
       
     h2.text-2xl.font-semibold.py-2 ap-alert
-    ap-alert.spacer-top Default alert
-    ap-alert.spacer-top(type="default" icon="fas fa-exclamation-triangle") Default alert with Icon
-    ap-alert.spacer-top(type="success" icon="fas fa-exclamation-triangle") Success alert with Icon
-    ap-alert.spacer-top(type="info" icon="fas fa-exclamation-triangle") Info alert with Icon
-    ap-alert.spacer-top(type="warning" icon="fas fa-exclamation-triangle") Warning alert with Icon
-    ap-alert.spacer-top(type="danger" icon="fas fa-exclamation-triangle") Danger alert with Icon
-    ap-alert.spacer-top(type="dismiss" icon="fas fa-exclamation-triangle") Dismiss alert with Icon
+    .grid.grid-cols-4.gap-2
+      ap-alert Default alert
+      ap-alert(type="default" icon="fas fa-exclamation-triangle") Default alert with Icon
+      ap-alert(type="success" icon="fas fa-exclamation-triangle") Success alert with Icon
+      ap-alert(type="info" icon="fas fa-exclamation-triangle") Info alert with Icon
+      ap-alert(type="warning" icon="fas fa-exclamation-triangle") Warning alert with Icon
+      ap-alert(type="danger" icon="fas fa-exclamation-triangle") Danger alert with Icon
+      ap-alert(type="dismiss" icon="fas fa-exclamation-triangle") Dismiss alert with Icon
 
+      
+    h2.text-2xl.font-semibold.py-2 ap-select
+    p.pb-2 Input select: {{ inputString3 }}
+    ap-select(:options='{ "카드": "신용/체크 카드", "가상계좌": "가상계좌", "문화상품권": "문화상품권" }' icon="https://pay.stella-it.com/payMethod/" :iconReverse="true" v-model='inputString3' placeholder='결제수단을 선택해주세요.')
+
+
+    .h-64
 
 </template>
 
@@ -49,7 +57,8 @@ export default {
   data () {
     return {
       inputString: 'Test',
-      inputString2: true
+      inputString2: true,
+      inputString3: '',
     }
   },
   mounted() {
