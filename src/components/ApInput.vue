@@ -50,6 +50,9 @@ export default {
     &:focus:not(:checked) {
         @apply border-gray-400 !important;
     }
+    &:not(:checked) {
+        @apply bg-gray-200 !important;
+    }
 }
 .input.default {
     @apply focus:border-light-blue-500 focus:ring-light-blue-500;
