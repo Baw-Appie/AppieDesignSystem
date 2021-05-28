@@ -88,7 +88,7 @@ export default {
     @apply absolute right-3 transform w-3 h-3 top-1/2 -translate-y-1/2;
 }
 .popup {
-    @apply absolute shadow-2xl rounded-lg w-full p-2;
+    @apply absolute shadow-2xl rounded-lg w-full p-2 bg-white;
 }
 .itemStyle {
     @apply px-3 py-2 cursor-pointer rounded-lg text-sm transition hover:bg-gray-200;
@@ -126,7 +126,7 @@ export default {
     }
     
     .itemStyle {
-        @apply hover:bg-gray-700;
+        @apply hover:bg-gray-700 !important;
     }
 
     .popup {
