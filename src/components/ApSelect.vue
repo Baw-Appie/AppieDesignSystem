@@ -89,9 +89,13 @@ export default {
 }
 .popup {
     @apply absolute shadow-2xl rounded-lg w-full p-2 bg-white;
+    @supports (backdrop-filter: blur(24px)) {
+      backdrop-filter: blur(24px);
+      --tw-bg-opacity: 0.5;
+    }
 }
 .itemStyle {
-    @apply px-3 py-2 cursor-pointer rounded-lg text-sm transition hover:bg-gray-200;
+    @apply px-3 py-2 cursor-pointer rounded-lg text-sm transition hover:bg-gray-400;
 }
 .iconStyle {
     @apply w-5 h-5 mr-2;
@@ -119,18 +123,22 @@ export default {
 
 @media (prefers-color-scheme: dark) {
     .input {
-        @apply bg-gray-700 text-gray-200 border-none;
+        @apply bg-gray-900 text-gray-200 border-none;
         &.focus {
             @apply border ring-2;
         }
     }
     
     .itemStyle {
-        @apply hover:bg-gray-700 !important;
+      @apply hover:bg-black !important;
     }
 
     .popup {
       @apply bg-gray-800;
+      @supports (backdrop-filter: blur(24px)) {
+        backdrop-filter: blur(24px);
+        --tw-bg-opacity: 0.5;
+      }
     }
 }
 </style>
