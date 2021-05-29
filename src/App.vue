@@ -25,7 +25,7 @@
     ap-input.spacer-top(type="info" placeholder="Info" v-model="inputString")
     ap-input.spacer-top(type="warning" placeholder="Warning" v-model="inputString")
     ap-input.spacer-top(type="danger" placeholder="Danger" v-model="inputString")
-    ap-input.spacer-top(type="dismiss" placeholder="Dismiss" v-model="inputString" @keypress="onlyNumber" @input="showAlert($event.target.value)")
+    ap-input.spacer-top(type="dismiss" placeholder="Dismiss" v-model="inputString" @keypress="onlyNumber" @input="showAlert($event.target.value)" :disabled="true")
     p.spacer-top Input string: {{ inputString2 }}
     .flex.spacer-top
       ap-input.spacer-left(type="default" v-model="inputString2" inputType="checkbox")

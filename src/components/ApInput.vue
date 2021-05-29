@@ -1,6 +1,6 @@
 <template lang="pug">
     .relative
-        input.input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :placeholder="placeholder" :value="value" :checked="value" @input="inputType != 'checkbox' ? $emit('change', $event.target.value) : ''; $emit('input', $event)" @change="inputType == 'checkbox' ? $emit('change', $event.target.checked) : ''" @keypress="$emit('keypress', $event)" ref="inputRef")
+        input.input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :placeholder="placeholder" :value="value" :checked="value" @input="inputType != 'checkbox' ? $emit('change', $event.target.value) : ''; $emit('input', $event)" @change="inputType == 'checkbox' ? $emit('change', $event.target.checked) : ''" @keypress="$emit('keypress', $event)" ref="inputRef" :disabled="disabled")
         i.isIcon(:class="icon" v-if="icon")
 </template>
 
@@ -33,6 +33,10 @@ export default {
         icon: {
             type: String,
             default: undefined
+        },
+        disabled: {
+            type: Boolean,
+            default: false
         }
     },
     methods: {
@@ -47,6 +51,9 @@ export default {
 .input {
     @apply text-sm text-black placeholder-gray-500 border border-gray-200 rounded-md py-2 pl-2 transition duration-200 focus:ring-1 focus:outline-none relative;
 }
+.input[disabled] {
+    @apply bg-opacity-50 !important;
+}
 .input:not([type="checkbox"]) {
     @apply w-full;
 }
@@ -56,7 +63,7 @@ export default {
         @apply border-gray-400 !important;
     }
     &:not(:checked) {
-        @apply bg-gray-200 !important;
+        @apply bg-gray-200;
     }
 }
 .input.default {
