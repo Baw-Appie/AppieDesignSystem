@@ -108,7 +108,9 @@ export default {
 
 @media (prefers-color-scheme: dark) {
     .input:not([type="checkbox"]) {
-        @apply bg-gray-900 text-gray-200 border-none focus:border focus:ring-2;
+        @apply text-gray-200 border-none focus:border focus:ring-2;
+        --tw-bg-opacity: 1;
+        background-color: rgba(24, 33, 54, var(--tw-bg-opacity))
     }
     .input[type="checkbox"] {
         &:not(:focus) {

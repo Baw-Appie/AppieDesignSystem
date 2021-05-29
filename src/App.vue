@@ -115,7 +115,8 @@ export default {
 
 @media (prefers-color-scheme: dark) {
   body {
-    background-color: black;
+    @apply bg-gray-900;
+    /* background-color: black; */
     color: white;
   }
 }
