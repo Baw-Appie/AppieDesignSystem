@@ -25,7 +25,7 @@
     ap-input.spacer-top(type="info" placeholder="Info" v-model="inputString")
     ap-input.spacer-top(type="warning" placeholder="Warning" v-model="inputString")
     ap-input.spacer-top(type="danger" placeholder="Danger" v-model="inputString")
-    ap-input.spacer-top(type="dismiss" placeholder="Dismiss" v-model="inputString")
+    ap-input.spacer-top(type="dismiss" placeholder="Dismiss" v-model="inputString" @keypress="onlyNumber" @input="showAlert($event.target.value)")
     p.spacer-top Input string: {{ inputString2 }}
     .flex.spacer-top
       ap-input.spacer-left(type="default" v-model="inputString2" inputType="checkbox")
@@ -79,7 +79,18 @@ export default {
     setLoading() {
       this.isLoading = true
       setTimeout(() => this.isLoading = false, 1000)
-    }
+    },
+    
+    onlyNumber (evt) {
+      evt = (evt) ? evt : window.event
+      var charCode = (evt.which) ? evt.which : evt.keyCode
+      if ((charCode > 31 && (charCode < 48 || charCode > 57)) && charCode !== 46) {
+          evt.preventDefault()
+      } else {
+          return true;
+      }
+    },
+
   }
 }
 </script>

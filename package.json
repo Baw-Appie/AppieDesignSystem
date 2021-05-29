@@ -1,6 +1,6 @@
 {
   "name": "@baw-appie/designsystem",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "private": false,
   "scripts": {
     "serve": "vue-cli-service serve",
@@ -16,15 +16,15 @@
     "registry": "https://gitlab+deploy-token-451259:aPTUxJfmEzGP8fz7ksy3@gitlab.com/api/v4/projects/26497505/packages/npm/"
   },
   "dependencies": {
-    "@tailwindcss/forms": "^0.3.2",
     "core-js": "^3.6.5",
-    "pug": "^3.0.2",
-    "pug-plain-loader": "^1.1.0",
     "v-click-outside": "^3.1.2",
     "vue": "^2.6.11",
     "vue-loader": "^15.9.6"
   },
   "devDependencies": {
+    "pug": "^3.0.2",
+    "pug-plain-loader": "^1.1.0",
+    "@tailwindcss/forms": "^0.3.2",
     "@vue/cli-plugin-babel": "~4.5.0",
     "@vue/cli-plugin-eslint": "~4.5.0",
     "@vue/cli-service": "~4.5.0",
