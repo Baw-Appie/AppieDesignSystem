@@ -1,6 +1,6 @@
 <template lang="pug">
     .relative
-        input.input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :placeholder="placeholder" :value="value" :checked="value" @input="inputType != 'checkbox' ? $emit('change', $event.target.value) : ''; $emit('input', $event)" @change="inputType == 'checkbox' ? $emit('change', $event.target.checked) : ''" @keypress="$emit('keypress', $event)")
+        input.input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :placeholder="placeholder" :value="value" :checked="value" @input="inputType != 'checkbox' ? $emit('change', $event.target.value) : ''; $emit('input', $event)" @change="inputType == 'checkbox' ? $emit('change', $event.target.checked) : ''" @keypress="$emit('keypress', $event)" ref="inputRef")
         i.isIcon(:class="icon" v-if="icon")
 </template>
 
@@ -33,6 +33,11 @@ export default {
         icon: {
             type: String,
             default: undefined
+        }
+    },
+    methods: {
+        focus() {
+            this.$refs['inputRef'].focus()
         }
     }
 }
