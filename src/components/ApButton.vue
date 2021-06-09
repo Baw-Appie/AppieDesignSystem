@@ -1,5 +1,5 @@
 <template lang="pug">
-	button.button(:class="type", @click="$emit('click')" :disabled="disabled" :data-loading="isLoading")
+	button.button(:type="buttonType" :class="type" @click="$emit('click')" :disabled="disabled" :data-loading="isLoading")
 		.loadingIcon
 			.loader
 		slot
@@ -14,6 +14,13 @@ export default {
 			default: 'default',
 			validator: (value) => {
 				return ['default', 'success', 'info', 'warning', 'danger', 'dismiss'].includes(value)
+			}
+		},
+		buttonType: {
+			type: String,
+			default: 'submit',
+			validator: (value) => {
+				return ['submit', 'button', 'reset'].includes(value)
 			}
 		},
 		disabled: {
