@@ -39,7 +39,6 @@ export default {
             default: false
         },
         tabindex: {
-            type: Number,
             default: undefined
         }
     },
