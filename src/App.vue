@@ -52,6 +52,11 @@
     ap-select(:options='{ "카드": "신용/체크 카드", "가상계좌": "가상계좌", "문화상품권": "문화상품권" }' icon="https://pay.stella-it.com/payMethod/" :iconReverse="true" v-model='inputString3' placeholder='결제수단을 선택해주세요.')
     img(src="https://i.picsum.photos/id/193/200/300.jpg?hmac=b5ZG1TfdndbrnQ8UJbIu-ykB2PRWv0QpHwehH0pqMgE")
 
+    h2.text-2xl.font-semibold.py-2 ap-tabs & ap-tabs-item
+    ap-tabs(@label-selected="selectHandler")
+      ap-tabs-item(v-for="(item, index) in items" :label="item.label" :value="item.value" :key="item.value + index")
+        p Selected Tab label: {{ item.label }} / Tab value: {{ item.value }}
+
 
     .h-64
 
@@ -60,21 +65,29 @@
 <script>
 export default {
   name: 'App',
-  data () {
-    return {
-      isLoading: false,
+  data: () => ({
+    isLoading: false,
 
-      inputString: 'Test',
-      inputString2: true,
-      inputString3: '',
-    }
-  },
+    inputString: 'Test',
+    inputString2: true,
+    inputString3: '',
+
+    items: [
+      { label: 'hongfarm', value: 'winstar0070' },
+      { label: 'Baw_Appie', value: 'pp121324' },
+      { label: 'LDM', value: 'umanle SRL' },
+    ],
+  }),
   mounted() {
     let polyfill = document.createElement('script')
     polyfill.setAttribute('src', 'https://polyfill.appie.dev/polyfill.min.js')
     document.head.appendChild(polyfill)
   },
   methods: {
+    selectHandler(selected) {
+      console.log("Selected value: "+selected.value)
+    },
+
     showAlert(msg) {
       alert(msg)
     },
@@ -116,8 +129,7 @@ export default {
 
 @media (prefers-color-scheme: dark) {
   body {
-    @apply bg-gray-900;
-    /* background-color: black; */
+    @apply bg-black;
     color: white;
   }
 }

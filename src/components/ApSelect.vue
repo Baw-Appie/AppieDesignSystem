@@ -1,5 +1,5 @@
 <template lang="pug">
-  .relative(v-click-outside='clickedOutside')
+  .mainBlock(v-click-outside='clickedOutside')
 
     .input(@click='showOptions = !showOptions' :class="showOptions ? 'focus' : ''")
       .flex-center
@@ -16,7 +16,7 @@
           .flex-center
             template(v-if="icon")
               img.iconStyle(:src="icon+index+'.svg'" :class="iconReverse ? 'iconReverse' : ''")
-            | {{ item }}
+            | {{ item || "&nbsp;" }}
 </template>
 
 <script>
@@ -78,8 +78,8 @@ export default {
 </script>
 
 <style lang="postcss" scoped>
-.relative {
-    @apply relative;
+.mainBlock {
+    @apply relative select-none;
 }
 .flex-center {
     @apply flex items-center;

@@ -4,12 +4,16 @@ import ApButton from './components/ApButton.vue'
 import ApInput from './components/ApInput.vue'
 import ApAlert from './components/ApAlert.vue'
 import ApSelect from './components/ApSelect.vue'
+import ApTabsItem from './components/ApTabsItem.vue'
+import ApTabs from './components/ApTabs.vue'
 
 const components = [
     ApButton,
     ApInput,
     ApAlert,
-    ApSelect
+    ApSelect,
+    ApTabsItem,
+    ApTabs
 ]
 
 export const Plugin = {
@@ -26,5 +30,7 @@ export default {
     ApButton,
     ApInput,
     ApAlert,
-    ApSelect
+    ApSelect,
+    ApTabsItem,
+    ApTabs
 };
