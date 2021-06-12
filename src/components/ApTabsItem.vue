@@ -10,6 +10,7 @@ export default {
     label: [String, Number],
     value: [String, Number],
     active: Boolean,
+    hidden: Boolean,
     icon: Object,
   },
   data: () => ({
@@ -25,6 +26,10 @@ export default {
       this._group.appendTabs(false)
     },
     value() {
+      this._group.appendTabs(false)
+    },
+    hidden() {
+        console.log("UPDATED HIDDEN")
       this._group.appendTabs(false)
     },
   },

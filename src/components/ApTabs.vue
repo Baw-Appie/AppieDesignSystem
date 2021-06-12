@@ -2,7 +2,7 @@
     div
         .tab-container
             .item-wrapper(v-for="(item, index) in titles" :key="item.value + index" @click="select(item)" :class="{ disabled }")
-                .tab-item(:class="{ active: isSelected(item.value) }")
+                .tab-item(:class="{ active: isSelected(item.value) }" v-if="!item.hidden")
                     component(:is="item.icon" v-show="item.icon" class="icon")
                     div {{ item.label }}
         slot
@@ -28,10 +28,10 @@ export default {
       this.titles = this.$children
         .filter(item => item.$options.name === 'ApTabsItem')
         .map(item => {
-          const { label, value, active, icon } = item
-          return { label, value, active, icon }
+          const { label, value, active, icon, hidden } = item
+          return { label, value, active, icon, hidden }
         })
-      const activeTab = this.titles.find(item => item.active)
+      const activeTab = this.titles.find(item => this.selected == item.value)
       if (activeTab) {
         this.select(activeTab, defaultSetting)
         return
@@ -107,9 +107,14 @@ export default {
     .tab-container {
         border-bottom: 1px solid #333;
     }
-    .tab-item.active {
-        @apply text-white;
-        &:after {
+    .tab-item {
+        &:not(.active):hover {
+            @apply text-gray-300;
+        }
+        &.active {
+            @apply text-white;
+        }
+        &.active:after {
             @apply bg-white;
         }
     }

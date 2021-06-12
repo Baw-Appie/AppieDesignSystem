@@ -53,9 +53,12 @@
     img(src="https://i.picsum.photos/id/193/200/300.jpg?hmac=b5ZG1TfdndbrnQ8UJbIu-ykB2PRWv0QpHwehH0pqMgE")
 
     h2.text-2xl.font-semibold.py-2 ap-tabs & ap-tabs-item
+    ap-button.mt-2(@click="setLoading" :disabled="isLoading" :isLoading="isLoading") Loading
     ap-tabs(@label-selected="selectHandler")
       ap-tabs-item(v-for="(item, index) in items" :label="item.label" :value="item.value" :key="item.value + index")
         p Selected Tab label: {{ item.label }} / Tab value: {{ item.value }}
+      ap-tabs-item(label="Loading" value="loading..." :hidden="isLoading")
+        p I'm loading...
 
 
     .h-64
