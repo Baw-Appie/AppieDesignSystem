@@ -84,10 +84,10 @@ export default {
     line-height: 18px;
     margin-bottom: -1px;
     &:after {
+        @apply absolute left-0 w-full transform scale-x-75 bg-transparent transition;
         content: '';
         bottom: -1px;
-        height: 2px;
-        @apply left-0 absolute w-full transform scale-x-75 bg-transparent transition;
+        height: 3px;
     }
     & .icon {
         width: .14rem;
