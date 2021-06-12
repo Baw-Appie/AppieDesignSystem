@@ -4,7 +4,7 @@
             .item-wrapper(v-for="(item, index) in titles" :key="item.value + index" @click="select(item)" :class="{ disabled }")
                 .tab-item(:class="{ active: isSelected(item.value) }" v-if="!item.hidden")
                     component(:is="item.icon" v-show="item.icon" class="icon")
-                    div {{ item.label }}
+                    .tab-item-label {{ item.label }}
         slot
 </template>
 
@@ -62,8 +62,13 @@ export default {
 
 <style lang="postcss" scoped>
 .tab-container {
-    @apply flex;
+    @apply flex overflow-x-scroll overflow-y-hidden;
     border-bottom: 1px solid #eaeaea;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.tab-container::-webkit-scrollbar {
+    display: none;
 }
 .item-wrapper {
     @apply cursor-pointer;
@@ -98,6 +103,9 @@ export default {
             @apply bg-black scale-x-100;
         }
     }
+}
+.tab-item-label {
+    @apply whitespace-nowrap;
 }
 .disabled {
     @apply cursor-not-allowed;

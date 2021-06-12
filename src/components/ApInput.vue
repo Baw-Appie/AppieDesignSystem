@@ -53,6 +53,9 @@ export default {
 </script>
 
 <style lang="postcss" scoped>
+textarea.input {
+    @apply h-full;
+}
 .input {
     @apply text-sm text-black placeholder-gray-500 border border-gray-200 rounded-md py-2 pl-2 transition duration-200 focus:ring-1 focus:outline-none relative;
 }
