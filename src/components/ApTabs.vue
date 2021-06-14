@@ -1,8 +1,8 @@
 <template lang="pug">
     div
         .tab-container
-            .item-wrapper(v-for="(item, index) in titles" :key="item.value + index" @click="select(item)" :class="{ disabled }")
-                .tab-item(:class="{ active: isSelected(item.value) }" v-if="!item.hidden")
+            .item-wrapper(v-for="(item, index) in titles" :key="item.value + index" @click="select(item)" :class="{ disabled }" v-if="!item.hidden")
+                .tab-item(:class="{ active: isSelected(item.value) }")
                     component(:is="item.icon" v-show="item.icon" class="icon")
                     .tab-item-label {{ item.label }}
         slot

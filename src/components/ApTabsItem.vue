@@ -29,7 +29,6 @@ export default {
       this._group.appendTabs(false)
     },
     hidden() {
-        console.log("UPDATED HIDDEN")
       this._group.appendTabs(false)
     },
   },
