@@ -125,7 +125,7 @@ export default {
     .input {
         @apply text-gray-200 border-none;
         --tw-bg-opacity: 1;
-        background-color: rgba(24, 33, 54, var(--tw-bg-opacity))
+        background-color: rgba(24, 33, 54, var(--tw-bg-opacity));
         &.focus {
             @apply border ring-2;
         }
