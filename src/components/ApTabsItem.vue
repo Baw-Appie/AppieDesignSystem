@@ -1,5 +1,5 @@
 <template lang="pug">
-    .tab-content(v-show="isActive")
+    .tab-content(v-if="isActive")
         slot
 </template>
 
