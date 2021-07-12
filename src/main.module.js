@@ -1,19 +1,23 @@
 import vClickOutside from "v-click-outside"
 
 import ApButton from './components/ApButton.vue'
+import ApBigButton from './components/ApBigButton.vue'
 import ApInput from './components/ApInput.vue'
 import ApAlert from './components/ApAlert.vue'
 import ApSelect from './components/ApSelect.vue'
 import ApTabsItem from './components/ApTabsItem.vue'
 import ApTabs from './components/ApTabs.vue'
+import ApTable from './components/ApTable.vue'
 
 const components = [
     ApButton,
+    ApBigButton,
     ApInput,
     ApAlert,
     ApSelect,
     ApTabsItem,
-    ApTabs
+    ApTabs,
+    ApTable
 ]
 
 export const Plugin = {
@@ -28,9 +32,11 @@ export const Plugin = {
 export default {
     Plugin,
     ApButton,
+    ApBigButton,
     ApInput,
     ApAlert,
     ApSelect,
     ApTabsItem,
-    ApTabs
+    ApTabs,
+    ApTable
 };

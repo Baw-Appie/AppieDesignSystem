@@ -52,13 +52,6 @@ export default {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
-/* 
-@media (prefers-color-scheme: dark) {
-  .loader {
-    border: 2px solid #777;
-    border-top: 2px solid white;
-  }
-} */
 
 .flex-center {
 	@apply flex items-center justify-center;

@@ -1,11 +1,12 @@
 <template lang="pug">
     div
-        .tab-container
-            .item-wrapper(v-for="(item, index) in titles" :key="item.value + index" @click="select(item)" :class="{ disabled }" v-if="!item.hidden")
-                .tab-item(:class="{ active: isSelected(item.value) }")
-                    component(:is="item.icon" v-show="item.icon" class="icon")
-                    .tab-item-label {{ item.label }}
-        slot
+      .tab-container
+        .tab-flex
+          .item-wrapper(v-for="(item, index) in titles" :key="item.value + index" @click="select(item)" :class="{ disabled }" v-if="!item.hidden")
+            .tab-item(:class="{ active: isSelected(item.value) }")
+              component(:is="item.icon" v-show="item.icon" class="icon")
+              .tab-item-label {{ item.label }}
+      slot
 </template>
 
 <script>
@@ -61,8 +62,11 @@ export default {
 </script>
 
 <style lang="postcss" scoped>
+.tab-flex {
+  @apply flex;
+}
 .tab-container {
-    @apply flex overflow-x-scroll overflow-y-hidden;
+    @apply overflow-x-scroll overflow-y-hidden;
     border-bottom: 1px solid #eaeaea;
     -ms-overflow-style: none;
     scrollbar-width: none;

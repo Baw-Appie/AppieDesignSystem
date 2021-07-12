@@ -15,6 +15,19 @@
       i.fas.fa-plus
       | Button with Icon
 
+    h2.text-2xl.font-semibold.py-2 ap-big-button
+    ap-big-button.spacer-left(@click="showAlert('Default Button Clicked')") Default
+    ap-big-button.spacer-left(@click="showAlert('Success Button Clicked')" type="success") Success
+    ap-big-button.spacer-left(@click="showAlert('Info Button Clicked')" type="info") Info
+    ap-big-button.spacer-left(@click="showAlert('Warning Button Clicked')" type="warning") Warning
+    ap-big-button.spacer-left(@click="showAlert('Danger Button Clicked')" type="danger") Danger
+    ap-big-button.spacer-left(@click="showAlert('Dismiss Button Clicked')" type="dismiss") Dismiss
+    ap-big-button.spacer-left(@click="setLoading" :disabled="isLoading" :isLoading="isLoading") Disabled
+    br
+    ap-big-button.w-full.mt-2(@click="setLoading" :disabled="isLoading" :isLoading="isLoading")
+      i.fas.fa-plus
+      | Button with Icon
+
     
     h2.text-2xl.font-semibold.py-2 ap-input
     p.pb-2 Input string: {{ inputString }}
@@ -61,6 +74,26 @@
         p I'm loading...
 
 
+
+    h2.text-2xl.font-semibold.py-2 ap-table
+
+    ap-table(:listArray="tableValue")
+      template(#header)
+        tr
+          th ID
+          th Nickname
+          th Email
+          th Babo
+          th Action
+      template(#body="value")
+        tr(v-for="v in value.data")
+          td {{ v.id }}
+          td {{ v.nickname }}
+          td {{ v.mail }}
+          td {{ v.babo }}
+          td
+            ap-button(type="danger") 삭제
+
     .h-64
 
 </template>
@@ -81,6 +114,20 @@ export default {
       { label: 'LDM', value: 'umanle SRL' },
       { label: 'Make overflow', value: 'XD' },
     ],
+
+    tableValue: [
+      { id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
+      { id: "BawAppie", mail: "BawAppie@stella-it.com", nickname: "Baw_Appie", babo: false },
+      { id: "ldmsys", mail: "ldmsys@stella-it.com", nickname: "idmsys", babo: true },
+      { id: "alex4386", mail: "alex4386@stella-it.com", nickname: "Alex4386", babo: true },
+      { id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
+      { id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
+      { id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
+      { id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
+      { id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
+      { id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
+      { id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
+    ]
   }),
   mounted() {
     let polyfill = document.createElement('script')
