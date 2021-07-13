@@ -8,6 +8,8 @@ import ApSelect from './components/ApSelect.vue'
 import ApTabsItem from './components/ApTabsItem.vue'
 import ApTabs from './components/ApTabs.vue'
 import ApTable from './components/ApTable.vue'
+import ApToast from './components/ApToast/toast.vue'
+import ApToastService from './components/ApToast/ToastService'
 
 const components = [
     ApButton,
@@ -17,12 +19,14 @@ const components = [
     ApSelect,
     ApTabsItem,
     ApTabs,
-    ApTable
+    ApTable,
+    ApToast
 ]
 
 export const Plugin = {
     install: function (Vue) {
         Vue.use(vClickOutside)
+        Vue.use(ApToastService)
         components.forEach(component => {
             Vue.component(component.name, component);
         });
@@ -38,5 +42,6 @@ export default {
     ApSelect,
     ApTabsItem,
     ApTabs,
-    ApTable
+    ApTable,
+    ApToast
 };

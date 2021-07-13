@@ -16,12 +16,12 @@
       | Button with Icon
 
     h2.text-2xl.font-semibold.py-2 ap-big-button
-    ap-big-button.spacer-left(@click="showAlert('Default Button Clicked')") Default
-    ap-big-button.spacer-left(@click="showAlert('Success Button Clicked')" type="success") Success
-    ap-big-button.spacer-left(@click="showAlert('Info Button Clicked')" type="info") Info
-    ap-big-button.spacer-left(@click="showAlert('Warning Button Clicked')" type="warning") Warning
-    ap-big-button.spacer-left(@click="showAlert('Danger Button Clicked')" type="danger") Danger
-    ap-big-button.spacer-left(@click="showAlert('Dismiss Button Clicked')" type="dismiss") Dismiss
+    ap-big-button.spacer-left(@click="$toast.show('Default Button Clicked')") Default
+    ap-big-button.spacer-left(@click="$toast.show({ type: 'success', text: 'Success Button Clicked'})" type="success") Success
+    ap-big-button.spacer-left(@click="$toast.show({ type: 'info', text: 'Info Button Clicked'})" type="info") Info
+    ap-big-button.spacer-left(@click="$toast.show({ type: 'warning', text: 'Warning Button Clicked'})" type="warning") Warning
+    ap-big-button.spacer-left(@click="$toast.show({ type: 'danger', text: 'Danger Button Clicked'})" type="danger") Danger
+    ap-big-button.spacer-left(@click="$toast.show({ type: 'dismiss', text: 'Dismiss Button Clicked'})" type="dismiss") Dismiss
     ap-big-button.spacer-left(@click="setLoading" :disabled="isLoading" :isLoading="isLoading") Disabled
     br
     ap-big-button.w-full.mt-2(@click="setLoading" :disabled="isLoading" :isLoading="isLoading")
