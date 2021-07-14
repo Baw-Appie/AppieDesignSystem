@@ -19,7 +19,7 @@ const insertToArea = (area, el, id) => {
   const timer = setTimeout(() => {
     el.classList.add('visible')
     clearTimeout(timer)
-  }, 0)
+  }, 20)
 }
 
 const destroyToast = (id, all) => {
