@@ -10,6 +10,9 @@ import ApTabs from './components/ApTabs.vue'
 import ApTable from './components/ApTable.vue'
 import ApToast from './components/ApToast/toast.vue'
 import ApToastService from './components/ApToast/ToastService'
+import ApModal from './components/ApModal.vue'
+import ApDialog from './components/ApDialog/dialog.vue'
+import ApDialogService from './components/ApDialog/DialogService'
 
 const components = [
     ApButton,
@@ -20,13 +23,16 @@ const components = [
     ApTabsItem,
     ApTabs,
     ApTable,
-    ApToast
+    ApToast,
+    ApModal,
+    ApDialog,
 ]
 
 export const Plugin = {
     install: function (Vue) {
         Vue.use(vClickOutside)
         Vue.use(ApToastService)
+        Vue.use(ApDialogService)
         components.forEach(component => {
             Vue.component(component.name, component);
         });
@@ -43,5 +49,7 @@ export default {
     ApTabsItem,
     ApTabs,
     ApTable,
-    ApToast
+    ApToast,
+    ApModal,
+    ApDialog,
 };

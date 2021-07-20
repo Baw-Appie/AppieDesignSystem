@@ -4,7 +4,7 @@
     hr.my-2
 
     h2.text-2xl.font-semibold.py-2 ap-button
-    ap-button.spacer-left(@click="showAlert('Default Button Clicked')") Default
+    ap-button.spacer-left(@click="$dialog.alert({title: 'OK!', message: 'Default Button Clicked.', canCancel: false, confirmText: 'Back'})") Default
     ap-button.spacer-left(@click="showAlert('Success Button Clicked')" type="success") Success
     ap-button.spacer-left(@click="showAlert('Info Button Clicked')" type="info") Info
     ap-button.spacer-left(@click="showAlert('Warning Button Clicked')" type="warning") Warning
