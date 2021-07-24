@@ -47,6 +47,10 @@
       ap-input.spacer-left(type="info" v-model="inputString2" inputType="checkbox")
       ap-input.spacer-left(type="warning" v-model="inputString2" inputType="checkbox")
       ap-input.spacer-left(type="danger" v-model="inputString2" inputType="checkbox")
+    p.spacer-top Input string: {{ inputString4 }}
+    .flex.spacer-top
+      ap-input.spacer-left(type="default" v-model="inputString4" name="inputRadio" radioValue="a" inputType="radio")
+      ap-input.spacer-left(type="success" v-model="inputString4" name="inputRadio" radioValue="b" inputType="radio")
 
       
     h2.text-2xl.font-semibold.py-2 ap-alert
@@ -107,6 +111,7 @@ export default {
     inputString: 'Test',
     inputString2: true,
     inputString3: '',
+    inputString4: 'b',
 
     items: [
       { label: 'hongfarm', value: 'winstar0070' },

@@ -1,9 +1,12 @@
 <template lang="pug">
-    .relative(v-if="inputType != 'textarea'")
-        input.input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :placeholder="placeholder" :value="value" :checked="value" @input="inputType != 'checkbox' ? $emit('change', $event.target.value) : ''; $emit('input', $event)" @change="inputType == 'checkbox' ? $emit('change', $event.target.checked) : ''" @keypress="$emit('keypress', $event)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
+    .relative(v-if="inputType == 'textarea'")
+        textarea.input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :placeholder="placeholder" :value="value" :name="name" :checked="value" @input="inputType != 'checkbox' ? $emit('change', $event.target.value) : ''; $emit('input', $event)" @change="inputType == 'checkbox' ? $emit('change', $event.target.checked) : ''" @keypress="$emit('keypress', $event)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
+    .relative(v-else-if="inputType == 'radio'")
+        input.input(:type="inputType" :class="type" :value="radioValue" :checked="radioValue == value" :name="name" @change="$emit('change', $event.target.value);" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
         i.isIcon(:class="icon" v-if="icon")
     .relative(v-else)
-        textarea.input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :placeholder="placeholder" :value="value" :checked="value" @input="inputType != 'checkbox' ? $emit('change', $event.target.value) : ''; $emit('input', $event)" @change="inputType == 'checkbox' ? $emit('change', $event.target.checked) : ''" @keypress="$emit('keypress', $event)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
+        input.input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :placeholder="placeholder" :value="value" :name="name" :checked="value" @input="inputType != 'checkbox' ? $emit('change', $event.target.value) : ''; $emit('input', $event)" @change="inputType == 'checkbox' ? $emit('change', $event.target.checked) : ''" @keypress="$emit('keypress', $event)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
+        i.isIcon(:class="icon" v-if="icon")
 </template>
 
 <script>
@@ -25,9 +28,16 @@ export default {
             type: String,
             default: ''
         },
+        name: {
+            type: String,
+            default: ''
+        },
         inputType: {
             type: String,
             default: 'text'
+        },
+        radioValue: {
+            default: ''
         },
         value: {
             default: ''
@@ -56,19 +66,25 @@ export default {
 textarea.input {
     @apply h-full;
 }
-.input {
+.input:not([type="radio"]) {
     @apply text-sm text-black placeholder-gray-500 border border-gray-200 rounded-md py-2 pl-2 transition duration-200 focus:ring-1 focus:outline-none relative;
+}
+.input[type="radio"] {
+    @apply transition border-0;
+    &:not(:checked) {
+        @apply bg-gray-200;
+    }
 }
 .input[disabled] {
     @apply bg-opacity-50 !important;
 }
-.input:not([type="checkbox"]) {
+.input:not([type="checkbox"]):not([type="radio"]) {
     @apply w-full;
 }
 .input[type="checkbox"] {
-    @apply h-4 w-4 text-light-blue-600 rounded cursor-pointer focus:ring-light-blue-500 duration-300;
+    @apply h-4 w-4 text-light-blue-600 rounded cursor-pointer focus:ring-light-blue-500 duration-300 border-0;
     &:focus:not(:checked) {
-        @apply border-gray-400 !important;
+        /* @apply border-gray-400 !important; */
     }
     &:not(:checked) {
         @apply bg-gray-200;
@@ -76,11 +92,17 @@ textarea.input {
 }
 .input.default {
     @apply focus:border-light-blue-500 focus:ring-light-blue-500;
+    &[type="radio"] {
+        @apply ring-light-blue-500 text-light-blue-500;
+    }
 }
 .input.success {
     @apply focus:border-green-500 focus:ring-green-500;
     &[type="checkbox"]:checked {
         @apply bg-green-500;
+    }
+    &[type="radio"] {
+        @apply ring-green-500 text-green-500;
     }
 }
 .input.info {
@@ -88,11 +110,17 @@ textarea.input {
     &[type="checkbox"]:checked {
         @apply bg-blue-500;
     }
+    &[type="radio"] {
+        @apply ring-blue-500 text-blue-500;
+    }
 }
 .input.warning {
     @apply focus:border-yellow-500 focus:ring-yellow-500;
     &[type="checkbox"]:checked {
         @apply bg-yellow-500;
+    }
+    &[type="radio"] {
+        @apply ring-yellow-500 text-yellow-500;
     }
 }
 .input.danger {
@@ -100,11 +128,17 @@ textarea.input {
     &[type="checkbox"]:checked {
         @apply bg-red-500;
     }
+    &[type="radio"] {
+        @apply ring-red-500 text-red-500;
+    }
 }
 .input.dismiss {
     @apply focus:border-gray-500 focus:ring-gray-500;
     &[type="checkbox"]:checked {
         @apply bg-gray-500;
+    }
+    &[type="radio"] {
+        @apply ring-gray-500 text-gray-500;
     }
 }
 .input.hasIcon {
@@ -115,10 +149,17 @@ textarea.input {
 }
 
 @media (prefers-color-scheme: dark) {
-    .input:not([type="checkbox"]) {
+    .input:not([type="checkbox"]):not([type="radio"]) {
         @apply text-gray-200 border-none focus:border focus:ring-2;
         --tw-bg-opacity: 1;
         background-color: rgba(24, 33, 54, var(--tw-bg-opacity))
+    }
+    .input[type="radio"] {
+        @apply text-gray-200 border-none focus:border focus:ring-2;
+        --tw-bg-opacity: 1;
+        &:not(:checked) {
+            background-color: rgba(24, 33, 54, var(--tw-bg-opacity))
+        }
     }
     .input[type="checkbox"] {
         &:not(:focus) {
