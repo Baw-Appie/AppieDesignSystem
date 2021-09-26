@@ -67,7 +67,7 @@ textarea.input {
     @apply h-full;
 }
 .input:not([type="radio"]) {
-    @apply text-sm text-black placeholder-gray-500 border border-gray-200 rounded-md py-2 pl-2 transition duration-200 focus:ring-1 focus:outline-none relative;
+    @apply text-sm text-black placeholder-gray-500 border border-gray-300 rounded-md py-2 pl-2 transition duration-200 focus:ring-1 focus:outline-none relative;
 }
 .input[type="radio"] {
     @apply transition border-0;
@@ -150,9 +150,7 @@ textarea.input {
 
 @media (prefers-color-scheme: dark) {
     .input:not([type="checkbox"]):not([type="radio"]) {
-        @apply text-gray-200 border-none focus:border focus:ring-2;
-        --tw-bg-opacity: 1;
-        background-color: rgba(24, 33, 54, var(--tw-bg-opacity))
+        @apply text-gray-200 focus:border focus:ring-2 bg-black border-gray-700;
     }
     .input[type="radio"] {
         @apply text-gray-200 border-none focus:border focus:ring-2;
