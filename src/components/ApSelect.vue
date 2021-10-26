@@ -123,9 +123,7 @@ export default {
 
 @media (prefers-color-scheme: dark) {
     .input {
-        @apply text-gray-200 border-none;
-        --tw-bg-opacity: 1;
-        background-color: rgba(24, 33, 54, var(--tw-bg-opacity));
+        @apply text-gray-200 focus:border focus:ring-2 bg-black border-gray-700;
         &.focus {
             @apply border ring-2;
         }

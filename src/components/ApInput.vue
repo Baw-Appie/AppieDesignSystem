@@ -5,7 +5,7 @@
         input.input(:type="inputType" :class="type" :value="radioValue" :checked="radioValue == value" :name="name" @change="$emit('change', $event.target.value);" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
         i.isIcon(:class="icon" v-if="icon")
     .relative(v-else)
-        input.input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :placeholder="placeholder" :value="value" :name="name" :checked="value" @input="inputType != 'checkbox' ? $emit('change', $event.target.value) : ''; $emit('input', $event)" @change="inputType == 'checkbox' ? $emit('change', $event.target.checked) : ''" @keypress="$emit('keypress', $event)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
+        input.input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :placeholder="placeholder" :value="value" :name="name" :checked="value" @input="inputType != 'checkbox' ? $emit('change', $event.target.value) : ''; $emit('input', $event)" @change="inputType == 'checkbox' ? $emit('change', $event.target.checked) : ''" @keypress="$emit('keypress', $event)" ref="inputRef" :disabled="disabled" :tabindex="tabindex" :autocomplete="autocomplete")
         i.isIcon(:class="icon" v-if="icon")
 </template>
 
@@ -51,6 +51,10 @@ export default {
             default: false
         },
         tabindex: {
+            default: undefined
+        },
+        autocomplete: {
+            type: String,
             default: undefined
         }
     },
