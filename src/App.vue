@@ -40,6 +40,8 @@
     ap-input.spacer-top(type="danger" placeholder="Danger" v-model="inputString")
     ap-input.spacer-top(type="dismiss" placeholder="Dismiss" v-model="inputString" @keypress="onlyNumber" @input="showAlert($event.target.value)" :disabled="true")
     ap-input.spacer-top(type="danger" placeholder="Danger with Textarea inputType" inputType="textarea" v-model="inputString")
+    ap-input.spacer-top(inputType="custom")
+        p ap-input with custom
     p.spacer-top Input string: {{ inputString2 }}
     .flex.spacer-top
       ap-input.spacer-left(type="default" v-model="inputString2" inputType="checkbox")

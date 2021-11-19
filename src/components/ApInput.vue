@@ -4,6 +4,10 @@
     .relative(v-else-if="inputType == 'radio'")
         input.input(:type="inputType" :class="type" :value="radioValue" :checked="radioValue == value" :name="name" @change="$emit('change', $event.target.value);" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
         i.isIcon(:class="icon" v-if="icon")
+    .relative(v-else-if="inputType == 'custom'")
+        .input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :name="name" ref="inputRef" :disabled="disabled" tabindex="0")
+            slot
+        i.isIcon(:class="icon" v-if="icon")
     .relative(v-else)
         input.input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :placeholder="placeholder" :value="value" :name="name" :checked="value" @input="inputType != 'checkbox' ? $emit('change', $event.target.value) : ''; $emit('input', $event)" @change="inputType == 'checkbox' ? $emit('change', $event.target.checked) : ''" @keypress="$emit('keypress', $event)" ref="inputRef" :disabled="disabled" :tabindex="tabindex" :autocomplete="autocomplete")
         i.isIcon(:class="icon" v-if="icon")
@@ -154,7 +158,7 @@ textarea.input {
 
 @media (prefers-color-scheme: dark) {
     .input:not([type="checkbox"]):not([type="radio"]) {
-        @apply text-gray-200 focus:border focus:ring-2 bg-black border-gray-700;
+        @apply text-gray-200 focus:border-transparent focus:ring-2 bg-black border-gray-700;
     }
     .input[type="radio"] {
         @apply text-gray-200 border-none focus:border focus:ring-2;
