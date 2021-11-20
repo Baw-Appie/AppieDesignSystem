@@ -74,41 +74,91 @@ export default {
 	}
 }
 
-.button.default {
-	@apply bg-light-blue-200 text-light-blue-600 hover:bg-light-blue-300 hover:text-light-blue-800;
-	.loader {
-		@apply border-light-blue-300 border-t-light-blue-500;
-	}
-}
-.button.success {
-	@apply bg-green-200 text-green-600 hover:bg-green-300 hover:text-green-800;
-	.loader {
-		@apply border-green-300 border-t-green-500;
-	}
-}
-.button.info {
-	@apply bg-blue-200 text-blue-600 hover:bg-blue-300 hover:text-blue-800;
-	.loader {
-		@apply border-blue-300 border-t-blue-500;
-	}
-}
-.button.warning {
-	@apply bg-yellow-200 text-yellow-600 hover:bg-yellow-300 hover:text-yellow-800;
-	.loader {
-		@apply border-yellow-300 border-t-yellow-500;
-	}
-}
-.button.danger {
-	@apply bg-red-200 text-red-600 hover:bg-red-300 hover:text-red-800;
-	.loader {
-		@apply border-red-300 border-t-red-500;
-	}
-}
-.button.dismiss {
-	@apply bg-gray-100 text-gray-600 hover:bg-gray-200 hover:text-gray-800;
-	.loader {
-		@apply border-gray-300 border-t-gray-500;
-	}
+.light {
+    &.button.default {
+        @apply bg-light-blue-200 text-light-blue-600 hover:bg-light-blue-300 hover:text-light-blue-800;
+        .loader {
+            @apply border-light-blue-600 border-t-transparent;
+        }
+        @media (prefers-color-scheme: dark) {
+            background-color: rgba(38, 63, 76, var(--tw-bg-opacity));
+            color: #DBEAFE;
+            &:hover {
+                background-color: rgba(63, 106, 126, var(--tw-bg-opacity));
+                color: #DBEAFE;
+            }
+        }
+    }
+    &.button.success {
+        @apply bg-green-200 text-green-600 hover:bg-green-300 hover:text-green-800;
+        .loader {
+            @apply border-green-600 border-t-transparent;
+        }
+        @media (prefers-color-scheme: dark) {
+            background-color: rgba(25, 36, 31, var(--tw-bg-opacity));
+            color: #D1FAE5;
+            &:hover {
+                background-color: rgba(84, 122, 104, var(--tw-bg-opacity));
+                color: #D1FAE5;
+            }
+        }
+    }
+    &.button.info {
+        @apply bg-blue-200 text-blue-600 hover:bg-blue-300 hover:text-blue-800;
+        .loader {
+            @apply border-blue-600 border-t-transparent;
+        }
+        @media (prefers-color-scheme: dark) {
+            background-color: rgba(38, 63, 76, var(--tw-bg-opacity));
+            color: #DBEAFE;
+            &:hover {
+                background-color: rgba(63, 106, 126, var(--tw-bg-opacity));
+                color: #DBEAFE;
+            }
+        }
+    }
+    &.button.warning {
+        @apply bg-yellow-200 text-yellow-600 hover:bg-yellow-300 hover:text-yellow-800;
+        .loader {
+            @apply border-yellow-600 border-t-transparent;
+        }
+        @media (prefers-color-scheme: dark) {
+            background-color: rgba(38, 35, 21, var(--tw-bg-opacity));
+            color: #FEF3C7;
+            &:hover {
+                background-color: rgba(127, 115, 69, var(--tw-bg-opacity));
+                color: #FEF3C7;
+            }
+        }
+    }
+    &.button.danger {
+        @apply bg-red-200 text-red-600 hover:bg-red-300 hover:text-red-800;
+        .loader {
+            @apply border-red-600 border-t-transparent;
+        }
+        @media (prefers-color-scheme: dark) {
+            background-color: rgba(38, 30, 30, var(--tw-bg-opacity));
+            color: #FEE2E2;
+            &:hover {
+                background-color: rgba(127, 101, 101, var(--tw-bg-opacity));
+                color: #FEE2E2;
+            }
+        }
+    }
+    &.button.dismiss {
+        @apply bg-gray-100 text-gray-600 hover:bg-gray-200 hover:text-gray-800;
+        .loader {
+            @apply border-gray-600 border-t-transparent;
+        }
+        @media (prefers-color-scheme: dark) {
+            background-color: rgba(34, 35, 35, var(--tw-bg-opacity));
+            color: #F3F4F6;
+            &:hover {
+                background-color: rgba(115, 116, 118, var(--tw-bg-opacity));
+                color: #F3F4F6;
+            }
+        }
+    }
 }
 
 
@@ -116,48 +166,37 @@ export default {
 	@apply bg-opacity-50 !important;
 }
 
-
+.loader {
+    @apply border-white border-t-transparent;
+}
+.button.default {
+    @apply bg-blue-500 text-white hover:bg-blue-700 hover:text-white;
+}
+.button.success {
+    @apply bg-green-500 text-white hover:bg-green-700 hover:text-white;
+}
+.button.info {
+    @apply bg-blue-600 text-white hover:bg-blue-800 hover:text-white;
+}
+.button.warning {
+    @apply bg-yellow-500 text-white hover:bg-yellow-700 hover:text-white;
+}
+.button.danger {
+    @apply bg-red-500 text-white hover:bg-red-700 hover:text-white;
+}
+.button.dismiss {
+    @apply bg-gray-200 text-gray-600 hover:bg-gray-300 hover:text-gray-800;
+    .loader {
+        @apply border-gray-600 border-t-transparent;
+    }
+}
 @media (prefers-color-scheme: dark) {
-	.button.default {
-		@apply bg-blue-500 text-white hover:bg-blue-700 hover:text-white !important;
-		.loader {
-			@apply border-blue-600 border-t-blue-300;
-		}
-	}
-	.button.success {
-		@apply bg-green-500 text-white hover:bg-green-700 hover:text-white !important;
-		.loader {
-			@apply border-green-600 border-t-green-300;
-		}
-	}
-	.button.info {
-		@apply bg-blue-600 text-white hover:bg-blue-800 hover:text-white !important;
-		.loader {
-			@apply border-blue-700 border-t-blue-300;
-		}
-	}
-	.button.warning {
-		@apply bg-yellow-500 text-white hover:bg-yellow-700 hover:text-white !important;
-		.loader {
-			@apply border-yellow-600 border-t-yellow-300;
-		}
-	}
-	.button.danger {
-		@apply bg-red-500 text-white hover:bg-red-700 hover:text-white !important;
-		.loader {
-			@apply border-red-600 border-t-red-300;
-		}
-	}
-	.button.dismiss {
-		@apply bg-gray-700 text-gray-300 hover:bg-gray-600 hover:text-gray-200 !important;
-		.loader {
-			@apply border-gray-600 border-t-gray-300;
-		}
-	}
+    .button.dismiss {
+        @apply bg-gray-700 text-gray-300 hover:bg-gray-600 hover:text-gray-200;
+    }
+}
 
-	
-	.button[disabled] {
-		@apply bg-opacity-50 !important;
-	}
+.button[disabled] {
+    @apply bg-opacity-90 !important;
 }
 </style>

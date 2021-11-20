@@ -1,7 +1,6 @@
 <template lang="pug">
   .mainBlock(v-click-outside='clickedOutside')
-
-    .input(@click='showOptions = !showOptions' :class="showOptions ? 'focus' : ''")
+    ap-input(inputType="custom" @click.native='showOptions = !showOptions' :class="showOptions ? 'focus' : ''")
       .flex-center
         template(v-if="icon && !hideIconTemp")
           img.iconStyle(:src="icon+value+'.svg'" :class="iconReverse ? 'iconReverse' : ''" @error="iconError")
@@ -113,22 +112,7 @@ export default {
   }
 }
 
-.input {
-    @apply w-full text-sm text-black placeholder-gray-500 border border-gray-300 rounded-md py-2 pl-2 transition duration-200 relative;
-    &.focus {
-        @apply border-light-blue-500 ring-light-blue-500 ring-1 outline-none;
-    }
-    @apply cursor-pointer;
-}
-
-@media (prefers-color-scheme: dark) {
-    .input {
-        @apply text-gray-200 focus:border focus:ring-2 bg-black border-gray-700;
-        &.focus {
-            @apply border ring-2;
-        }
-    }
-    
+@media (prefers-color-scheme: dark) {    
     .itemStyle {
       @apply hover:bg-black !important;
     }

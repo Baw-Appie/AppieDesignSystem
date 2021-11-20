@@ -2,7 +2,7 @@
   div.app.p-5
     h1.text-3xl.font-bold AppieDesignSystem Test Page
     hr.my-2
-
+    
     h2.text-2xl.font-semibold.py-2 ap-button
     ap-button.spacer-left(@click="$dialog.alert({title: 'OK!', message: 'Default Button Clicked.', canCancel: false, confirmText: 'Back'})") Default
     ap-button.spacer-left(@click="showAlert('Success Button Clicked')" type="success") Success
@@ -14,6 +14,15 @@
     ap-button.w-full.mt-2(@click="setLoading" :disabled="isLoading" :isLoading="isLoading")
       i.fas.fa-plus
       | Button with Icon
+    
+    h2.text-2xl.font-semibold.py-2 ap-button with light
+    ap-button.spacer-left(@click="showAlert('Success Button Clicked')" type="default light") Default
+    ap-button.spacer-left(@click="showAlert('Success Button Clicked')" type="success light") Success
+    ap-button.spacer-left(@click="showAlert('Info Button Clicked')" type="info light") Info
+    ap-button.spacer-left(@click="showAlert('Warning Button Clicked')" type="warning light") Warning
+    ap-button.spacer-left(@click="showAlert('Danger Button Clicked')" type="danger light") Danger
+    ap-button.spacer-left(@click="showAlert('Dismiss Button Clicked')" type="dismiss light") Dismiss
+    ap-button.spacer-left(@click="setLoading" :disabled="isLoading" :isLoading="isLoading" type="default light") Disabled
 
     h2.text-2xl.font-semibold.py-2 ap-big-button
     ap-big-button.spacer-left(@click="$toast.show('Default Button Clicked')") Default
@@ -33,6 +42,7 @@
     p.pb-2 Input string: {{ inputString }}
     ap-input.spacer-top(placeholder="Default" v-model="inputString")
     ap-input.spacer-top(placeholder="Default with Icon" icon="far fa-search" v-model="inputString")
+    ap-input.spacer-top(type="default gray" placeholder="Default Gray" v-model="inputString")
     ap-input.spacer-top(type="success" placeholder="Success" v-model="inputString")
     ap-input.spacer-top(type="success" placeholder="Success with Password inputType" inputType="password" v-model="inputString")
     ap-input.spacer-top(type="info" placeholder="Info" v-model="inputString")

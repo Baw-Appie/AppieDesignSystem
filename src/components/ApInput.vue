@@ -98,6 +98,9 @@ textarea.input {
         @apply bg-gray-200;
     }
 }
+.input.gray {
+    @apply bg-gray-100 border-transparent;
+}
 .input.default {
     @apply focus:border-light-blue-500 focus:ring-light-blue-500;
     &[type="radio"] {
@@ -174,6 +177,10 @@ textarea.input {
                 @apply bg-gray-800;
             }
         }
+    }
+    .input.gray {
+        @apply border-transparent !important;
+        background-color: rgba(13, 17, 28, var(--tw-bg-opacity)) !important;
     }
 }
 </style>
