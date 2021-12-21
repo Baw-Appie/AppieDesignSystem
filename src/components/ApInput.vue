@@ -71,6 +71,15 @@ export default {
 </script>
 
 <style lang="postcss" scoped>
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
 textarea.input {
     @apply h-full;
 }
@@ -87,7 +96,7 @@ textarea.input {
     @apply bg-opacity-50 !important;
 }
 .input:not([type="checkbox"]):not([type="radio"]) {
-    @apply w-full;
+    @apply w-full bg-white;
 }
 .input[type="checkbox"] {
     @apply h-4 w-4 text-light-blue-600 rounded cursor-pointer focus:ring-light-blue-500 duration-300 border-0;

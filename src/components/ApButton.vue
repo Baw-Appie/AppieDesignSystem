@@ -195,8 +195,4 @@ export default {
         @apply bg-gray-700 text-gray-300 hover:bg-gray-600 hover:text-gray-200;
     }
 }
-
-.button[disabled] {
-    @apply bg-opacity-90 !important;
-}
 </style>
