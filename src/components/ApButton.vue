@@ -13,7 +13,7 @@ export default {
 			type: String,
 			default: 'default',
 			validator: (value) => {
-				return ['default', 'success', 'info', 'warning', 'danger', 'dismiss'].includes(value)
+				return ['default', 'success', 'info', 'warning', 'danger', 'dismiss'].includes(value.split(" ")[0])
 			}
 		},
 		buttonType: {
@@ -72,6 +72,10 @@ export default {
 			@apply opacity-100 z-auto;
 		}
 	}
+}
+
+.button.small {
+	@apply text-xs px-3 py-1
 }
 
 .light {

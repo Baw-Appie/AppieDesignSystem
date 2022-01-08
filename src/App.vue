@@ -108,7 +108,7 @@
           td {{ v.mail }}
           td {{ v.babo }}
           td
-            ap-button(type="danger") 삭제
+            ap-button(type="danger small") 삭제
 
     .h-64
 
