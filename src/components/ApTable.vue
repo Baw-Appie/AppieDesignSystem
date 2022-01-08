@@ -1,10 +1,11 @@
 <template lang="pug">
-	.tableWrapper
-		table.table
-			thead
-				slot(name="header")
-			tbody
-				slot(name="body" :data="paginatedData")
+	div
+		.tableWrapper
+			table.table
+				thead
+					slot(name="header")
+				tbody
+					slot(name="body" :data="paginatedData")
 		.tableButtons(v-if="!(pageCount == 0 || pageCount == 1)")
 			ap-button.tableButton(class="hover:border-black" @click='prevPage') {{ prevText }}
 			ap-button.tableButton(type="dismiss" @click="pageNum = 0") {{ pageNum + 1 }} / {{ pageCount }}

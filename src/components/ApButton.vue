@@ -75,7 +75,7 @@ export default {
 }
 
 .button.small {
-	@apply text-xs px-3 py-1
+	@apply text-xs px-2 py-1
 }
 
 .light {
