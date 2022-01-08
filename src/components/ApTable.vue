@@ -1,6 +1,6 @@
 <template lang="pug">
-	div
-		table.tableWrapper
+	.tableWrapper
+		table.table
 			thead
 				slot(name="header")
 			tbody
@@ -66,9 +66,11 @@ export default {
 </script>
 
 <style lang="postcss" scoped>
-
+.table {
+	@apply border-collapse
+}
 .tableWrapper {
-	@apply overflow-x-scroll overflow-y-hidden border-collapse
+	@apply overflow-x-scroll overflow-y-hidden
 }
 .tableButtons {
 	@apply flex justify-end mt-5 -ml-1
