@@ -25,7 +25,7 @@ export default {
             type: String,
             default: 'default',
             validator: (value) => {
-                return ['default', 'success', 'info', 'warning', 'danger', 'dismiss'].includes(value)
+                return ['default', 'success', 'info', 'warning', 'danger', 'dismiss'].includes(value.split(" ")[0])
             }
         },
         placeholder: {

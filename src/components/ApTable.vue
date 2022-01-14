@@ -17,14 +17,15 @@ export default {
 	name: 'ApTable',
 	data () {
 		return {
-			pageNum: 0 
+			pageNum: 0
 		}
 	},
-	model: {
-		prop: 'pageNum',
-		event: 'change'
-	},
 	props: {
+		page: {
+			type: Number,
+			required: false,
+			default: 0
+		},
 		listArray: {
 			type: Array,
 			required: false,
@@ -53,8 +54,11 @@ export default {
 		}
 	},
 	watch: {
+		page(newValue) {
+			this.pageNum = newValue
+		},
 		pageNum(newValue) {
-			this.$emit('change', newValue)
+			this.$emit('update:page', newValue)
 		}
 	},
 	methods: {

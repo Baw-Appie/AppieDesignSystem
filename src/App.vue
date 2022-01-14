@@ -1,180 +1,180 @@
 <template lang="pug">
-  div.app.p-5
-    h1.text-3xl.font-bold AppieDesignSystem Test Page
-    hr.my-2
-    
-    h2.text-2xl.font-semibold.py-2 ap-button
-    ap-button.spacer-left(@click="$dialog.alert({title: 'OK!', message: 'Default Button Clicked.', canCancel: false, confirmText: 'Back'})") Default
-    ap-button.spacer-left(@click="showAlert('Success Button Clicked')" type="success") Success
-    ap-button.spacer-left(@click="showAlert('Info Button Clicked')" type="info") Info
-    ap-button.spacer-left(@click="showAlert('Warning Button Clicked')" type="warning") Warning
-    ap-button.spacer-left(@click="showAlert('Danger Button Clicked')" type="danger") Danger
-    ap-button.spacer-left(@click="showAlert('Dismiss Button Clicked')" type="dismiss") Dismiss
-    ap-button.spacer-left(@click="setLoading" :disabled="isLoading" :isLoading="isLoading") Disabled
-    ap-button.w-full.mt-2(@click="setLoading" :disabled="isLoading" :isLoading="isLoading")
-      i.fas.fa-plus
-      | Button with Icon
-    
-    h2.text-2xl.font-semibold.py-2 ap-button with light
-    ap-button.spacer-left(@click="showAlert('Success Button Clicked')" type="default light") Default
-    ap-button.spacer-left(@click="showAlert('Success Button Clicked')" type="success light") Success
-    ap-button.spacer-left(@click="showAlert('Info Button Clicked')" type="info light") Info
-    ap-button.spacer-left(@click="showAlert('Warning Button Clicked')" type="warning light") Warning
-    ap-button.spacer-left(@click="showAlert('Danger Button Clicked')" type="danger light") Danger
-    ap-button.spacer-left(@click="showAlert('Dismiss Button Clicked')" type="dismiss light") Dismiss
-    ap-button.spacer-left(@click="setLoading" :disabled="isLoading" :isLoading="isLoading" type="default light") Disabled
+	div.app.p-5
+		h1.text-3xl.font-bold AppieDesignSystem Test Page
+		hr.my-2
 
-    h2.text-2xl.font-semibold.py-2 ap-big-button
-    ap-big-button.spacer-left(@click="$toast.show('Default Button Clicked')") Default
-    ap-big-button.spacer-left(@click="$toast.show({ type: 'success', text: 'Success Button Clicked'})" type="success") Success
-    ap-big-button.spacer-left(@click="$toast.show({ type: 'info', text: 'Info Button Clicked'})" type="info") Info
-    ap-big-button.spacer-left(@click="$toast.show({ type: 'warning', text: 'Warning Button Clicked'})" type="warning") Warning
-    ap-big-button.spacer-left(@click="$toast.show({ type: 'danger', text: 'Danger Button Clicked'})" type="danger") Danger
-    ap-big-button.spacer-left(@click="$toast.show({ type: 'dismiss', text: 'Dismiss Button Clicked'})" type="dismiss") Dismiss
-    ap-big-button.spacer-left(@click="setLoading" :disabled="isLoading" :isLoading="isLoading") Disabled
-    br
-    ap-big-button.w-full.mt-2(@click="setLoading" :disabled="isLoading" :isLoading="isLoading")
-      i.fas.fa-plus
-      | Button with Icon
+		h2.text-2xl.font-semibold.py-2 ap-button
+		ap-button.spacer-left(@click="$dialog.alert({title: 'OK!', message: 'Default Button Clicked.', canCancel: false, confirmText: 'Back'})") Default
+		ap-button.spacer-left(@click="showAlert('Success Button Clicked')" type="success") Success
+		ap-button.spacer-left(@click="showAlert('Info Button Clicked')" type="info") Info
+		ap-button.spacer-left(@click="showAlert('Warning Button Clicked')" type="warning") Warning
+		ap-button.spacer-left(@click="showAlert('Danger Button Clicked')" type="danger") Danger
+		ap-button.spacer-left(@click="showAlert('Dismiss Button Clicked')" type="dismiss") Dismiss
+		ap-button.spacer-left(@click="setLoading" :disabled="isLoading" :isLoading="isLoading") Disabled
+		ap-button.w-full.mt-2(@click="setLoading" :disabled="isLoading" :isLoading="isLoading")
+			i.fas.fa-plus
+			| Button with Icon
 
-    
-    h2.text-2xl.font-semibold.py-2 ap-input
-    p.pb-2 Input string: {{ inputString }}
-    ap-input.spacer-top(placeholder="Default" v-model="inputString")
-    ap-input.spacer-top(placeholder="Default with Icon" icon="far fa-search" v-model="inputString")
-    ap-input.spacer-top(type="default gray" placeholder="Default Gray" v-model="inputString")
-    ap-input.spacer-top(type="success" placeholder="Success" v-model="inputString")
-    ap-input.spacer-top(type="success" placeholder="Success with Password inputType" inputType="password" v-model="inputString")
-    ap-input.spacer-top(type="info" placeholder="Info" v-model="inputString")
-    ap-input.spacer-top(type="warning" placeholder="Warning" v-model="inputString")
-    ap-input.spacer-top(type="danger" placeholder="Danger" v-model="inputString")
-    ap-input.spacer-top(type="dismiss" placeholder="Dismiss" v-model="inputString" @keypress="onlyNumber" @input="showAlert($event.target.value)" :disabled="true")
-    ap-input.spacer-top(type="danger" placeholder="Danger with Textarea inputType" inputType="textarea" v-model="inputString")
-    ap-input.spacer-top(inputType="custom")
-        p ap-input with custom
-    p.spacer-top Input string: {{ inputString2 }}
-    .flex.spacer-top
-      ap-input.spacer-left(type="default" v-model="inputString2" inputType="checkbox")
-      ap-input.spacer-left(type="success" v-model="inputString2" inputType="checkbox")
-      ap-input.spacer-left(type="info" v-model="inputString2" inputType="checkbox")
-      ap-input.spacer-left(type="warning" v-model="inputString2" inputType="checkbox")
-      ap-input.spacer-left(type="danger" v-model="inputString2" inputType="checkbox")
-    p.spacer-top Input string: {{ inputString4 }}
-    .flex.spacer-top
-      ap-input.spacer-left(type="default" v-model="inputString4" name="inputRadio" radioValue="a" inputType="radio")
-      ap-input.spacer-left(type="success" v-model="inputString4" name="inputRadio" radioValue="b" inputType="radio")
+		h2.text-2xl.font-semibold.py-2 ap-button with light
+		ap-button.spacer-left(@click="showAlert('Success Button Clicked')" type="default light") Default
+		ap-button.spacer-left(@click="showAlert('Success Button Clicked')" type="success light") Success
+		ap-button.spacer-left(@click="showAlert('Info Button Clicked')" type="info light") Info
+		ap-button.spacer-left(@click="showAlert('Warning Button Clicked')" type="warning light") Warning
+		ap-button.spacer-left(@click="showAlert('Danger Button Clicked')" type="danger light") Danger
+		ap-button.spacer-left(@click="showAlert('Dismiss Button Clicked')" type="dismiss light") Dismiss
+		ap-button.spacer-left(@click="setLoading" :disabled="isLoading" :isLoading="isLoading" type="default light") Disabled
 
-      
-    h2.text-2xl.font-semibold.py-2 ap-alert
-    .grid.grid-cols-4.gap-2
-      ap-alert Default alert
-      ap-alert(type="default" icon="fas fa-exclamation-triangle") Default alert with Icon
-      ap-alert(type="success" icon="fas fa-exclamation-triangle") Success alert with Icon
-      ap-alert(type="info" icon="fas fa-exclamation-triangle") Info alert with Icon
-      ap-alert(type="warning" icon="fas fa-exclamation-triangle") Warning alert with Icon
-      ap-alert(type="danger" icon="fas fa-exclamation-triangle") Danger alert with Icon
-      ap-alert(type="dismiss" icon="fas fa-exclamation-triangle") Dismiss alert with Icon
-
-      
-    h2.text-2xl.font-semibold.py-2 ap-select
-    p.pb-2 Input select: {{ inputString3 }}
-    ap-select(:options='{ "카드": "신용/체크 카드", "가상계좌": "가상계좌", "문화상품권": "문화상품권" }' icon="https://pay.stella-it.com/payMethod/" :iconReverse="true" v-model='inputString3' placeholder='결제수단을 선택해주세요.')
-    img(src="https://i.picsum.photos/id/193/200/300.jpg?hmac=b5ZG1TfdndbrnQ8UJbIu-ykB2PRWv0QpHwehH0pqMgE")
-
-    h2.text-2xl.font-semibold.py-2 ap-tabs & ap-tabs-item
-    ap-button.mt-2(@click="setLoading" :disabled="isLoading" :isLoading="isLoading") Loading
-    ap-tabs(@label-selected="selectHandler")
-      ap-tabs-item(v-for="(item, index) in items" :label="item.label" :value="item.value" :key="item.value + index")
-        p Selected Tab label: {{ item.label }} / Tab value: {{ item.value }}
-      ap-tabs-item(label="Loading" value="loading..." :hidden="isLoading")
-        p I'm loading...
+		h2.text-2xl.font-semibold.py-2 ap-big-button
+		ap-big-button.spacer-left(@click="$toast.show('Default Button Clicked')") Default
+		ap-big-button.spacer-left(@click="$toast.show({ type: 'success', text: 'Success Button Clicked'})" type="success") Success
+		ap-big-button.spacer-left(@click="$toast.show({ type: 'info', text: 'Info Button Clicked'})" type="info") Info
+		ap-big-button.spacer-left(@click="$toast.show({ type: 'warning', text: 'Warning Button Clicked'})" type="warning") Warning
+		ap-big-button.spacer-left(@click="$toast.show({ type: 'danger', text: 'Danger Button Clicked'})" type="danger") Danger
+		ap-big-button.spacer-left(@click="$toast.show({ type: 'dismiss', text: 'Dismiss Button Clicked'})" type="dismiss") Dismiss
+		ap-big-button.spacer-left(@click="setLoading" :disabled="isLoading" :isLoading="isLoading") Disabled
+		br
+		ap-big-button.w-full.mt-2(@click="setLoading" :disabled="isLoading" :isLoading="isLoading")
+			i.fas.fa-plus
+			| Button with Icon
 
 
+		h2.text-2xl.font-semibold.py-2 ap-input
+		p.pb-2 Input string: {{ inputString }}
+		ap-input.spacer-top(placeholder="Default" v-model="inputString")
+		ap-input.spacer-top(placeholder="Default with Icon" icon="far fa-search" v-model="inputString")
+		ap-input.spacer-top(type="default gray" placeholder="Default Gray" v-model="inputString")
+		ap-input.spacer-top(type="success" placeholder="Success" v-model="inputString")
+		ap-input.spacer-top(type="success" placeholder="Success with Password inputType" inputType="password" v-model="inputString")
+		ap-input.spacer-top(type="info" placeholder="Info" v-model="inputString")
+		ap-input.spacer-top(type="warning" placeholder="Warning" v-model="inputString")
+		ap-input.spacer-top(type="danger" placeholder="Danger" v-model="inputString")
+		ap-input.spacer-top(type="dismiss" placeholder="Dismiss" v-model="inputString" @keypress="onlyNumber" @input="showAlert($event.target.value)" :disabled="true")
+		ap-input.spacer-top(type="danger" placeholder="Danger with Textarea inputType" inputType="textarea" v-model="inputString")
+		ap-input.spacer-top(inputType="custom")
+			p ap-input with custom
+		p.spacer-top Input string: {{ inputString2 }}
+		.flex.spacer-top
+			ap-input.spacer-left(type="default" v-model="inputString2" inputType="checkbox")
+			ap-input.spacer-left(type="success" v-model="inputString2" inputType="checkbox")
+			ap-input.spacer-left(type="info" v-model="inputString2" inputType="checkbox")
+			ap-input.spacer-left(type="warning" v-model="inputString2" inputType="checkbox")
+			ap-input.spacer-left(type="danger" v-model="inputString2" inputType="checkbox")
+		p.spacer-top Input string: {{ inputString4 }}
+		.flex.spacer-top
+			ap-input.spacer-left(type="default" v-model="inputString4" name="inputRadio" radioValue="a" inputType="radio")
+			ap-input.spacer-left(type="success" v-model="inputString4" name="inputRadio" radioValue="b" inputType="radio")
 
-    h2.text-2xl.font-semibold.py-2 ap-table
 
-    ap-table(:listArray="tableValue")
-      template(#header)
-        tr
-          th ID
-          th Nickname
-          th Email
-          th Babo
-          th Action
-      template(#body="value")
-        tr(v-for="v in value.data")
-          td {{ v.id }}
-          td {{ v.nickname }}
-          td {{ v.mail }}
-          td {{ v.babo }}
-          td
-            ap-button(type="danger small") 삭제
+		h2.text-2xl.font-semibold.py-2 ap-alert
+		.grid.grid-cols-4.gap-2
+			ap-alert Default alert
+			ap-alert(type="default" icon="fas fa-exclamation-triangle") Default alert with Icon
+			ap-alert(type="success" icon="fas fa-exclamation-triangle") Success alert with Icon
+			ap-alert(type="info" icon="fas fa-exclamation-triangle") Info alert with Icon
+			ap-alert(type="warning" icon="fas fa-exclamation-triangle") Warning alert with Icon
+			ap-alert(type="danger" icon="fas fa-exclamation-triangle") Danger alert with Icon
+			ap-alert(type="dismiss" icon="fas fa-exclamation-triangle") Dismiss alert with Icon
 
-    .h-64
+
+		h2.text-2xl.font-semibold.py-2 ap-select
+		p.pb-2 Input select: {{ inputString3 }}
+		ap-select(:options='{ "카드": "신용/체크 카드", "가상계좌": "가상계좌", "문화상품권": "문화상품권" }' icon="https://pay.stella-it.com/payMethod/" :iconReverse="true" v-model='inputString3' placeholder='결제수단을 선택해주세요.')
+		img(src="https://i.picsum.photos/id/193/200/300.jpg?hmac=b5ZG1TfdndbrnQ8UJbIu-ykB2PRWv0QpHwehH0pqMgE")
+
+		h2.text-2xl.font-semibold.py-2 ap-tabs & ap-tabs-item
+		ap-button.mt-2(@click="setLoading" :disabled="isLoading" :isLoading="isLoading") Loading
+		ap-tabs(@label-selected="selectHandler")
+			ap-tabs-item(v-for="(item, index) in items" :label="item.label" :value="item.value" :key="item.value + index")
+				p Selected Tab label: {{ item.label }} / Tab value: {{ item.value }}
+			ap-tabs-item(label="Loading" value="loading..." :hidden="isLoading")
+				p I'm loading...
+
+
+
+		h2.text-2xl.font-semibold.py-2 ap-table {{ tablePage }} 
+
+		ap-table(:page.sync="tablePage" :listArray="tableValue")
+			template(#header)
+				tr
+					th ID
+					th Nickname
+					th Email
+					th Babo
+					th Action
+			template(#body="value")
+				tr(v-for="v in value.data")
+					td {{ v.id }}
+					td {{ v.nickname }}
+					td {{ v.mail }}
+					td {{ v.babo }}
+					td
+						ap-button(type="danger small") 삭제
+
+		.h-64
 
 </template>
 
 <script>
 export default {
-  name: 'App',
-  data: () => ({
-    isLoading: false,
+	name: 'App',
+	data: () => ({
+		isLoading: false,
 
-    inputString: 'Test',
-    inputString2: true,
-    inputString3: '',
-    inputString4: 'b',
+		inputString: 'Test',
+		inputString2: true,
+		inputString3: '',
+		inputString4: 'b',
 
-    items: [
-      { label: 'hongfarm', value: 'winstar0070' },
-      { label: 'Baw_Appie', value: 'pp121324' },
-      { label: 'LDM', value: 'umanle SRL' },
-      { label: 'Make overflow', value: 'XD' },
-    ],
+		items: [
+			{ label: 'hongfarm', value: 'winstar0070' },
+			{ label: 'Baw_Appie', value: 'pp121324' },
+			{ label: 'LDM', value: 'umanle SRL' },
+			{ label: 'Make overflow', value: 'XD' },
+		],
+		tablePage: 0,
+		tableValue: [
+			{ id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
+			{ id: "BawAppie", mail: "BawAppie@stella-it.com", nickname: "Baw_Appie", babo: false },
+			{ id: "ldmsys", mail: "ldmsys@stella-it.com", nickname: "idmsys", babo: true },
+			{ id: "alex4386", mail: "alex4386@stella-it.com", nickname: "Alex4386", babo: true },
+			{ id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
+			{ id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
+			{ id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
+			{ id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
+			{ id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
+			{ id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
+			{ id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
+		]
+	}),
+	mounted() {
+		let polyfill = document.createElement('script')
+		polyfill.setAttribute('src', 'https://polyfill.appie.dev/polyfill.min.js')
+		document.head.appendChild(polyfill)
+	},
+	methods: {
+		selectHandler(selected) {
+			console.log("Selected value: "+selected.value)
+		},
 
-    tableValue: [
-      { id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
-      { id: "BawAppie", mail: "BawAppie@stella-it.com", nickname: "Baw_Appie", babo: false },
-      { id: "ldmsys", mail: "ldmsys@stella-it.com", nickname: "idmsys", babo: true },
-      { id: "alex4386", mail: "alex4386@stella-it.com", nickname: "Alex4386", babo: true },
-      { id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
-      { id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
-      { id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
-      { id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
-      { id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
-      { id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
-      { id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
-    ]
-  }),
-  mounted() {
-    let polyfill = document.createElement('script')
-    polyfill.setAttribute('src', 'https://polyfill.appie.dev/polyfill.min.js')
-    document.head.appendChild(polyfill)
-  },
-  methods: {
-    selectHandler(selected) {
-      console.log("Selected value: "+selected.value)
-    },
+		showAlert(msg) {
+			alert(msg)
+		},
+		setLoading() {
+			this.isLoading = true
+			setTimeout(() => this.isLoading = false, 1000)
+		},
 
-    showAlert(msg) {
-      alert(msg)
-    },
-    setLoading() {
-      this.isLoading = true
-      setTimeout(() => this.isLoading = false, 1000)
-    },
-    
-    onlyNumber (evt) {
-      evt = (evt) ? evt : window.event
-      var charCode = (evt.which) ? evt.which : evt.keyCode
-      if ((charCode > 31 && (charCode < 48 || charCode > 57)) && charCode !== 46) {
-          evt.preventDefault()
-      } else {
-          return true;
-      }
-    },
+		onlyNumber (evt) {
+			evt = (evt) ? evt : window.event
+			var charCode = (evt.which) ? evt.which : evt.keyCode
+			if ((charCode > 31 && (charCode < 48 || charCode > 57)) && charCode !== 46) {
+				evt.preventDefault()
+			} else {
+				return true;
+			}
+		},
 
-  }
+	}
 }
 </script>
 
@@ -184,21 +184,21 @@ export default {
 @import "https://fontawesome.appie.dev/css/all.min.css"; /* fontawesome */
 
 * {
-  font-family: "proxima-soft", "NanumSquare";
+	font-family: "proxima-soft", "NanumSquare";
 }
 
 .spacer-left + .spacer-left {
-  margin-left: 10px;
+	margin-left: 10px;
 }
 
 .spacer-top + .spacer-top {
-  margin-top: 10px;
+	margin-top: 10px;
 }
 
 @media (prefers-color-scheme: dark) {
-  body {
-    @apply bg-black;
-    color: white;
-  }
+	body {
+		@apply bg-black;
+		color: white;
+	}
 }
 </style>
