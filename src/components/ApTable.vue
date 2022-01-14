@@ -15,10 +15,19 @@
 <script>
 export default {
 	name: 'ApTable',
+	data () {
+		return {
+			pageNum: 0 
+		}
+	},
+	model: {
+		prop: 'pageNum',
+		event: 'change'
+	},
 	props: {
 		listArray: {
 			type: Array,
-			required: true
+			required: false,
 		},
 		pageSize: {
 			type: Number,
@@ -34,11 +43,6 @@ export default {
 			default: "Next"
 		},
 		
-		pageNum: {
-			type: Number,
-			required: false,
-			default: 0,
-		},
 		listLength: {
 			type: Number,
 			required: false
@@ -48,22 +52,27 @@ export default {
 			required: false
 		}
 	},
+	watch: {
+		pageNum(newValue) {
+			this.$emit('change', newValue)
+		}
+	},
 	methods: {
 		nextPage () {
 			if(this.pageNum >= this.pageCount - 1) return
-			this.pageNum += 1;
+			this.pageNum += 1
 		},
 		prevPage () {
 			if(this.pageNum === 0) return
-			this.pageNum -= 1;
+			this.pageNum -= 1
 		}
 	},
 	computed: {
 		pageCount () {
-			let listLeng = this.listLength || this.listArray.length
+			let listLen = this.listLength || this.listArray?.length
 			let listSize = this.pageSize
-			let page = Math.floor(listLeng / listSize)
-			if (listLeng % listSize > 0) page += 1
+			let page = Math.floor(listLen / listSize)
+			if (listLen % listSize > 0) page += 1
 			return page
 		},
 		getPaginatedData () {
