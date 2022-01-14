@@ -5,7 +5,7 @@
 				thead
 					slot(name="header")
 				tbody
-					slot(name="body" :data="paginatedData")
+					slot(name="body" :data="getPaginatedData")
 		.tableButtons(v-if="!(pageCount == 0 || pageCount == 1)")
 			ap-button.tableButton(class="hover:border-black" @click='prevPage') {{ prevText }}
 			ap-button.tableButton(type="dismiss" @click="pageNum = 0") {{ pageNum + 1 }} / {{ pageCount }}
@@ -15,11 +15,6 @@
 <script>
 export default {
 	name: 'ApTable',
-	data () {
-		return {
-			pageNum: 0
-		}
-	},
 	props: {
 		listArray: {
 			type: Array,
@@ -37,6 +32,20 @@ export default {
 		nextText: {
 			type: String,
 			default: "Next"
+		},
+		
+		pageNum: {
+			type: Number,
+			required: false,
+			default: 0,
+		},
+		listLength: {
+			type: Number,
+			required: false
+		},
+		paginatedData: {
+			type: Array,
+			required: false
 		}
 	},
 	methods: {
@@ -51,13 +60,14 @@ export default {
 	},
 	computed: {
 		pageCount () {
-			let listLeng = this.listArray.length
+			let listLeng = this.listLength || this.listArray.length
 			let listSize = this.pageSize
 			let page = Math.floor(listLeng / listSize)
 			if (listLeng % listSize > 0) page += 1
 			return page
 		},
-		paginatedData () {
+		getPaginatedData () {
+			if(this.paginatedData) return this.paginatedData
 			const start = this.pageNum * this.pageSize
 			const end = start + this.pageSize
 			return this.listArray.slice(start, end)
@@ -71,7 +81,7 @@ export default {
 	@apply border-collapse
 }
 .tableWrapper {
-	@apply overflow-x-scroll overflow-y-hidden
+	@apply overflow-x-auto overflow-y-hidden
 }
 .tableButtons {
 	@apply flex justify-end mt-5 -ml-1
