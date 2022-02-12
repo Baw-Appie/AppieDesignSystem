@@ -8,7 +8,7 @@
         .input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :name="name" ref="inputRef" :disabled="disabled" tabindex="0")
             slot
         i.isIcon(:class="icon" v-if="icon")
-    .flex.w-full(v-else) 
+    .flex(v-else) 
         .flex.rounded-md.shadow-sm.relative(v-if="prefix")
             span.prefix {{ prefix }}
         .relative.flex-grow
