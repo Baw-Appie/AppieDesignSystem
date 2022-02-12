@@ -8,9 +8,12 @@
         .input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :name="name" ref="inputRef" :disabled="disabled" tabindex="0")
             slot
         i.isIcon(:class="icon" v-if="icon")
-    .relative(v-else)
-        input.input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :placeholder="placeholder" :value="value" :name="name" :checked="value" @input="inputType != 'checkbox' ? $emit('change', $event.target.value) : ''; $emit('input', $event)" @change="inputType == 'checkbox' ? $emit('change', $event.target.checked) : ''" @keypress="$emit('keypress', $event)" ref="inputRef" :disabled="disabled" :tabindex="tabindex" :autocomplete="autocomplete")
-        i.isIcon(:class="icon" v-if="icon")
+    .flex.w-full(v-else) 
+        .flex.rounded-md.shadow-sm.relative(v-if="prefix")
+            span.prefix {{ prefix }}
+        .relative.flex-grow
+            input.input(:type="inputType" :class="type + (icon ? ' hasIcon' : '') + (prefix ? ' hasPrefix' : '')" :placeholder="placeholder" :value="value" :name="name" :checked="value" @input="inputType != 'checkbox' ? $emit('change', $event.target.value) : ''; $emit('input', $event)" @change="inputType == 'checkbox' ? $emit('change', $event.target.checked) : ''" @keypress="$emit('keypress', $event)" ref="inputRef" :disabled="disabled" :tabindex="tabindex" :autocomplete="autocomplete")
+            i.isIcon(:class="icon" v-if="icon")
 </template>
 
 <script>
@@ -60,6 +63,10 @@ export default {
         autocomplete: {
             type: String,
             default: undefined
+        },
+        prefix: {
+            type: String,
+            default: undefined
         }
     },
     methods: {
@@ -71,6 +78,28 @@ export default {
 </script>
 
 <style lang="postcss" scoped>
+
+.relative {
+    @apply relative;
+}
+.flex {
+    @apply flex;
+}
+.w-full {
+    @apply w-full;
+}
+.flex-grow {
+    @apply flex-grow;
+}
+
+.prefix-wrapper {
+    @apply flex rounded-md shadow-sm relative;
+}
+.prefix {
+    @apply inline-flex items-center px-3 rounded-l-md border border-r-0 border-gray-300 bg-gray-50 text-gray-500 text-sm
+}
+
+
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
   -webkit-appearance: none;
@@ -108,7 +137,7 @@ textarea.input {
     }
 }
 .input.gray {
-    @apply bg-gray-100 border-transparent;
+    @apply bg-gray-100 border-transparent !important;
 }
 .input.default {
     @apply focus:border-light-blue-500 focus:ring-light-blue-500;
@@ -164,6 +193,9 @@ textarea.input {
 .input.hasIcon {
     @apply pl-10;
 }
+.input.hasPrefix {
+    @apply rounded-l-none;
+}
 .isIcon {
     @apply absolute left-3 transform text-gray-400 top-1/2 -translate-y-1/2;
 }
@@ -190,6 +222,10 @@ textarea.input {
     .input.gray {
         @apply border-transparent !important;
         background-color: rgba(13, 17, 28, var(--tw-bg-opacity)) !important;
+    }
+
+    .prefix {
+        @apply border-gray-700 bg-gray-900 text-gray-300;
     }
 }
 </style>

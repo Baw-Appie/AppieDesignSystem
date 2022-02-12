@@ -2,23 +2,35 @@
   transition(name='modal')
     .modal-mask
       .modal-wrapper
-        .modal-container.bg-white
-          .modal-header
-            slot(name='header')
-              | default header
-          .modal-body
-            slot(name='body')
-              | default body
-          .modal-footer
-            slot(name='footer')
-              .button-flex
-                ap-button(@click="$emit('close')") Dismiss
+        .modal-container
+          .modal-icon(:class="`modal-icon-${iconColor}`" v-if="icon")
+            slot(name='icon')
+              i.fas.fa-exclamation-triangle
+          .modal-content.flex-grow
+            .modal-header
+              slot(name='header')
+                | default header
+            .modal-body
+              slot(name='body')
+                | default body
+            .modal-footer
+              slot(name='footer')
+                .button-flex
+                  ap-button(@click="$emit('close')") Dismiss
 </template>
 
 <script>
 export default {
   name: "ApModal",
-  props: {}
+  props: {
+    iconColor: {
+      type: String,
+      default: 'info',
+      validator: (value) => {
+        return ['default', 'success', 'info', 'warning', 'danger', 'dismiss'].includes(value)
+      }
+    }
+  }
 }
 </script>
 
@@ -50,16 +62,64 @@ export default {
   width: 30rem;
   max-width: 90vw;
   margin: 0px auto;
-  padding: 20px 25px;
+  padding: 20px 20px;
   border-radius: 15px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, .33);
   transition: all .3s ease;
   box-sizing: border-box;
   background-color: white;
+  @apply bg-white flex;
+}
+
+.modal-icon {
+  @apply mx-auto flex-shrink-0 flex items-center justify-center h-10 w-10 rounded-full mr-3;
+  &.modal-icon-default {
+    @apply bg-opacity-90 bg-light-blue-200;
+  }
+  &.modal-icon-success {
+    @apply bg-opacity-90 bg-green-200;
+  }
+  &.modal-icon-info {
+    @apply bg-opacity-90 bg-blue-200;
+  }
+  &.modal-icon-warning {
+    @apply bg-opacity-90 bg-yellow-200;
+  }
+  &.modal-icon-danger {
+    @apply bg-opacity-90 bg-red-200;
+  }
+  &.modal-icon-dismiss {
+    @apply bg-opacity-90 bg-gray-200;
+  }
+}
+.modal-icon {
+  & > i {
+    @apply h-6 w-6 flex items-center justify-center;
+  }
+  
+  &.modal-icon-default > i {
+    @apply text-light-blue-600;
+  }
+  &.modal-icon-success > i {
+    @apply text-green-600;
+  }
+  &.modal-icon-info > i {
+    @apply text-blue-600;
+  }
+  &.modal-icon-warning > i {
+    @apply text-yellow-600;
+  }
+  &.modal-icon-danger > i {
+    @apply text-red-600;
+  }
+  &.modal-icon-dismiss > i {
+    @apply text-gray-600;
+  }
 }
 
 .modal-body {
-  margin: 20px 0;
+  margin: 10px 0;
+  @apply text-sm text-gray-600;
 }
 
 .modal-enter {
@@ -96,6 +156,9 @@ export default {
 @media (prefers-color-scheme: dark) {
   .modal-container {
     background-color: rgba(7, 9, 15, var(--tw-bg-opacity))
+  }
+  .modal-body {
+    @apply text-sm text-gray-300;
   }
 }
 </style>
