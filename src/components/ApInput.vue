@@ -73,7 +73,7 @@ export default {
         },
         suffix: {
             type: String,
-            default: "suffix"
+            default: undefined
         }
     },
     methods: {
