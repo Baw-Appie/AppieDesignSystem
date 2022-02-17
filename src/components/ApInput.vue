@@ -1,19 +1,22 @@
 <template lang="pug">
     .relative(v-if="inputType == 'textarea'")
         textarea.input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :placeholder="placeholder" :value="value" :name="name" :checked="value" @input="inputType != 'checkbox' ? $emit('change', $event.target.value) : ''; $emit('input', $event)" @change="inputType == 'checkbox' ? $emit('change', $event.target.checked) : ''" @keypress="$emit('keypress', $event)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
-    .relative(v-else-if="inputType == 'radio'")
-        input.input(:type="inputType" :class="type" :value="radioValue" :checked="radioValue == value" :name="name" @change="$emit('change', $event.target.value);" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
-        i.isIcon(:class="icon" v-if="icon")
+    .relative.inline-flex(v-else-if="inputType == 'radio'")
+        input.input(type="radio" :class="type" :value="radioValue" :checked="radioValue == value" :name="name" @change="$emit('change', $event.target.value);" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
+    .relative.inline-flex(v-else-if="inputType == 'checkbox'")
+        input.input(type="checkbox" :class="type" :value="value" :checked="value" :name="name" @input="$emit('input', $event)" @change="$emit('change', $event.target.checked)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
     .relative(v-else-if="inputType == 'custom'")
         .input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :name="name" ref="inputRef" :disabled="disabled" tabindex="0")
             slot
         i.isIcon(:class="icon" v-if="icon")
-    .flex(v-else) 
+    .flex.group(v-else) 
         .flex.rounded-md.shadow-sm.relative(v-if="prefix")
             span.prefix {{ prefix }}
         .relative.flex-grow
-            input.input(:type="inputType" :class="type + (icon ? ' hasIcon' : '') + (prefix ? ' hasPrefix' : '')" :placeholder="placeholder" :value="value" :name="name" :checked="value" @input="inputType != 'checkbox' ? $emit('change', $event.target.value) : ''; $emit('input', $event)" @change="inputType == 'checkbox' ? $emit('change', $event.target.checked) : ''" @keypress="$emit('keypress', $event)" ref="inputRef" :disabled="disabled" :tabindex="tabindex" :autocomplete="autocomplete")
+            input.input(:type="inputType" :class="type + (icon ? ' hasIcon' : '') + (prefix ? ' hasPrefix' : '') + (suffix ? ' hasSuffix' : '')" :placeholder="placeholder" :value="value" :name="name" :checked="value" @input="$emit('change', $event.target.value); $emit('input', $event)" @keypress="$emit('keypress', $event)" ref="inputRef" :disabled="disabled" :tabindex="tabindex" :autocomplete="autocomplete")
             i.isIcon(:class="icon" v-if="icon")
+        .flex.rounded-md.shadow-sm.relative(v-if="suffix")
+            span.suffix {{ suffix }}
 </template>
 
 <script>
@@ -67,6 +70,10 @@ export default {
         prefix: {
             type: String,
             default: undefined
+        },
+        suffix: {
+            type: String,
+            default: "suffix"
         }
     },
     methods: {
@@ -91,12 +98,18 @@ export default {
 .flex-grow {
     @apply flex-grow;
 }
+.inline-flex {
+    @apply flex-grow;
+}
 
 .prefix-wrapper {
     @apply flex rounded-md shadow-sm relative;
 }
 .prefix {
     @apply inline-flex items-center px-3 rounded-l-md border border-r-0 border-gray-300 bg-gray-50 text-gray-500 text-sm
+}
+.suffix {
+    @apply inline-flex items-center px-3 rounded-r-md border border-l-0 border-gray-300 bg-gray-50 text-gray-500 text-sm
 }
 
 
@@ -196,6 +209,9 @@ textarea.input {
 .input.hasPrefix {
     @apply rounded-l-none;
 }
+.input.hasSuffix {
+    @apply rounded-r-none z-10;
+}
 .isIcon {
     @apply absolute left-3 transform text-gray-400 top-1/2 -translate-y-1/2;
 }
@@ -224,7 +240,7 @@ textarea.input {
         background-color: rgba(13, 17, 28, var(--tw-bg-opacity)) !important;
     }
 
-    .prefix {
+    .prefix, .suffix {
         @apply border-gray-700 bg-gray-900 text-gray-300;
     }
 }

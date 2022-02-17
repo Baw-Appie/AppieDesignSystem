@@ -40,7 +40,7 @@
 
 		h2.text-2xl.font-semibold.py-2 ap-input
 		p.pb-2 Input string: {{ inputString }}
-		ap-input.spacer-top(placeholder="Default" v-model="inputString" prefix="https://")
+		ap-input.spacer-top(placeholder="Default" v-model="inputString" prefix="https://" suffix=".mcsv.kr")
 		ap-input.spacer-top(placeholder="Default with Icon" icon="far fa-search" v-model="inputString")
 		ap-input.spacer-top(type="default gray" placeholder="Default Gray" v-model="inputString")
 		ap-input.spacer-top(type="success" placeholder="Success" v-model="inputString")
