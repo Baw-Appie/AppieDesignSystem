@@ -1,9 +1,11 @@
 <template lang="pug">
-	button.button(:type="buttonType" :class="type" @click="$emit('click')" :disabled="disabled")
-		slot
+button.button(:type="buttonType" :class="type" @click="onClick" :disabled="disabled")
+	slot
 </template>
 
 <script>
+import { isVue2 } from "vue-demi"
+
 export default {
 	name: 'ApBigButton',
 	props: {
@@ -25,7 +27,12 @@ export default {
 			type: Boolean,
 			default: false
 		}
-	}
+	},
+    methods: {
+        onClick () {
+            if(isVue2) this.$emit('click')
+        }
+    }
 }
 </script>
 

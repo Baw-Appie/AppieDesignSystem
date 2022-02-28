@@ -1,15 +1,15 @@
 <template lang="pug">
-	div
-		.tableWrapper
-			table.table
-				thead
-					slot(name="header")
-				tbody
-					slot(name="body" :data="getPaginatedData")
-		.tableButtons(v-if="!(pageCount == 0 || pageCount == 1)")
-			ap-button.tableButton(class="hover:border-black" @click='prevPage') {{ prevText }}
-			ap-button.tableButton(type="dismiss" @click="pageNum = 0") {{ pageNum + 1 }} / {{ pageCount }}
-			ap-button.tableButton(class="hover:border-black" @click='nextPage') {{ nextText }}
+div
+	.tableWrapper
+		table.table
+			thead
+				slot(name="header")
+			tbody
+				slot(name="body" :data="getPaginatedData")
+	.tableButtons(v-if="!(pageCount == 0 || pageCount == 1)")
+		ap-button.tableButton(class="hover:border-black" @click='prevPage') {{ prevText }}
+		ap-button.tableButton(type="dismiss" @click="pageNum = 0") {{ pageNum + 1 }} / {{ pageCount }}
+		ap-button.tableButton(class="hover:border-black" @click='nextPage') {{ nextText }}
 </template>
 
 <script>
@@ -91,16 +91,56 @@ export default {
 
 <style lang="postcss" scoped>
 .table {
-	@apply border-collapse
+	@apply border-collapse table-auto w-full text-center rounded-lg border-separate border-gray-200;
+	border-spacing: 0;
 }
 .tableWrapper {
-	@apply overflow-x-auto overflow-y-hidden
+	@apply overflow-x-auto overflow-y-hidden;
 }
 .tableButtons {
-	@apply flex justify-end mt-5 -ml-1
+	@apply flex justify-end mt-5 -ml-1;
 }
 .tableButton {
-	@apply mx-1
+	@apply mx-1;
+}
+
+:deep(*) {
+	tr, td, th {
+		@apply whitespace-nowrap;
+	}
+
+	td {
+		@apply px-4 py-2 border text-sm font-light tracking-tighter border-gray-200;
+		word-spacing: .1px;
+	}
+
+	th {
+		@apply px-4 py-2 border font-semibold border-gray-200;
+	}
+	th:first-of-type {
+		border-top-left-radius: 5px;
+	}
+	th:last-of-type {
+		border-top-right-radius: 5px;
+	}
+	tr:last-of-type td:first-of-type {
+		border-bottom-left-radius: 5px;
+	}
+	tr:last-of-type td:last-of-type {
+		border-bottom-right-radius: 5px;
+	}
+
+	th {
+		@apply bg-gray-100;
+	}
+	@media (prefers-color-scheme: dark) {
+		table, td, th {
+			@apply border-gray-900;
+		}
+		th {
+			@apply bg-gray-900;
+		}
+	}
 }
 
 tr, td, th {
@@ -114,11 +154,6 @@ td {
 
 th {
 	@apply px-4 py-2 border font-semibold border-gray-200;
-}
-
-table {
-	@apply table-auto w-full text-center rounded-lg border-separate border-gray-200;
-	border-spacing: 0;
 }
 th:first-of-type {
 	border-top-left-radius: 5px;

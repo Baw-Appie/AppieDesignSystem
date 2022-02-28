@@ -4,6 +4,8 @@
   "private": false,
   "scripts": {
     "serve": "vue-cli-service serve",
+    "serve2": "vue-demi-switch 2 && node swap-vue.js 2 && vue-cli-service serve",
+    "serve3": "vue-demi-switch 3 && node swap-vue.js 3 && vue-cli-service serve",
     "build": "vue-cli-service build --target lib ./src/main.module.js",
     "lint": "vue-cli-service lint",
     "build-bundle": "vue-cli-service build --target lib ./src/main.module.js",
@@ -17,39 +19,37 @@
     "registry": "https://gitlab+deploy-token-451259:aPTUxJfmEzGP8fz7ksy3@gitlab.com/api/v4/projects/26497505/packages/npm/"
   },
   "dependencies": {
+    "@vue/composition-api": "^1.4.9",
     "core-js": "^3.6.5",
+    "postcss-import": "^14.0.2",
     "v-click-outside": "^3.1.2",
-    "vue": "^2.6.11",
+    "vue-demi": "^0.12.1",
     "vue-loader": "^15.9.6"
   },
   "devDependencies": {
-    "@tailwindcss/forms": "^0.3.3",
-    "@vue/cli-plugin-babel": "~4.5.0",
-    "@vue/cli-plugin-eslint": "~4.5.0",
-    "@vue/cli-service": "~4.5.0",
-    "autoprefixer": "^9.8.6",
+    "@tailwindcss/forms": "^0.4.0",
+    "@vue/cli-plugin-babel": "^5.0.1",
+    "@vue/cli-service": "^5.0.1",
+    "autoprefixer": "^10.4.2",
     "babel-eslint": "^10.1.0",
     "eslint": "^6.7.2",
     "eslint-plugin-vue": "^6.2.2",
-    "postcss": "^7.0.35",
+    "postcss": "^8.4.7",
     "pug": "^3.0.2",
     "pug-plain-loader": "^1.1.0",
-    "tailwindcss": "npm:@tailwindcss/postcss7-compat@^2.1.2",
-    "vue-template-compiler": "^2.6.11"
+    "tailwindcss": "^3.0.23",
+    "vue2": "npm:vue@2",
+    "vue-template-compiler": "^2.6.14",
+    "vue3": "npm:vue@3"
   },
-  "eslintConfig": {
-    "root": true,
-    "env": {
-      "node": true
-    },
-    "extends": [
-      "plugin:vue/essential",
-      "eslint:recommended"
-    ],
-    "parserOptions": {
-      "parser": "babel-eslint"
-    },
-    "rules": {}
+  "peerDependencies": {
+    "@vue/composition-api": "^1.0.0-rc.1",
+    "vue": "^2.0.0 || >=3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@vue/composition-api": {
+      "optional": true
+    }
   },
   "browserslist": [
     "> 1%",

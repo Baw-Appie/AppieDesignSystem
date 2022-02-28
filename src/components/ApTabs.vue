@@ -1,15 +1,18 @@
 <template lang="pug">
-    div
-      .tab-container
+div
+    .tab-container
         .tab-flex
-          .item-wrapper(v-for="(item, index) in titles" :key="item.value + index" @click="select(item)" :class="{ disabled }" v-if="!item.hidden")
-            .tab-item(:class="{ active: isSelected(item.value) }")
-              component(:is="item.icon" v-show="item.icon" class="icon")
-              .tab-item-label {{ item.label }}
-      slot
+            template(v-for="(item, index) in titles")
+                .item-wrapper(@click="select(item)" :class="{ disabled }" v-if="!item.hidden")
+                    .tab-item(:class="{ active: isSelected(item.value) }")
+                        component(:is="item.icon" v-show="item.icon" class="icon")
+                        .tab-item-label {{ item.label }}
+    slot
 </template>
 
 <script>
+import { isVue3 } from 'vue-demi'
+
 export default {
   name: 'ApTabs',
   data: () => ({
@@ -26,12 +29,20 @@ export default {
   methods: {
     appendTabs(defaultSetting) {
       this.titles = []
-      this.titles = this.$children
-        .filter(item => item.$options.name === 'ApTabsItem')
-        .map(item => {
-          const { label, value, active, icon, hidden } = item
-          return { label, value, active, icon, hidden }
+      if(isVue3) {
+        let tabsComponents = this.$slots.default().filter(item => item.type.name === 'ApTabsItem').concat(this.$slots.default().filter(item => item.type?.name != 'ApTabsItem' ).map(v => v.children)[0].filter(item => item.type.name === 'ApTabsItem'))
+        this.titles = tabsComponents.map(item => {
+            const { label, value, active, icon, hidden } = item.props
+            return { label, value, active, icon, hidden }
         })
+      } else {
+        this.titles = this.$children
+            .filter(item => item.$options.name === 'ApTabsItem')
+            .map(item => {
+                const { label, value, active, icon, hidden } = item
+                return { label, value, active, icon, hidden }
+            })
+      }
       const activeTab = this.titles.find(item => this.selected == item.value)
       if (activeTab) {
         this.select(activeTab, defaultSetting)

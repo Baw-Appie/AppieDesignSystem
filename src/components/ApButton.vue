@@ -1,11 +1,13 @@
 <template lang="pug">
-	button.button(:type="buttonType" :class="type" @click="$emit('click')" :disabled="disabled" :data-loading="isLoading")
-		.loadingIcon
-			.loader
-		slot
+button.button(:type="buttonType" :class="type" @click="onClick" :disabled="disabled" :data-loading="isLoading")
+	.loadingIcon
+		.loader
+	slot
 </template>
 
 <script>
+import { isVue2 } from "vue-demi"
+
 export default {
 	name: 'ApButton',
 	props: {
@@ -31,7 +33,12 @@ export default {
 			type: Boolean,
 			default: false
 		}
-	}
+	},
+    methods: {
+        onClick () {
+            if(isVue2) this.$emit('click')
+        }
+    }
 }
 </script>
 
@@ -59,14 +66,19 @@ export default {
 
 .button {
 	@apply rounded-md text-sm font-medium px-4 py-2 transition-all relative ease-in;
-	& i:not(.loadingIcon) {
-		@apply mr-2;
-	}
+    :deep(*) {
+        & i:not(.loadingIcon) {
+            @apply mr-2;
+        }
+    }
+    & i:not(.loadingIcon) {
+        @apply mr-2;
+    }
 	
 	& > .loadingIcon {
 		@apply absolute opacity-0 z-0 transition-all ease-in left-3 transform top-1/2 -translate-y-1/2;
 	}
-	&[data-loading] {
+	&[data-loading="true"] {
 		@apply pl-8 !important;
 		& > .loadingIcon {
 			@apply opacity-100 z-auto;

@@ -1,22 +1,21 @@
 <template lang="pug">
-  transition(name='modal')
-    .modal-mask
-      .modal-wrapper
-        .modal-container
-          .modal-icon(:class="`modal-icon-${iconColor}`" v-if="icon")
-            slot(name='icon')
-              i.fas.fa-exclamation-triangle
-          .modal-content.flex-grow
-            .modal-header
-              slot(name='header')
-                | default header
-            .modal-body
-              slot(name='body')
-                | default body
-            .modal-footer
-              slot(name='footer')
-                .button-flex
-                  ap-button(@click="$emit('close')") Dismiss
+transition(name='modal')
+  .modal-mask
+    .modal-wrapper
+      .modal-container
+        .modal-icon(:class="`modal-icon-${iconColor}`" v-if="icon")
+          slot(name='icon')
+        .modal-content.flex-grow
+          .modal-header
+            slot(name='header')
+              | default header
+          .modal-body
+            slot(name='body')
+              | default body
+          .modal-footer
+            slot(name='footer')
+              .button-flex
+                ap-button(@click="$emit('close')") Dismiss
 </template>
 
 <script>
@@ -122,21 +121,21 @@ export default {
   @apply text-sm text-gray-600;
 }
 
-.modal-enter {
-  opacity: 0;
-}
-
+.modal-enter,
+.modal-enter-from, /* vue3 */
 .modal-leave-active {
   opacity: 0;
 }
 
 .modal-enter .modal-container,
+.modal-enter-from .modal-container, /* vue3 */
 .modal-leave-active .modal-container {
   -webkit-transform: scale(1.1);
   transform: scale(1.1);
 }
 
 .modal-enter-active,
+.modal-enter-from-active, /* vue3 */
 .modal-leave-active {
     transition: opacity .3s ease;
     .animation-content,
@@ -145,6 +144,7 @@ export default {
     }
 }
 .modal-enter,
+.modal-enter-from, /* vue3 */
 .modal-leave-active {
     opacity: 0;
     .animation-content,

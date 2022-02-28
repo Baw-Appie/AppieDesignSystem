@@ -1,11 +1,21 @@
-import Vue from 'vue'
+import { isVue3, install, Vue, createApp } from 'vue-demi'
 import App from './App.vue'
 import "./main.css";
 import { Plugin as ADS } from './main.module.js'
-Vue.use(ADS)
 
-Vue.config.productionTip = false
+if(isVue3) {
+	const app = createApp(App)
+	app.config.productionTip = false
 
-new Vue({
-  render: h => h(App),
-}).$mount('#app')
+	app.use(ADS)
+	app.mount('#app')
+} else {
+	install()
+
+	Vue.use(ADS)
+	Vue.config.productionTip = false
+
+	new Vue({
+	  render: h => h(App),
+	}).$mount('#app')
+}

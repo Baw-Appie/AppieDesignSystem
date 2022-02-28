@@ -1,8 +1,8 @@
 <template lang="pug">
-	.ap-toast-container
-		.ap-toast(:class="type && type")
-			span.message(:class="{ action: action }") {{ text }}
-			ap-button(v-if="action" auto ghost size="mini" :type="type || 'normal'" @click="handler && handler()") {{ action }}
+.ap-toast-container
+	.ap-toast(:class="type && type")
+		span.message(:class="{ action: action }") {{ text }}
+		ap-button(v-if="action" :type="type || 'primary'" @click="handler && handler()") {{ action }}
 </template>
 
 <script>
