@@ -3,14 +3,14 @@ const colors = require('tailwindcss/colors')
 
 module.exports = {
   mode: 'jit',
-  purge: [
+  content: [
     './src/**/*.vue',
   ],
   darkMode: 'media', // or 'media' or 'class'
   theme: {
     extend: {
       colors: {
-        'light-blue': colors.lightBlue,
+        'light-blue': colors.sky,
         cyan: colors.cyan,
       },
     },

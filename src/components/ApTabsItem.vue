@@ -1,6 +1,6 @@
 <template lang="pug">
-    .tab-content(v-if="isActive")
-        slot
+.tab-content(v-if="isActive")
+  slot
 </template>
 
 <script>

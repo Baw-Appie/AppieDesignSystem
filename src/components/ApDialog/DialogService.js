@@ -1,24 +1,31 @@
-import Vue from 'vue'
 import Dialog from './dialog'
+import { isVue3, h, render, Vue2 } from 'vue-demi'
 
-const DialogComponent = Vue.extend(Dialog)
+const DialogComponent = isVue3 ? null : Vue2.extend(Dialog)
 
-function open(propsData) {
-    return new DialogComponent({
-        el: document.createElement('div'),
-        propsData
-    })
-}
-
-const hooks = () => ({
+const hooks = vue => ({
     alert(content) {
         if(typeof content == "string") content = { message: content, canCancel: false }
-        var instance = open(content)
-        instance.$mount()
-        window.document.body.appendChild(instance.$el)
+        if(isVue3) {
+            let el = document.createElement('div')
+            let instance = h(Dialog, Object.assign(content, { el }))
+            instance.appContext = vue._context
+            render(instance, el)
+            window.document.body.appendChild(el)
+        } else {
+            let instance = new DialogComponent({
+                el: document.createElement('div'),
+                propsData: content
+            })
+            instance.$mount()
+            window.document.body.appendChild(instance.$el)
+        }
     }
 })
 
 export default {
-  install: vue => (vue.prototype.$dialog = hooks(vue)),
+  install: vue => {
+    if(isVue3) vue.config.globalProperties.$dialog = hooks(vue)
+    else vue.prototype.$dialog = hooks(vue)
+  },
 }

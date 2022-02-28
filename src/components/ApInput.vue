@@ -1,30 +1,30 @@
 <template lang="pug">
-    .relative(v-if="inputType == 'textarea'")
-        textarea.input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :placeholder="placeholder" :value="value" :name="name" :checked="value" @input="inputType != 'checkbox' ? $emit('change', $event.target.value) : ''; $emit('input', $event)" @change="inputType == 'checkbox' ? $emit('change', $event.target.checked) : ''" @keypress="$emit('keypress', $event)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
-    .relative.inline-flex(v-else-if="inputType == 'radio'")
-        input.input(type="radio" :class="type" :value="radioValue" :checked="radioValue == value" :name="name" @change="$emit('change', $event.target.value);" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
-    .relative.inline-flex(v-else-if="inputType == 'checkbox'")
-        input.input(type="checkbox" :class="type" :value="value" :checked="value" :name="name" @input="$emit('input', $event)" @change="$emit('change', $event.target.checked)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
-    .relative(v-else-if="inputType == 'custom'")
-        .input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :name="name" ref="inputRef" :disabled="disabled" tabindex="0")
-            slot
+.relative(v-if="inputType == 'textarea'")
+    textarea.input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :placeholder="placeholder" :value="modelValue" :name="name" :checked="modelValue" @input="inputType != 'checkbox' ? $emit('update:modelValue', $event.target.value) : ''; $emit('input', $event)" @change="inputType == 'checkbox' ? $emit('update:modelValue', $event.target.checked) : ''" @keypress="$emit('keypress', $event)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
+.relative.inline-flex(v-else-if="inputType == 'radio'")
+    input.input(type="radio" :class="type" :value="radioValue" :checked="radioValue == modelValue" :name="name" @change="$emit('update:modelValue', $event.target.value);" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
+.relative.inline-flex(v-else-if="inputType == 'checkbox'")
+    input.input(type="checkbox" :class="type" :value="modelValue" :checked="modelValue" :name="name" @input="$emit('input', $event)" @change="$emit('update:modelValue', $event.target.checked)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
+.relative(v-else-if="inputType == 'custom'")
+    .input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :name="name" ref="inputRef" :disabled="disabled" tabindex="0")
+        slot
+    i.isIcon(:class="icon" v-if="icon")
+.flex.group(v-else) 
+    .flex.rounded-md.shadow-sm.relative(v-if="prefix")
+        span.prefix {{ prefix }}
+    .relative.flex-grow
+        input.input(:type="inputType" :class="type + (icon ? ' hasIcon' : '') + (prefix ? ' hasPrefix' : '') + (suffix ? ' hasSuffix' : '')" :placeholder="placeholder" :value="modelValue" :name="name" :checked="modelValue" @input="$emit('update:modelValue', $event.target.value); $emit('input', $event)" @keypress="$emit('keypress', $event)" ref="inputRef" :disabled="disabled" :tabindex="tabindex" :autocomplete="autocomplete")
         i.isIcon(:class="icon" v-if="icon")
-    .flex.group(v-else) 
-        .flex.rounded-md.shadow-sm.relative(v-if="prefix")
-            span.prefix {{ prefix }}
-        .relative.flex-grow
-            input.input(:type="inputType" :class="type + (icon ? ' hasIcon' : '') + (prefix ? ' hasPrefix' : '') + (suffix ? ' hasSuffix' : '')" :placeholder="placeholder" :value="value" :name="name" :checked="value" @input="$emit('change', $event.target.value); $emit('input', $event)" @keypress="$emit('keypress', $event)" ref="inputRef" :disabled="disabled" :tabindex="tabindex" :autocomplete="autocomplete")
-            i.isIcon(:class="icon" v-if="icon")
-        .flex.rounded-md.shadow-sm.relative(v-if="suffix")
-            span.suffix {{ suffix }}
+    .flex.rounded-md.shadow-sm.relative(v-if="suffix")
+        span.suffix {{ suffix }}
 </template>
 
 <script>
 export default {
     name: 'ApInput',
     model: {
-        prop: 'value',
-        event: 'change'
+        prop: 'modelValue',
+        event: 'update:modelValue',
     },
     props: {
         type: {
@@ -49,7 +49,7 @@ export default {
         radioValue: {
             default: ''
         },
-        value: {
+        modelValue: {
             default: ''
         },
         icon: {
@@ -85,7 +85,7 @@ export default {
 </script>
 
 <style lang="postcss" scoped>
-
+/* 
 .relative {
     @apply relative;
 }
@@ -101,7 +101,7 @@ export default {
 .inline-flex {
     @apply flex-grow;
 }
-
+ */
 .prefix-wrapper {
     @apply flex rounded-md shadow-sm relative;
 }
@@ -142,9 +142,6 @@ textarea.input {
 }
 .input[type="checkbox"] {
     @apply h-4 w-4 text-light-blue-600 rounded cursor-pointer focus:ring-light-blue-500 duration-300 border-0;
-    &:focus:not(:checked) {
-        /* @apply border-gray-400 !important; */
-    }
     &:not(:checked) {
         @apply bg-gray-200;
     }

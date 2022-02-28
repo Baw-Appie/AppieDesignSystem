@@ -1,18 +1,20 @@
 <template lang="pug">
-  ap-modal(v-show="active")
-    template(#header)
-      h3.title {{ title }}
-    template(#body)
-      div(v-html="message")
-    template(#footer)
-      .button-flex
-        div(style="margin: .25rem;" v-if="canCancel")
-          ap-button(type="dismiss" @click="close()" auto) {{ dismissText }}
-        div(style="margin: .25rem;")
-          ap-button(@click="confirm()" ref="confirmButton") {{ confirmText }}
+ap-modal(v-show="active")
+  template(#header)
+    h3.title {{ title }}
+  template(#body)
+    div(v-html="message")
+  template(#footer)
+    .button-flex
+      div(style="margin: .25rem;" v-if="canCancel")
+        ap-button(type="dismiss" @click="close()" auto) {{ dismissText }}
+      div(style="margin: .25rem;")
+        ap-button(@click="confirm()" ref="confirmButton") {{ confirmText }}
 </template>
 
 <script>
+import { isVue3 } from 'vue-demi'
+
 export default {
   name: "ApDialog",
   data () {
@@ -23,7 +25,8 @@ export default {
   mounted () {
     this.active = true
     this.$nextTick(() => {
-      this.$refs.confirmButton.$el.focus()  
+      if(isVue3) console.log(this.$refs.confirmButton)
+      else this.$refs.confirmButton.$el.focus()  
     })
   },
   props: {
@@ -48,6 +51,9 @@ export default {
     canCancel: {
       type: Boolean,
       default: true
+    },
+    el: {
+      type: Object,
     }
   },
   methods: {
@@ -55,8 +61,12 @@ export default {
       this.$emit('update:active', false)
       this.active = false
       setTimeout(() => {
-        this.$destroy()
-        window.document.body.removeChild(this.$el)
+        if(isVue3) {
+          this.el.remove()
+        } else {
+          this.$destroy()
+          this.$el.remove()
+        }
       }, 150)
     },
     close () {

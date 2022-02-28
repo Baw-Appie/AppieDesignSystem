@@ -1,9 +1,9 @@
 <template lang="pug">
-    .background(:class="type")
-        .text(:class="type")
-            i.icon(v-if="icon" :class="icon+' mr-3'")
-            p
-                slot
+.background(:class="type")
+    .text(:class="type")
+        i.icon(v-if="icon" :class="icon+' mr-3'")
+        p
+            slot
                 
 </template>
 
