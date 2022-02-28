@@ -1,9 +1,9 @@
 <template lang="pug">
 .relative(v-if="inputType == 'textarea'")
     textarea.input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :placeholder="placeholder" :value="modelValue" :name="name" :checked="modelValue" @input="inputType != 'checkbox' ? $emit('update:modelValue', $event.target.value) : ''; $emit('input', $event)" @change="inputType == 'checkbox' ? $emit('update:modelValue', $event.target.checked) : ''" @keypress="$emit('keypress', $event)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
-.relative.inline-flex(v-else-if="inputType == 'radio'")
+.relative.inline(v-else-if="inputType == 'radio'")
     input.input(type="radio" :class="type" :value="radioValue" :checked="radioValue == modelValue" :name="name" @change="$emit('update:modelValue', $event.target.value);" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
-.relative.inline-flex(v-else-if="inputType == 'checkbox'")
+.relative.inline(v-else-if="inputType == 'checkbox'")
     input.input(type="checkbox" :class="type" :value="modelValue" :checked="modelValue" :name="name" @input="$emit('input', $event)" @change="$emit('update:modelValue', $event.target.checked)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
 .relative(v-else-if="inputType == 'custom'")
     .input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :name="name" ref="inputRef" :disabled="disabled" tabindex="0")
