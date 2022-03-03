@@ -1,6 +1,6 @@
 {
   "name": "@baw-appie/designsystem",
-  "version": "0.9.6",
+  "version": "0.10.0",
   "private": false,
   "scripts": {
     "serve": "vue-cli-service serve",
@@ -8,7 +8,6 @@
     "serve3": "vue-demi-switch 3 && node swap-vue.js 3 && vue-cli-service serve",
     "build": "vite build",
     "lint": "vue-cli-service lint",
-    "build-bundle": "vue-cli-service build --target lib ./src/main.module.js",
     "deploy": "npm publish"
   },
   "main": "./dist/designsystem.es.min.js",
@@ -23,6 +22,7 @@
     "core-js": "^3.6.5",
     "postcss-import": "^14.0.2",
     "v-click-outside": "^3.1.2",
+    "vite-plugin-vue2": "^1.9.3",
     "vue-demi": "^0.12.1",
     "vue-loader": "^15.9.6"
   },
@@ -40,10 +40,11 @@
     "pug-plain-loader": "^1.1.0",
     "tailwindcss": "^3.0.23",
     "vite": "^2.8.6",
+    "vue": "2",
     "vue-template-compiler": "^2.6.14",
+    "vue/compiler-sfc": "npm:@vue/compiler-sfc",
     "vue2": "npm:vue@2",
-    "vue3": "npm:vue@3",
-    "vue/compiler-sfc": "npm:@vue/compiler-sfc"
+    "vue3": "npm:vue@3"
   },
   "peerDependencies": {
     "@vue/composition-api": "^1.0.0-rc.1",
