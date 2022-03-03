@@ -93,8 +93,8 @@ export default {
 .popup {
     @apply absolute shadow-2xl rounded-lg w-full p-2 bg-white;
     @supports (backdrop-filter: blur(24px)) {
-      backdrop-filter: blur(24px);
       --tw-bg-opacity: 0.5;
+      backdrop-filter: blur(24px);
     }
 }
 .itemStyle {
@@ -124,8 +124,8 @@ export default {
     .popup {
       @apply bg-gray-800;
       @supports (backdrop-filter: blur(24px)) {
-        backdrop-filter: blur(24px);
         --tw-bg-opacity: 0.5;
+        backdrop-filter: blur(24px);
       }
     }
 }

@@ -1,4 +1,4 @@
-import Dialog from './dialog'
+import Dialog from './dialog.vue'
 import { isVue3, h, render, Vue2 } from 'vue-demi'
 
 const DialogComponent = isVue3 ? null : Vue2.extend(Dialog)

@@ -6,12 +6,12 @@
     "serve": "vue-cli-service serve",
     "serve2": "vue-demi-switch 2 && node swap-vue.js 2 && vue-cli-service serve",
     "serve3": "vue-demi-switch 3 && node swap-vue.js 3 && vue-cli-service serve",
-    "build": "vue-cli-service build --target lib ./src/main.module.js",
+    "build": "vite build",
     "lint": "vue-cli-service lint",
     "build-bundle": "vue-cli-service build --target lib ./src/main.module.js",
     "deploy": "npm publish"
   },
-  "main": "./dist/designsystem.common.js",
+  "main": "./dist/designsystem.es.min.js",
   "files": [
     "dist"
   ],
@@ -28,6 +28,7 @@
   },
   "devDependencies": {
     "@tailwindcss/forms": "^0.4.0",
+    "@vitejs/plugin-vue": "^2.2.4",
     "@vue/cli-plugin-babel": "^5.0.1",
     "@vue/cli-service": "^5.0.1",
     "autoprefixer": "^10.4.2",
@@ -38,9 +39,11 @@
     "pug": "^3.0.2",
     "pug-plain-loader": "^1.1.0",
     "tailwindcss": "^3.0.23",
-    "vue2": "npm:vue@2",
+    "vite": "^2.8.6",
     "vue-template-compiler": "^2.6.14",
-    "vue3": "npm:vue@3"
+    "vue2": "npm:vue@2",
+    "vue3": "npm:vue@3",
+    "vue/compiler-sfc": "npm:@vue/compiler-sfc"
   },
   "peerDependencies": {
     "@vue/composition-api": "^1.0.0-rc.1",

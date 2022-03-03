@@ -5,7 +5,7 @@ transition(name='modal')
       .modal-container
         .modal-icon(:class="`modal-icon-${iconColor}`" v-if="icon")
           slot(name='icon')
-        .modal-content.flex-grow
+        .modal-content
           .modal-header
             slot(name='header')
               | default header
@@ -39,6 +39,9 @@ export default {
 }
 .button-flex {
   @apply flex justify-end;
+}
+.modal-content {
+  @apply flex-grow;
 }
 .modal-mask {
   position: fixed;
@@ -156,6 +159,9 @@ export default {
 @media (prefers-color-scheme: dark) {
   .modal-container {
     background-color: rgba(7, 9, 15, var(--tw-bg-opacity))
+  }
+  .modal-header {
+    @apply text-white;
   }
   .modal-body {
     @apply text-sm text-gray-300;

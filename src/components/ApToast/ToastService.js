@@ -1,4 +1,4 @@
-import Toast from './toast'
+import Toast from './toast.vue'
 import { isVue3, h, render, Vue2 } from 'vue-demi'
 
 const ToastComponent = isVue3 ? null : Vue2.extend(Toast)
