@@ -1,9 +1,10 @@
 const path = require('path')
 const { defineConfig } = require('vite')
-import vue from '@vitejs/plugin-vue'
+// import vue from '@vitejs/plugin-vue'
+import { createVuePlugin } from 'vite-plugin-vue2'
 
 module.exports = defineConfig({
-  plugins: [vue()],
+  plugins: [createVuePlugin()],
   optimizeDeps: {
     exclude: ['vue-demi']
   },
@@ -16,9 +17,9 @@ module.exports = defineConfig({
     rollupOptions: {
       external: ['vue'],
       output: {
-        globals: {
-          vue: 'Vue'
-        },
+        // globals: {
+        //   vue: 'Vue'
+        // },
         assetFileNames: (assetInfo) => {
           if (assetInfo.name == 'style.css') return 'designsystem.css';
           return assetInfo.name;

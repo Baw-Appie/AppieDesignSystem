@@ -1,5 +1,5 @@
 import Toast from './toast.vue'
-import { isVue3, h, render, Vue2 } from 'vue-demi'
+import { isVue3, Vue2, h } from 'vue-demi'
 
 const ToastComponent = isVue3 ? null : Vue2.extend(Toast)
 
@@ -32,9 +32,10 @@ const destroyToast = (id, all) => {
   }, 500)
 }
 
-const createToast = (options, vue) => {
+const createToast = async (options, vue) => {
   let instance
   if(isVue3) {
+    const {render} = await import("vue-demi")
     const childTree = h(Object.assign(Toast, {
       mounted() {
         this.init(options)
