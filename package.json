@@ -6,7 +6,9 @@
     "serve": "vue-cli-service serve",
     "serve2": "vue-demi-switch 2 && vue-cli-service serve",
     "serve3": "vue-demi-switch 3 vue3 && vue-cli-service serve",
-    "build": "vite build",
+    "build2": "vue-demi-switch 2 && vite build -c vite-vue2.js",
+    "build3": "vue-demi-switch 3 vue3 && vite build -c vite-vue3.js",
+    "build": "yarn build2 && yarn build3",
     "lint": "vue-cli-service lint",
     "deploy": "npm publish"
   },
