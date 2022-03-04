@@ -1,11 +1,11 @@
 {
   "name": "@baw-appie/designsystem",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "private": false,
   "scripts": {
     "serve": "vue-cli-service serve",
-    "serve2": "vue-demi-switch 2 && node swap-vue.js 2 && vue-cli-service serve",
-    "serve3": "vue-demi-switch 3 && node swap-vue.js 3 && vue-cli-service serve",
+    "serve2": "vue-demi-switch 2 && vue-cli-service serve",
+    "serve3": "vue-demi-switch 3 vue3 && vue-cli-service serve",
     "build": "vite build",
     "lint": "vue-cli-service lint",
     "deploy": "npm publish"
@@ -20,9 +20,7 @@
   "dependencies": {
     "@vue/composition-api": "^1.4.9",
     "core-js": "^3.6.5",
-    "postcss-import": "^14.0.2",
     "v-click-outside": "^3.1.2",
-    "vite-plugin-vue2": "^1.9.3",
     "vue-demi": "^0.12.1",
     "vue-loader": "^15.9.6"
   },
@@ -31,24 +29,25 @@
     "@vitejs/plugin-vue": "^2.2.4",
     "@vue/cli-plugin-babel": "^5.0.1",
     "@vue/cli-service": "^5.0.1",
+    "@vue/compiler-sfc": "^3.2.31",
     "autoprefixer": "^10.4.2",
     "babel-eslint": "^10.1.0",
     "eslint": "^6.7.2",
     "eslint-plugin-vue": "^6.2.2",
     "postcss": "^8.4.7",
+    "postcss-import": "^14.0.2",
     "pug": "^3.0.2",
     "pug-plain-loader": "^1.1.0",
     "tailwindcss": "^3.0.23",
     "vite": "^2.8.6",
+    "vite-plugin-vue2": "^1.9.3",
     "vue": "2",
     "vue-template-compiler": "^2.6.14",
     "vue/compiler-sfc": "npm:@vue/compiler-sfc",
-    "vue2": "npm:vue@2",
     "vue3": "npm:vue@3"
   },
   "peerDependencies": {
-    "@vue/composition-api": "^1.0.0-rc.1",
-    "vue": "^2.0.0 || >=3.0.0"
+    "@vue/composition-api": "^1.0.0-rc.1"
   },
   "peerDependenciesMeta": {
     "@vue/composition-api": {
