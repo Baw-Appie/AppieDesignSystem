@@ -1,7 +1,5 @@
 import Toast from './toast.vue'
-import { isVue3, Vue2, h } from 'vue-demi'
-
-const ToastComponent = isVue3 ? null : Vue2.extend(Toast)
+import { isVue3, h } from 'vue-demi'
 
 const initArea = () => {
   const area = document.querySelector('.ap-toast-area')
@@ -48,6 +46,7 @@ const createToast = async (options, vue) => {
     insertToArea(initArea(), childTree.el, childTree.component.uid)
     instance.close = () => destroyToast(childTree.component.uid)
   } else {
+    const ToastComponent = vue.extend(Toast)
     instance = new ToastComponent({
       mounted() {
         this.init(options)

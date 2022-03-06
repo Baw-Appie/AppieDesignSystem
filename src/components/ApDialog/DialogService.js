@@ -1,7 +1,5 @@
 import Dialog from './dialog.vue'
-import { isVue3, Vue2, h } from 'vue-demi'
-
-const DialogComponent = isVue3 ? null : Vue2.extend(Dialog)
+import { isVue3, h } from 'vue-demi'
 
 const hooks = vue => ({
     async alert(content) {
@@ -14,6 +12,7 @@ const hooks = vue => ({
             render(instance, el)
             window.document.body.appendChild(el)
         } else {
+            const DialogComponent = vue.extend(Dialog)
             let instance = new DialogComponent({
                 el: document.createElement('div'),
                 propsData: content

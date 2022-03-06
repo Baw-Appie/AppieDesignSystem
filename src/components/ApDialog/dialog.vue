@@ -24,7 +24,7 @@ export default {
   },
   mounted () {
     this.active = true
-    this.$refs.confirmButton.focus()
+    if(this.$refs.confirmButton) this.$refs.confirmButton.focus()
   },
   props: {
     title: String,
