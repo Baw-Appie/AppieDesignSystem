@@ -24,10 +24,7 @@ export default {
   },
   mounted () {
     this.active = true
-    this.$nextTick(() => {
-      if(isVue3) console.log(this.$refs.confirmButton)
-      else this.$refs.confirmButton.$el.focus()  
-    })
+    this.$refs.confirmButton.focus()
   },
   props: {
     title: String,

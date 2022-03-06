@@ -1,5 +1,5 @@
 <template lang="pug">
-button.button(:type="buttonType" :class="type" @click="onClick" :disabled="disabled" :data-loading="isLoading")
+button.button(:type="buttonType" :class="type" @click="onClick" :disabled="disabled" :data-loading="isLoading" ref="button")
 	.loadingIcon
 		.loader
 	slot
@@ -37,6 +37,9 @@ export default {
     methods: {
         onClick () {
             if(isVue2) this.$emit('click')
+        },
+        focus () {
+            this.$nextTick(() => this.$refs.button.focus())
         }
     }
 }

@@ -3,7 +3,7 @@ transition(name='modal')
   .modal-mask
     .modal-wrapper
       .modal-container
-        .modal-icon(:class="`modal-icon-${iconColor}`" v-if="icon")
+        .modal-icon(:class="`modal-icon-${iconColor}`" v-if="$slots.icon")
           slot(name='icon')
         .modal-content
           .modal-header
