@@ -12,6 +12,7 @@ module.exports = {
       colors: {
         'light-blue': colors.sky,
         cyan: colors.cyan,
+        zinc: colors.zinc,
       },
     },
   },

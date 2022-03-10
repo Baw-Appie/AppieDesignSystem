@@ -11,6 +11,7 @@ import ApTable from './components/ApTable.vue'
 import ApToast from './components/ApToast/toast.vue'
 import ApToastService from './components/ApToast/ToastService'
 import ApModal from './components/ApModal.vue'
+import ApPopover from './components/ApPopover.vue'
 import ApDialog from './components/ApDialog/dialog.vue'
 import ApDialogService from './components/ApDialog/DialogService'
 
@@ -25,6 +26,7 @@ const components = [
     ApTable,
     ApToast,
     ApModal,
+    ApPopover,
     ApDialog,
 ]
 
@@ -51,5 +53,6 @@ export default {
     ApTable,
     ApToast,
     ApModal,
+    ApPopover,
     ApDialog,
 };

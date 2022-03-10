@@ -4,8 +4,10 @@ div.app.p-5
 	hr.my-2
 
 	h2.text-2xl.font-semibold.py-2 ap-button
-	ap-button.spacer-left(@click="$dialog.alert({title: 'OK!', message: 'Default Button Clicked.', canCancel: false, confirmText: 'Back'})") Default
-	ap-button.spacer-left(@click="showAlert('Success Button Clicked')" type="success") Success
+	ap-popover.spacer-left(text="Test")
+		ap-button(@click="$dialog.alert({title: 'OK!', message: 'Default Button Clicked.', canCancel: false, confirmText: 'Back'})") Default
+	ap-popover.spacer-left(text="홍팜바보\n애피천재")
+		ap-button(@click="showAlert('Success Button Clicked')" type="success") Success
 	ap-button.spacer-left(@click="showAlert('Info Button Clicked')" type="info") Info
 	ap-button.spacer-left(@click="showAlert('Warning Button Clicked')" type="warning") Warning
 	ap-button.spacer-left(@click="showAlert('Danger Button Clicked')" type="danger") Danger
@@ -119,8 +121,10 @@ div.app.p-5
 </template>
 
 <script>
+import ApPopover from "./components/ApPopover";
 export default {
 	name: 'App',
+	components: {ApPopover},
 	data: () => ({
 		isLoading: false,
 
