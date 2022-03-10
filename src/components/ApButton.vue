@@ -69,10 +69,7 @@ export default {
 
 .button {
 	@apply rounded-md text-sm font-medium px-4 py-2 transition-all relative ease-in;
-    :deep(*) i:not(.loadingIcon) {
-        @apply mr-2;
-    }
-    & i:not(.loadingIcon) {
+    i:not(.loadingIcon), i:not(.loadingIcon)::v-deep {
         @apply mr-2;
     }
 	
