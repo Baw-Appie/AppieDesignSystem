@@ -1,6 +1,6 @@
 {
   "name": "@baw-appie/designsystem",
-  "version": "0.10.6",
+  "version": "0.10.7",
   "private": false,
   "scripts": {
     "serve": "vue-cli-service serve",
