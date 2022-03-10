@@ -1,7 +1,7 @@
 <template lang="pug">
 .background(:class="type")
     .text(:class="type")
-        i.icon(v-if="icon" :class="icon+' mr-3'")
+        i.icon(v-if="icon" :class="icon")
         p
             slot
                 
@@ -34,7 +34,7 @@ export default {
     @apply flex items-center h-full;
 }
 .icon {
-    @apply text-2xl;
+    @apply text-2xl mr-3;
 }
 
 .default {
