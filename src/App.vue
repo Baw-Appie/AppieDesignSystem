@@ -6,7 +6,7 @@ div.app.p-5
 	h2.text-2xl.font-semibold.py-2 ap-button
 	ap-popover.spacer-left(text="Test")
 		ap-button(@click="$dialog.alert({title: 'OK!', message: 'Default Button Clicked.', canCancel: false, confirmText: 'Back'})") Default
-	ap-popover.spacer-left(text="홍팜바보\n애피천재")
+	ap-popover.spacer-left(text="홍팜바보\n애피천재\n\n홍팜은 바보에요")
 		ap-button(@click="showAlert('Success Button Clicked')" type="success") Success
 	ap-button.spacer-left(@click="showAlert('Info Button Clicked')" type="info") Info
 	ap-button.spacer-left(@click="showAlert('Warning Button Clicked')" type="warning") Warning

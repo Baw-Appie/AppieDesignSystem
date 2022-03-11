@@ -43,12 +43,14 @@ export default {
 	@apply inline-block relative;
 }
 .popover-wrapper {
-	@apply absolute w-full text-center;
+	@apply absolute;
 	z-index: 500;
 	bottom: 125%;
+	left: 50%;
+	transform: translateX(-50%);
 }
 .popover-content {
-	@apply inline-block bg-zinc-800 text-white rounded-lg py-2 px-3 text-sm;
+	@apply inline-block bg-zinc-800 text-white rounded-lg py-2 px-3 text-sm whitespace-pre text-center;
 }
 
 .popover-fade-enter-active, .popover-fade-leave-active {
