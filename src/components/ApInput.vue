@@ -81,6 +81,7 @@ export default {
             this.$refs['inputRef'].focus()
         },
         updateValue (newValue) {
+            this.$emit("change", newValue)
             this.$emit("update:modelValue", newValue)
         }
     }
