@@ -1,10 +1,10 @@
 <template lang="pug">
 .relative(v-if="inputType == 'textarea'")
-    textarea.input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :placeholder="placeholder" :value="modelValue" :name="name" :checked="modelValue" @input="updateValue($event.target.value); $emit('input', $event)" @keypress="$emit('keypress', $event)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
+    textarea.input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :placeholder="placeholder" :value="modelValue" :name="name" :checked="modelValue" @input="$emit('update:modelValue', $event.target.value); $emit('input', $event)" @keypress="$emit('keypress', $event)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
 .relative.inline(v-else-if="inputType == 'radio'")
-    input.input(type="radio" :class="type" :value="radioValue" :checked="radioValue == modelValue" :name="name" @change="updateValue($event.target.value);" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
+    input.input(type="radio" :class="type" :value="radioValue" :checked="radioValue == modelValue" :name="name" @change="$emit('update:modelValue', $event.target.value); $emit('change', $event.target.value)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
 .relative.inline(v-else-if="inputType == 'checkbox'")
-    input.input(type="checkbox" :class="type" :value="modelValue" :checked="modelValue" :name="name" @input="$emit('input', $event)" @change="updateValue($event.target.checked)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
+    input.input(type="checkbox" :class="type" :value="modelValue" :checked="modelValue" :name="name" @input="$emit('input', $event)" @change="$emit('update:modelValue', $event.target.checked); $emit('change', $event.target.checked)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
 .relative(v-else-if="inputType == 'custom'")
     .input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :name="name" ref="inputRef" :disabled="disabled" tabindex="0")
         slot
@@ -13,7 +13,7 @@
     .flex.rounded-md.shadow-sm.relative(v-if="prefix")
         span.prefix {{ prefix }}
     .relative.flex-grow
-        input.input(:type="inputType" :class="type + (icon ? ' hasIcon' : '') + (prefix ? ' hasPrefix' : '') + (suffix ? ' hasSuffix' : '')" :placeholder="placeholder" :value="modelValue" :name="name" :checked="modelValue" @input="updateValue($event.target.value); $emit('input', $event)" @keypress="$emit('keypress', $event)" ref="inputRef" :disabled="disabled" :tabindex="tabindex" :autocomplete="autocomplete")
+        input.input(:type="inputType" :class="type + (icon ? ' hasIcon' : '') + (prefix ? ' hasPrefix' : '') + (suffix ? ' hasSuffix' : '')" :placeholder="placeholder" :value="modelValue" :name="name" :checked="modelValue" @input="$emit('update:modelValue', $event.target.value); $emit('input', $event)" @keypress="$emit('keypress', $event)" ref="inputRef" :disabled="disabled" :tabindex="tabindex" :autocomplete="autocomplete")
         i.isIcon(:class="icon" v-if="icon")
     .flex.rounded-md.shadow-sm.relative(v-if="suffix")
         span.suffix {{ suffix }}

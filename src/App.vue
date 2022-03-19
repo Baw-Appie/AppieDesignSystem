@@ -60,7 +60,7 @@ div.app.p-5
 		ap-input.spacer-left(type="success" v-model="inputString2" inputType="checkbox")
 		ap-input.spacer-left(type="info" v-model="inputString2" inputType="checkbox")
 		ap-input.spacer-left(type="warning" v-model="inputString2" inputType="checkbox")
-		ap-input.spacer-left(type="danger" v-model="inputString2" inputType="checkbox" @change="showAlert($event)")
+		ap-input.spacer-left(type="danger" v-model="inputString2" inputType="checkbox" @change="showAlert(inputString2)")
 	p.spacer-top Input string: {{ inputString4 }}
 	.flex.spacer-top
 		ap-input.spacer-left(type="default" v-model="inputString4" name="inputRadio" radioValue="a" inputType="radio")
