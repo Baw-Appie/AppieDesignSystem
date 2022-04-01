@@ -91,8 +91,7 @@ export default {
 
 <style lang="postcss" scoped>
 .table {
-	@apply border-collapse table-auto w-full text-center rounded-lg border-separate border-gray-200;
-	border-spacing: 0;
+	@apply border-collapse table-auto w-full text-center rounded-lg border-gray-200;
 }
 .tableWrapper {
 	@apply overflow-x-auto overflow-y-hidden;
