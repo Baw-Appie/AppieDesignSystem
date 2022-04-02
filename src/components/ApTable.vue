@@ -114,24 +114,9 @@ export default {
 	}
 
 	th {
-		@apply px-4 py-2 border font-semibold border-gray-200;
-	}
-	th:first-of-type {
-		border-top-left-radius: 5px;
-	}
-	th:last-of-type {
-		border-top-right-radius: 5px;
-	}
-	tr:last-of-type td:first-of-type {
-		border-bottom-left-radius: 5px;
-	}
-	tr:last-of-type td:last-of-type {
-		border-bottom-right-radius: 5px;
+		@apply px-4 py-2 border font-semibold border-gray-200 bg-gray-100;
 	}
 
-	th {
-		@apply bg-gray-100;
-	}
 	@media (prefers-color-scheme: dark) {
 		table, td, th {
 			@apply border-gray-900;
@@ -152,24 +137,9 @@ td {
 }
 
 th {
-	@apply px-4 py-2 border font-semibold border-gray-200;
-}
-th:first-of-type {
-	border-top-left-radius: 5px;
-}
-th:last-of-type {
-	border-top-right-radius: 5px;
-}
-tr:last-of-type td:first-of-type {
-	border-bottom-left-radius: 5px;
-}
-tr:last-of-type td:last-of-type {
-	border-bottom-right-radius: 5px;
+	@apply px-4 py-2 border font-semibold border-gray-200 bg-gray-100;
 }
 
-th {
-	@apply bg-gray-100;
-}
 @media (prefers-color-scheme: dark) {
 	table, td, th {
 		@apply border-gray-900;
