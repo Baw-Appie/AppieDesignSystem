@@ -1,20 +1,10 @@
 const path = require('path')
 const { defineConfig } = require('vite')
 import { createVuePlugin as vue2 } from 'vite-plugin-vue2'
-import legacyPlugin from 'vite-plugin-legacy'
 
 module.exports = defineConfig({
   plugins: [
-    vue2(),
-    legacyPlugin({
-      targets: [
-        '> 0.5%',
-        'last 2 versions',
-        'Firefox ESR',
-        'not dead',
-        'IE 11',
-      ],
-    })
+    vue2()
   ],
   optimizeDeps: {
     exclude: ['vue-demi']

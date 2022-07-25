@@ -1,9 +1,0 @@
-npmScopes:
-  foo:
-    npmRegistryServer: "https://gitlab.example.com/api/v4/projects/26497505/packages/npm/"
-    npmPublishRegistry: "https://gitlab.example.com/api/v4/projects/26497505/packages/npm/"
-
-npmRegistries:
-  //gitlab.example.com/api/v4/projects/26497505/packages/npm/:
-    npmAlwaysAuth: true
-    npmAuthToken: "aPTUxJfmEzGP8fz7ksy3"

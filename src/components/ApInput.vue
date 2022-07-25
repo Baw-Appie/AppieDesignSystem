@@ -1,21 +1,21 @@
 <template lang="pug">
-.relative(v-if="inputType == 'textarea'")
+.relative-container(v-if="inputType == 'textarea'")
     textarea.input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :placeholder="placeholder" :value="modelValue" :name="name" :checked="modelValue" @input="$emit('update:modelValue', $event.target.value); $emit('input', $event)" @keypress="$emit('keypress', $event)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
-.relative.inline(v-else-if="inputType == 'radio'")
+.relative-container.inline-container(v-else-if="inputType == 'radio'")
     input.input(type="radio" :class="type" :value="radioValue" :checked="radioValue == modelValue" :name="name" @change="$emit('update:modelValue', $event.target.value); $emit('change', $event.target.value)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
-.relative.inline(v-else-if="inputType == 'checkbox'")
+.relative-container.inline-container(v-else-if="inputType == 'checkbox'")
     input.input(type="checkbox" :class="type" :value="modelValue" :checked="modelValue" :name="name" @input="$emit('input', $event)" @change="$emit('update:modelValue', $event.target.checked); $emit('change', $event.target.checked)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
-.relative(v-else-if="inputType == 'custom'")
+.relative-container(v-else-if="inputType == 'custom'")
     .input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :name="name" ref="inputRef" :disabled="disabled" tabindex="0")
         slot
     i.isIcon(:class="icon" v-if="icon")
-.flex.group(v-else) 
-    .flex.rounded-md.shadow-sm.relative(v-if="prefix")
+.flex-container.group(v-else) 
+    .prefix-box-container(v-if="prefix")
         span.prefix {{ prefix }}
-    .relative.flex-grow
+    .prefix-box-content
         input.input(:type="inputType" :class="type + (icon ? ' hasIcon' : '') + (prefix ? ' hasPrefix' : '') + (suffix ? ' hasSuffix' : '')" :placeholder="placeholder" :value="modelValue" :name="name" :checked="modelValue" @input="$emit('update:modelValue', $event.target.value); $emit('input', $event)" @keypress="$emit('keypress', $event)" ref="inputRef" :disabled="disabled" :tabindex="tabindex" :autocomplete="autocomplete")
         i.isIcon(:class="icon" v-if="icon")
-    .flex.rounded-md.shadow-sm.relative(v-if="suffix")
+    .prefix-box-container(v-if="suffix")
         span.suffix {{ suffix }}
 </template>
 
@@ -89,23 +89,23 @@ export default {
 </script>
 
 <style lang="postcss" scoped>
-/* 
-.relative {
-    @apply relative;
+.relative-container {
+    @apply relative
 }
-.flex {
-    @apply flex;
+.inline-container {
+    @apply inline
 }
-.w-full {
-    @apply w-full;
+
+.flex-container {
+    @apply flex
 }
-.flex-grow {
-    @apply flex-grow;
+.prefix-box-container {
+    @apply flex rounded-md shadow-sm relative
 }
-.inline-flex {
-    @apply flex-grow;
+.prefix-box-content {
+    @apply relative flex-grow
 }
- */
+
 .prefix-wrapper {
     @apply flex rounded-md shadow-sm relative;
 }
@@ -130,7 +130,7 @@ textarea.input {
     @apply h-full;
 }
 .input:not([type="radio"]) {
-    @apply text-sm text-black placeholder-gray-500 border border-gray-300 rounded-md py-2 pl-2 transition duration-200 focus:ring-1 focus:outline-none relative;
+    @apply text-sm text-black placeholder-gray-500 border border-gray-300 rounded-md p-2 transition duration-200 focus:ring-1 focus:outline-none relative;
 }
 .input[type="radio"] {
     @apply transition border-0;
