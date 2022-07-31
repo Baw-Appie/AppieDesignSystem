@@ -1,15 +1,15 @@
 import Dialog from './dialog.vue'
 import { isVue3, h } from 'vue-demi'
+import { getRender } from '../../vue-demi-render'
 
 const hooks = vue => ({
     async alert(content) {
         if(typeof content == "string") content = { message: content, canCancel: false }
         if(isVue3) {
-            const {render} = await import("vue-demi")
             let el = document.createElement('div')
             let instance = h(Dialog, Object.assign(content, { el }))
             instance.appContext = vue._context
-            render(instance, el)
+            ;(await getRender())(instance, el)
             window.document.body.appendChild(el)
         } else {
             const DialogComponent = vue.extend(Dialog)

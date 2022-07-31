@@ -1,5 +1,6 @@
 import Toast from './toast.vue'
 import { isVue3, h } from 'vue-demi'
+import { getRender } from '../../vue-demi-render'
 
 const initArea = () => {
   const area = document.querySelector('.ap-toast-area')
@@ -33,7 +34,6 @@ const destroyToast = (id, all) => {
 const createToast = async (options, vue) => {
   let instance
   if(isVue3) {
-    const {render} = await import("vue-demi")
     const childTree = h(Object.assign(Toast, {
       mounted() {
         this.init(options)
@@ -41,7 +41,7 @@ const createToast = async (options, vue) => {
     }))
     childTree.appContext = vue._context
     const div = document.createElement('div')
-    render(childTree, div)
+    ;(await getRender())(childTree, div)
     instance = childTree.component.proxy
     insertToArea(initArea(), childTree.el, childTree.component.uid)
     instance.close = () => destroyToast(childTree.component.uid)
