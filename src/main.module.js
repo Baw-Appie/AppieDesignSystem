@@ -1,3 +1,4 @@
+import "./main.module.css";
 import vClickOutside from "v-click-outside"
 
 import ApButton from './components/ApButton.vue'
