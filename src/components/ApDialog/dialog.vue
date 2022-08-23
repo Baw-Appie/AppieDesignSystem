@@ -3,12 +3,16 @@ ap-modal(v-show="active")
   template(#header)
     h3.title {{ title }}
   template(#body)
-    div(v-html="message")
+    .inputContainer(v-html="message")
+    .inputContainer(v-for="form in forms")
+      p.form-label {{ form.label }}
+      ap-select(v-if="form.inputType == 'select'" :placeholder="form.placeholder || ''" v-model="formData[form.id]" :options="form.options")
+      ap-input(v-else :inputType="form.inputType || 'text'" :type="form.type || 'default'" :placeholder="form.placeholder || ''" v-model="formData[form.id]")
   template(#footer)
     .button-flex
-      div(style="margin: .25rem;" v-if="canCancel")
-        ap-button(type="dismiss" @click="close()" auto) {{ dismissText }}
-      div(style="margin: .25rem;")
+      .button-margin(v-if="canCancel")
+        ap-button(type="dismiss" @click="cancel()" auto) {{ dismissText }}
+      .button-margin(v-if="canConfirm")
         ap-button(@click="confirm()" ref="confirmButton") {{ confirmText }}
 </template>
 
@@ -19,12 +23,16 @@ export default {
   name: "ApDialog",
   data () {
     return {
-      active: false
+      active: false,
+      formData: {}
     }
   },
   mounted () {
     this.active = true
     if(this.$refs.confirmButton) this.$refs.confirmButton.focus()
+    this.$nextTick(() => {
+      for(const form of this.forms) this.$set(this.formData, form.id, form.value || "")
+    })
   },
   props: {
     title: String,
@@ -37,7 +45,7 @@ export default {
       type: String,
       default: "Confirm"
     },
-    onClose: {
+    onCancel: {
       type: Function,
       default: () => {}
     },
@@ -48,6 +56,13 @@ export default {
     canCancel: {
       type: Boolean,
       default: true
+    },
+    canConfirm: {
+      type: Boolean,
+      default: true
+    },
+    forms: {
+      default: () => ([])
     },
     el: {
       type: Object,
@@ -66,91 +81,40 @@ export default {
         }
       }, 150)
     },
-    close () {
-      this.onClose()
+    cancel () {
+      this.onCancel()
       this.dismiss()
+      this.$emit('formData', null)
     },
     confirm () {
       this.onConfirm()
       this.dismiss()
+      this.$emit('formData', this.formData)
     }
   }
 }
 </script>
 
 <style lang="postcss" scoped>
+.form-label {
+  @apply text-sm mb-1 text-gray-700
+}
+@media (prefers-color-scheme: dark) {
+  .form-label {
+    @apply text-gray-300
+  }
+}
+.button-margin {
+  margin: .25rem;
+}
 .title {
   @apply text-2xl font-bold
 }
 .button-flex {
   @apply flex justify-end;
 }
-.modal-mask {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, .5);
-  display: table;
-  transition: opacity .3s ease;
-}
 
-.modal-wrapper {
-  display: table-cell;
-  vertical-align: middle;
-}
-
-.modal-container {
-  width: 30rem;
-  max-width: 90vw;
-  margin: 0px auto;
-  padding: 20px 25px;
-  border-radius: 15px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .33);
-  transition: all .3s ease;
-  box-sizing: border-box;
-  background-color: white;
-}
-
-.modal-body {
-  margin: 20px 0;
-}
-
-.modal-enter {
-  opacity: 0;
-}
-
-.modal-leave-active {
-  opacity: 0;
-}
-
-.modal-enter .modal-container,
-.modal-leave-active .modal-container {
-  -webkit-transform: scale(1.1);
-  transform: scale(1.1);
-}
-
-.modal-enter-active,
-.modal-leave-active {
-    transition: opacity .3s ease;
-    .animation-content,
-    .animation-content {
-        transition: transform .3s ease;
-    }
-}
-.modal-enter,
-.modal-leave-active {
-    opacity: 0;
-    .animation-content,
-    .animation-content {
-        transform: scale(1.05);
-    }
-}
-
-@media (prefers-color-scheme: dark) {
-  .modal-container {
-    background-color: rgba(7, 9, 15, var(--tw-bg-opacity))
-  }
+.inputContainer {
+  margin-top: 10px;
 }
 </style>

@@ -12,10 +12,10 @@ transition(name='modal')
           .modal-body
             slot(name='body')
               | default body
-          .modal-footer
+          .modal-footer(ref="footer")
             slot(name='footer')
               .button-flex
-                ap-button(@click="$emit('close')") Dismiss
+                ap-button Dismiss
 </template>
 
 <script>
@@ -29,6 +29,10 @@ export default {
         return ['default', 'success', 'info', 'warning', 'danger', 'dismiss'].includes(value)
       }
     }
+  },
+  mounted () {
+    const  buttons = this.$refs.footer.querySelectorAll("button")
+    for(const el of buttons) el.onclick = () => this.$emit("close")
   }
 }
 </script>

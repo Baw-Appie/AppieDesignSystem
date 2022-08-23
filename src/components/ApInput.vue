@@ -74,7 +74,13 @@ export default {
         suffix: {
             type: String,
             default: undefined
+        },
+        value: {
+            
         }
+    },
+    mounted () {
+        if(this.value) this.$emit("update:modelValue", this.value)
     },
     methods: {
         focus() {

@@ -3,9 +3,7 @@ const { defineConfig } = require('vite')
 import { createVuePlugin as vue2 } from 'vite-plugin-vue2'
 
 module.exports = defineConfig({
-  plugins: [
-    vue2()
-  ],
+  plugins: [vue2()],
   optimizeDeps: {
     exclude: ['vue-demi']
   },

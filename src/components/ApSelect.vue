@@ -47,6 +47,9 @@ export default {
             type: Boolean,
             required: false, 
             default: false
+        },
+        value: {
+
         }
     },
 
@@ -55,6 +58,10 @@ export default {
         showOptions: false,
         hideIconTemp: false
     };
+  },
+
+  mounted () {
+    if(this.value) this.$emit("update:modelValue", this.value)
   },
 
   methods: {
