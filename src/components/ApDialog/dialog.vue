@@ -31,7 +31,10 @@ export default {
     this.active = true
     if(this.$refs.confirmButton) this.$refs.confirmButton.focus()
     this.$nextTick(() => {
-      for(const form of this.forms) this.$set(this.formData, form.id, form.value || "")
+      for(const form of this.forms) {
+        if(isVue3) this.formData[form.id] = form.value || ""
+        else this.$set(this.formData, form.id, form.value || "")
+      }
     })
   },
   props: {
@@ -64,6 +67,10 @@ export default {
     forms: {
       default: () => ([])
     },
+    formDataBus: {
+      type: Function,
+      default: () => {}
+    },
     el: {
       type: Object,
     }
@@ -84,12 +91,12 @@ export default {
     cancel () {
       this.onCancel()
       this.dismiss()
-      this.$emit('formData', null)
+      if(this.formDataBus) this.formDataBus(null)
     },
     confirm () {
       this.onConfirm()
       this.dismiss()
-      this.$emit('formData', this.formData)
+      if(this.formDataBus) this.formDataBus(this.formData)
     }
   }
 }

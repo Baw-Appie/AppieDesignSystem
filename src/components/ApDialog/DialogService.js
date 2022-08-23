@@ -6,11 +6,11 @@ const hooks = vue => ({
     form(content) {
         return new Promise(async (resolve, reject) => {
             if(typeof content == "string") content = { message: content, canCancel: false }
+            content.formDataBus = formData => resolve(formData)
             if(isVue3) {
                 let el = document.createElement('div')
                 let instance = h(Dialog, Object.assign(content, { el }))
                 instance.appContext = vue._context
-                instance.$on("formData", formData => resolve(formData))
                 ;(await getRender())(instance, el)
                 window.document.body.appendChild(el)
             } else {
@@ -19,7 +19,6 @@ const hooks = vue => ({
                     el: document.createElement('div'),
                     propsData: content
                 })
-                instance.$on("formData", formData => resolve(formData))
                 window.document.body.appendChild(instance.$el)
             }
         })

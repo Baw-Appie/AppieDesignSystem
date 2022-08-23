@@ -4,6 +4,11 @@ import vue3 from '@vitejs/plugin-vue'
 
 module.exports = defineConfig({
   plugins: [vue3()],
+  resolve: {
+    alias: {
+      "vue": "vue3"
+    }
+  },
   optimizeDeps: {
     exclude: ['vue-demi']
   },

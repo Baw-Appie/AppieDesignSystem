@@ -1,15 +1,14 @@
 {
   "name": "@baw-appie/designsystem",
-  "version": "0.12.0",
+  "version": "0.12.1",
   "private": false,
   "scripts": {
-    "serve": "vue-cli-service serve",
-    "serve2": "vue-demi-switch 2 && vue-cli-service serve",
-    "serve3": "vue-demi-switch 3 vue3 && vue-cli-service serve",
+    "serve": "yarn serve2",
+    "serve2": "vue-demi-switch 2 && vite -c vite-vue2.js",
+    "serve3": "vue-demi-switch 3 vue3 && vite -c vite-vue3.js",
     "build2": "vue-demi-switch 2 && vite build -c vite-vue2.js",
     "build3": "vue-demi-switch 3 vue3 && vite build -c vite-vue3.js",
     "build": "yarn build2 && yarn build3",
-    "lint": "vue-cli-service lint",
     "deploy": "npm publish"
   },
   "main": "./dist/designsystem.es.min.js",
@@ -23,15 +22,13 @@
     "@vue/composition-api": "^1.4.9",
     "core-js": "^3.24.1",
     "v-click-outside": "^3.1.2",
-    "vue-demi": "^0.12.1",
+    "vue-demi": "^0.13.8",
     "vue-loader": "^15.9.6"
   },
   "devDependencies": {
     "@tailwindcss/forms": "^0.4.0",
     "@vitejs/plugin-legacy": "^1.8.0",
     "@vitejs/plugin-vue": "^2.2.4",
-    "@vue/cli-plugin-babel": "^5.0.1",
-    "@vue/cli-service": "^5.0.1",
     "@vue/compiler-sfc": "^3.2.31",
     "autoprefixer": "^10.4.2",
     "babel-eslint": "^10.1.0",

@@ -121,7 +121,7 @@ div.app.p-5
 </template>
 
 <script>
-import ApPopover from "./components/ApPopover";
+import ApPopover from "./components/ApPopover.vue";
 export default {
 	name: 'App',
 	components: {ApPopover},
