@@ -6,9 +6,23 @@
 .relative-container.inline-container(v-else-if="inputType == 'checkbox'")
     input.input(type="checkbox" :class="type" :value="modelValue" :checked="modelValue" :name="name" @input="$emit('input', $event)" @change="$emit('update:modelValue', $event.target.checked); $emit('change', $event.target.checked)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
 .relative-container(v-else-if="inputType == 'custom'")
-    .input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :name="name" ref="inputRef" :disabled="disabled" tabindex="0")
+    .input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :name="name" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
         slot
     i.isIcon(:class="icon" v-if="icon")
+.relative-container(v-else-if="inputType == 'file'")
+    .file-wrapper
+        ap-button(buttonType="button" @click="$refs['file-input'].click()") {{ selectText }}
+        span(v-if="getSelectedFilename") {{ getSelectedFilename }}
+        input(ref="file-input" type="file" @change="fileUpdate" :multiple="multiple" :accept="accept")
+.relative-container(v-else-if="inputType == 'filearea'")
+    .filearea-wrapper(@click="$refs['filearea-input'].click()" @dragover.prevent @drop.stop.prevent="fileDrop" @dragenter="fileAreaHasFileCursor = true" @dragleave="fileAreaHasFileCursor = false" :class="{ 'has-file-cursor': fileAreaHasFileCursor }")
+        svg.w-6.h-6(xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='1.5' stroke='currentColor' v-if="getSelectedFilename")
+            path(stroke-linecap='round' stroke-linejoin='round' d='M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z')
+        svg.w-6.h-6(xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='1.5' stroke='currentColor' v-else)
+            path(stroke-linecap='round' stroke-linejoin='round' d='M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5')
+        span(v-if="getSelectedFilename") {{ getSelectedFilename }}
+        span(v-else) {{ dragText }}
+        input.hidden(ref="filearea-input" type="file" @change="fileUpdate" :multiple="multiple" :accept="accept")
 .flex-container.group(v-else) 
     .prefix-box-container(v-if="prefix")
         span.prefix {{ prefix }}
@@ -22,6 +36,11 @@
 <script>
 export default {
     name: 'ApInput',
+    data () {
+        return {
+            fileAreaHasFileCursor: false
+        }
+    },
     model: {
         prop: 'modelValue',
         event: 'update:modelValue',
@@ -60,6 +79,10 @@ export default {
             type: Boolean,
             default: false
         },
+        multiple: {
+            type: Boolean,
+            default: false
+        },
         tabindex: {
             default: undefined
         },
@@ -75,6 +98,18 @@ export default {
             type: String,
             default: undefined
         },
+        accept: {
+            type: String,
+            default: undefined
+        },
+        selectText: {
+            type: String,
+            default: "Select File"
+        },
+        dragText: {
+            type: String,
+            default: "Drop your file here or click to select"
+        },
         value: {
             
         }
@@ -82,7 +117,25 @@ export default {
     mounted () {
         if(this.value) this.$emit("update:modelValue", this.value)
     },
+    computed: {
+        getSelectedFilename() {
+            if(this.modelValue instanceof FileList) return Array.from(this.modelValue).map(v => v.name).join(", ")
+            if(this.modelValue instanceof File) return this.modelValue.name
+        },
+    },
     methods: {
+        log(a){
+            console.log(a)
+        },
+        fileDrop(event) {
+            if(this.multiple) this.$emit('update:modelValue', event.dataTransfer.files)
+            else this.$emit('update:modelValue', event.dataTransfer.files[0])
+            this.fileAreaHasFileCursor = false;
+        },
+        fileUpdate(event) {
+            if(this.multiple) this.$emit('update:modelValue', event.target.files)
+            else this.$emit('update:modelValue', event.target.files[0])
+        },
         focus() {
             this.$refs['inputRef'].focus()
         },
@@ -95,6 +148,49 @@ export default {
 </script>
 
 <style lang="postcss" scoped>
+.filearea-wrapper {
+    @apply h-48 w-full rounded-lg border-2 border-dashed border-gray-200 flex flex-col gap-3 items-center justify-center cursor-pointer transition duration-200;
+    &:hover {
+        @apply border-blue-500 text-blue-600;
+    }
+    &.has-file-cursor {
+        @apply bg-blue-100 border-blue-500 text-blue-600;
+    }
+    @media (prefers-color-scheme: dark) {
+        & {
+            @apply border-gray-800;
+        }
+        &.has-file-cursor {
+            @apply bg-blue-600 bg-opacity-10;
+        }
+    }
+}
+
+
+.file-wrapper {
+    @apply flex items-center;
+    height: 40px;
+    button:has(+ span) {
+        @apply rounded-r-none;
+    }
+    button {
+        @apply whitespace-nowrap;
+        height: 40px;
+    }
+    span {
+        @apply px-3 block whitespace-nowrap overflow-hidden truncate border border-l-0 rounded-r-lg flex items-center;
+        height: 40px;
+        @media (prefers-color-scheme: dark) {
+            & {
+                @apply border-gray-800;
+            }
+        }
+    }
+    input {
+        @apply hidden;
+    }
+}
+
 .relative-container {
     @apply relative
 }

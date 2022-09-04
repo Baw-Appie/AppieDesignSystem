@@ -53,7 +53,7 @@ div.app.p-5
 	ap-input.spacer-top(type="dismiss" placeholder="Dismiss" v-model="inputString" @keypress="onlyNumber" @input="showAlert($event.target.value)" :disabled="true")
 	ap-input.spacer-top(type="danger" placeholder="Danger with Textarea inputType" inputType="textarea" v-model="inputString")
 	ap-input.spacer-top(inputType="custom")
-		p ap-input with custom
+		p #[strong ap-input] with custom
 	p.spacer-top Input string: {{ inputString2 }}
 	.flex.spacer-top
 		ap-input.spacer-left(type="default" v-model="inputString2" inputType="checkbox")
@@ -66,6 +66,12 @@ div.app.p-5
 		ap-input.spacer-left(type="default" v-model="inputString4" name="inputRadio" radioValue="a" inputType="radio")
 		ap-input.spacer-left(type="success" v-model="inputString4" name="inputRadio" radioValue="b" inputType="radio")
 
+	h2.text-2xl.font-semibold.py-2 ap-input with inputType="file"
+	ap-input.spacer-top(inputType="file" v-model="inputFile")
+	ap-input.spacer-top(inputType="file" accept=".jar" v-model="inputFile" selectText="JAR 파일을 선택하세요")
+
+	h2.text-2xl.font-semibold.py-2 ap-input with inputType="filearea"
+	ap-input.spacer-top(inputType="filearea" v-model="inputFile2")
 
 	h2.text-2xl.font-semibold.py-2 ap-alert
 	.grid.grid-cols-4.gap-2
@@ -132,6 +138,9 @@ export default {
 		inputString2: true,
 		inputString3: '',
 		inputString4: 'b',
+
+		inputFile: null,
+		inputFile2: null,
 
 		items: [
 			{ label: 'hongfarm', value: 'winstar0070' },
