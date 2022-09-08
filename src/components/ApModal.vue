@@ -28,11 +28,17 @@ export default {
       validator: (value) => {
         return ['default', 'success', 'info', 'warning', 'danger', 'dismiss'].includes(value)
       }
+    },
+    autoClose: {
+      type: Boolean,
+      default: true
     }
   },
   mounted () {
-    const  buttons = this.$refs.footer.querySelectorAll("button")
-    for(const el of buttons) el.onclick = () => this.$emit("close")
+    if(this.autoClose) {
+      const  buttons = this.$refs.footer.querySelectorAll("button")
+      for(const el of buttons) el.onclick = () => this.$emit("close")
+    }
   }
 }
 </script>
