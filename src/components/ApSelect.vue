@@ -125,7 +125,7 @@ export default {
 
 @media (prefers-color-scheme: dark) {    
     .itemStyle {
-      @apply hover:bg-black !important;
+      @apply hover:bg-black hover:bg-opacity-30 !important;
     }
 
     .popup {
