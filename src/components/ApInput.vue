@@ -124,17 +124,16 @@ export default {
         },
     },
     methods: {
-        log(a){
-            console.log(a)
-        },
         fileDrop(event) {
-            if(this.multiple) this.$emit('update:modelValue', event.dataTransfer.files)
-            else this.$emit('update:modelValue', event.dataTransfer.files[0])
-            this.fileAreaHasFileCursor = false;
+            const file = this.multiple ? event.dataTransfer.files : event.dataTransfer.files[0]
+            this.$emit('update:modelValue', event.dataTransfer.files[0])
+            this.$emit('change', event)
+            this.fileAreaHasFileCursor = false
         },
         fileUpdate(event) {
-            if(this.multiple) this.$emit('update:modelValue', event.target.files)
-            else this.$emit('update:modelValue', event.target.files[0])
+            const file = this.multiple ? event.target.files : event.target.files[0]
+            this.$emit('update:modelValue', file)
+            this.$emit('change', event)
         },
         focus() {
             this.$refs['inputRef'].focus()
