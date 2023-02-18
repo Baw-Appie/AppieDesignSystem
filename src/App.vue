@@ -87,7 +87,7 @@ div.app.p-5
 	h2.text-2xl.font-semibold.py-2 ap-select
 	p.pb-2 Input select: {{ inputString3 }}
 	ap-select(:options='{ "카드": "신용/체크 카드", "가상계좌": "가상계좌", "문화상품권": "문화상품권" }' icon="https://pay.stella-it.com/payMethod/" :iconReverse="true" v-model='inputString3' placeholder='결제수단을 선택해주세요.')
-	img(src="https://i.picsum.photos/id/193/200/300.jpg?hmac=b5ZG1TfdndbrnQ8UJbIu-ykB2PRWv0QpHwehH0pqMgE")
+	img(src="https://fastly.picsum.photos/id/193/200/300.jpg?hmac=b5ZG1TfdndbrnQ8UJbIu-ykB2PRWv0QpHwehH0pqMgE")
 
 
 

@@ -15,6 +15,7 @@ export default {
 		menus: Array,
 		mouseX: Number,
 		mouseY: Number,
+    el: Object,
 	},
   methods: {
     handleClick(item) {
