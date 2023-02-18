@@ -15,6 +15,7 @@ import ApModal from './components/ApModal.vue'
 import ApPopover from './components/ApPopover.vue'
 import ApDialog from './components/ApDialog/dialog.vue'
 import ApDialogService from './components/ApDialog/DialogService'
+import ApContextMenuService from './components/ApContextMenu/ContextMenuService'
 
 const components = [
     ApButton,
@@ -36,6 +37,7 @@ export const Plugin = {
         Vue.use(vClickOutside)
         Vue.use(ApToastService)
         Vue.use(ApDialogService)
+        Vue.use(ApContextMenuService)
         components.forEach(component => {
             Vue.component(component.name, component);
         });
