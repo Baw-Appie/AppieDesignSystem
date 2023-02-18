@@ -11,7 +11,7 @@ div.app.p-5
 	ap-button.spacer-left(@click="showAlert('Info Button Clicked')" type="info") Info
 	ap-button.spacer-left(@click="showAlert('Warning Button Clicked')" type="warning") Warning
 	ap-button.spacer-left(@click="showAlert('Danger Button Clicked')" type="danger") Danger
-	ap-button.spacer-left(@click="showAlert('Dismiss Button Clicked')" type="dismiss") Dismiss
+	ap-button.spacer-left(@click="showAlert('Dismiss Button Clicked')" type="dismiss" v-ap-context-menu="testMenu") Dismiss
 	ap-button.spacer-left(@click="setLoading" :disabled="isLoading" :isLoading="isLoading") Disabled
 	ap-button.w-full.mt-2(@click="setLoading" :disabled="isLoading" :isLoading="isLoading")
 		i.fas.fa-plus
@@ -33,7 +33,7 @@ div.app.p-5
 	ap-big-button.spacer-left(@click="$toast.show({ type: 'warning', text: 'Warning Button Clicked'})" type="warning") Warning
 	ap-big-button.spacer-left(@click="$toast.show({ type: 'danger', text: 'Danger Button Clicked'})" type="danger") Danger
 	ap-big-button.spacer-left(@click="$toast.show({ type: 'dismiss', text: 'Dismiss Button Clicked'})" type="dismiss") Dismiss
-	ap-big-button.spacer-left(@click="setLoading" :disabled="isLoading" :isLoading="isLoading") Disabled
+	ap-big-button.spacer-left(@click="setLoading" :disabled="isLoading" :isLoading="isLoading" v-ap-context-menu="testMenu") Disabled
 	br
 	ap-big-button.w-full.mt-2(@click="setLoading" :disabled="isLoading" :isLoading="isLoading")
 		i.fas.fa-plus
@@ -142,9 +142,7 @@ export default {
 		inputFile: null,
 		inputFile2: null,
 
-		testMenu: [
-			{ icon: "fas fa-exclamation-triangle", label: "Test", handler: () => alert('Test') },
-		],
+		testMenu: Array(15).fill({ icon: "fas fa-exclamation-triangle", label: "Test", handler: () => alert('Test') }),
 
 		items: [
 			{ label: 'hongfarm', value: 'winstar0070' },

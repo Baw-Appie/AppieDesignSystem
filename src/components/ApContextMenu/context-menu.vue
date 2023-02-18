@@ -1,6 +1,6 @@
 <template lang="pug">
 .context-menu(:style="contextMenuLocationStyle" v-click-outside='onClickOuside')
-  .context-menu-scroll
+  .context-menu-scroll(style="max-height: 15rem; overflow-y: scroll;")
     .context-menu-item(v-for='(item, index) in menus' :key='index' @click='handleClick(item)')
       .flex-center
         i.context-menu-icon.flex-center(v-if="item.icon" :class="item.icon")
@@ -33,13 +33,19 @@ export default {
         this.$el.remove()
       }
     },
+    rem2px(rem) {
+      return rem * parseFloat(getComputedStyle(document.documentElement).fontSize)
+    }
   },
 	computed: {
 		contextMenuLocationStyle () {
-			return {
-				top: `${this.mouseY}px`,
-				left: `${this.mouseX}px`,
-			}
+      const result = {
+        top: `${this.mouseY}px`,
+        left: `${this.mouseX}px`,
+      }
+      if(this.mouseX+this.rem2px(15) > window.innerWidth) result.left = `${this.mouseX-this.rem2px(14)}px`
+      if(this.mouseY+this.rem2px(16) > window.innerHeight) result.top = `${this.mouseY-this.rem2px(16)}px`
+      return result
 		}
 	}
 }
@@ -47,6 +53,7 @@ export default {
 
 <style lang="postcss" scoped>
 .context-menu {
+  z-index: 10000;
   @apply absolute shadow-2xl rounded-lg p-2 bg-white w-56;
   @supports (backdrop-filter: blur(24px)) {
 		--tw-bg-opacity: 0.5;
