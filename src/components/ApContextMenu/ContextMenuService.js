@@ -26,7 +26,11 @@ function createListener(value, vue) {
   return async (event) => {
     event.preventDefault()
     event.stopPropagation()
-    console.log("Context menu triggered", value, event)
+
+    const openedMenus = document.querySelectorAll(".context-menu")
+    for(let menu of openedMenus) {
+      menu.setAttribute('style', 'opacity: 0; visibility: hidden')
+    }
 
     const content = {
       menus: value,

@@ -1,5 +1,5 @@
 <template lang="pug">
-.context-menu-wrapper(:style="contextMenuLocationStyle" v-click-outside='onClickOuside')
+.context-menu(:style="contextMenuLocationStyle" v-click-outside='onClickOuside')
   .context-menu-scroll
     .context-menu-item(v-for='(item, index) in menus' :key='index' @click='handleClick(item)')
       .flex-center
@@ -12,7 +12,7 @@ import { isVue3 } from 'vue-demi'
 
 export default {
 	props: {
-		menus: String,
+		menus: Array,
 		mouseX: Number,
 		mouseY: Number,
 	},
@@ -45,7 +45,7 @@ export default {
 </script>
 
 <style lang="postcss" scoped>
-.context-menu-wrapper {
+.context-menu {
   @apply absolute shadow-2xl rounded-lg p-2 bg-white w-56;
   @supports (backdrop-filter: blur(24px)) {
 		--tw-bg-opacity: 0.5;
@@ -66,7 +66,7 @@ export default {
 }
 
 .context-menu-item {
-  @apply px-3 py-2 cursor-pointer rounded-lg text-sm transition hover:bg-gray-400 hover:bg-opacity-30;
+  @apply px-3 py-2 cursor-pointer rounded-lg text-sm transition hover:bg-gray-400 hover:bg-opacity-30 text-black;
 }
 
 .context-menu-icon {
@@ -75,7 +75,7 @@ export default {
 
 
 @media (prefers-color-scheme: dark) {    
-  .context-menu-wrapper {
+  .context-menu {
 		@apply bg-gray-800;
 		@supports (backdrop-filter: blur(24px)) {
 			--tw-bg-opacity: 0.5;
@@ -83,8 +83,8 @@ export default {
 		}
   }
 
-  .itemStyle {
-		@apply hover:bg-black hover:bg-opacity-30 !important;
+  .context-menu-item {
+		@apply hover:bg-black hover:bg-opacity-30 text-white !important;
   }
 }
 </style>
