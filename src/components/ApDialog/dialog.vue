@@ -5,9 +5,14 @@ ap-modal(v-show="active")
   template(#body)
     .inputContainer(v-html="message")
     .inputContainer(v-for="form in forms")
-      p.form-label {{ form.label }}
-      ap-select(v-if="form.inputType == 'select'" :placeholder="form.placeholder || ''" v-model="formData[form.id]" :options="form.options")
-      ap-input(v-else :inputType="form.inputType || 'text'" :type="form.type || 'default'" :placeholder="form.placeholder || ''" v-model="formData[form.id]")
+      template(v-if="form.inputType == 'checkbox'")
+        .flex
+          ap-input.mr-2(inputType="checkbox" :type="form.type || 'default'" v-model="formData[form.id]")
+          span {{ form.label }}
+      template(v-else)
+        p.form-label {{ form.label }}
+        ap-select(v-if="form.inputType == 'select'" :placeholder="form.placeholder || ''" v-model="formData[form.id]" :options="form.options")
+        ap-input(v-else :inputType="form.inputType || 'text'" :type="form.type || 'default'" :placeholder="form.placeholder || ''" v-model="formData[form.id]")
   template(#footer)
     .button-flex
       .button-margin(v-if="canCancel")
@@ -32,8 +37,9 @@ export default {
     if(this.$refs.confirmButton) this.$refs.confirmButton.focus()
     this.$nextTick(() => {
       for(const form of this.forms) {
-        if(isVue3) this.formData[form.id] = form.value || ""
-        else this.$set(this.formData, form.id, form.value || "")
+        const value = form.inputType == "checkbox" ? form.value || false : form.value || ""
+        if(isVue3) this.formData[form.id] = value
+        else this.$set(this.formData, form.id, value)
       }
     })
   },

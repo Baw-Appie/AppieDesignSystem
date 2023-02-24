@@ -179,6 +179,7 @@ export default {
 					{ id: "text_test", label: "Test1", placeholder: "Placeholder1", type: "warning", inputType: "text" },
 					{ id: "textarea_test", label: "Test2", placeholder: "Placeholder2", value: "textarea value", inputType: "textarea" },
 					{ id: "select_test", label: "Test3", placeholder: "Placeholder3", value: "option_1", options: {"option_1": "Option 1", "option_2": "Option 2"},  inputType: "select" },
+					{ id: "checkbox_test", label: "Test4", placeholder: "Placeholder4", value: false, inputType: "checkbox" },
 				],
 			})
 			console.log(data)
