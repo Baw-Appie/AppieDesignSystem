@@ -3,6 +3,12 @@ div.app.p-5
 	h1.text-3xl.font-bold AppieDesignSystem Test Page
 	hr.my-2
 
+	.flex.gap-3
+		ap-skeleton(type="circle" :size="40")
+		.space-y-2
+			ap-skeleton(type="square" :width="150")
+			ap-skeleton(type="square" :width="150")
+
 	h2.text-2xl.font-semibold.py-2 ap-button
 	ap-popover.spacer-left(text="Test" v-ap-context-menu="testMenu")
 		ap-button(@click="$dialog.alert({title: 'OK!', message: 'Default Button Clicked.', canCancel: true, confirmText: 'Back'})") Default
