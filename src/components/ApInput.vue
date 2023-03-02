@@ -6,7 +6,7 @@
 .relative-container.inline-container(v-else-if="inputType == 'checkbox'")
     input.input(type="checkbox" :class="type" :value="modelValue" :checked="modelValue" :name="name" @input="$emit('input', $event)" @change="$emit('update:modelValue', $event.target.checked); $emit('change', $event.target.checked)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
 .relative-container(v-else-if="inputType == 'custom'")
-    .input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :name="name" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
+    .input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :name="name" ref="inputRef" :disabled="disabled" :tabindex="tabindex || 0")
         slot
     i.isIcon(:class="icon" v-if="icon")
 .relative-container(v-else-if="inputType == 'file'")
