@@ -279,12 +279,12 @@ textarea.input {
     }
 }
 .input.warning {
-    @apply focus:border-yellow-500 focus:ring-yellow-500;
+    @apply focus:border-amber-500 focus:ring-amber-500;
     &[type="checkbox"]:checked {
-        @apply bg-yellow-500;
+        @apply bg-amber-500;
     }
     &[type="radio"] {
-        @apply ring-yellow-500 text-yellow-500;
+        @apply ring-amber-500 text-amber-500;
     }
 }
 .input.danger {

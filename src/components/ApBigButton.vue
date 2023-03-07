@@ -61,7 +61,7 @@ export default {
 	@apply bg-gradient-to-tr from-blue-500 to-blue-400;
 }
 .button.warning {
-	@apply bg-gradient-to-tr from-yellow-500 to-yellow-400;
+	@apply bg-gradient-to-tr from-amber-500 to-amber-400;
 }
 .button.danger {
 	@apply bg-gradient-to-tr from-red-500 to-red-400;
@@ -87,7 +87,7 @@ export default {
 		@apply bg-blue-600 text-white hover:bg-blue-800 hover:text-white !important;
 	}
 	.button.warning {
-		@apply bg-yellow-500 text-white hover:bg-yellow-700 hover:text-white !important;
+		@apply bg-amber-500 text-white hover:bg-amber-700 hover:text-white !important;
 	}
 	.button.danger {
 		@apply bg-red-500 text-white hover:bg-red-700 hover:text-white !important;

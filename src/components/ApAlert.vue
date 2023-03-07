@@ -53,7 +53,7 @@ export default {
 }
 
 .warning {
-    &.background { @apply bg-yellow-500; }
+    &.background { @apply bg-amber-600; }
     &.text { @apply text-white; }
 }
 

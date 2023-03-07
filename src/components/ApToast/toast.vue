@@ -112,7 +112,7 @@ export default {
 		@apply bg-blue-500 text-white;
 	}
 	&.warning {
-		@apply bg-yellow-500 text-white;
+		@apply bg-amber-600 text-white;
 	}
 	&.danger {
 		@apply bg-red-500 text-white;

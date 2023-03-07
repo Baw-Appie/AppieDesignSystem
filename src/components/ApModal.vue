@@ -95,7 +95,7 @@ export default {
     @apply bg-opacity-90 bg-blue-200;
   }
   &.modal-icon-warning {
-    @apply bg-opacity-90 bg-yellow-200;
+    @apply bg-opacity-90 bg-amber-200;
   }
   &.modal-icon-danger {
     @apply bg-opacity-90 bg-red-200;
@@ -119,7 +119,7 @@ export default {
     @apply text-blue-600;
   }
   &.modal-icon-warning > i {
-    @apply text-yellow-600;
+    @apply text-amber-600;
   }
   &.modal-icon-danger > i {
     @apply text-red-600;

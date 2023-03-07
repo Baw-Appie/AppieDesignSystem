@@ -132,9 +132,9 @@ export default {
         }
     }
     &.button.warning {
-        @apply bg-yellow-200 text-yellow-600 hover:bg-yellow-300 hover:text-yellow-800;
+        @apply bg-amber-200 text-amber-600 hover:bg-amber-300 hover:text-amber-800;
         .loader {
-            @apply border-yellow-600 border-t-transparent;
+            @apply border-amber-600 border-t-transparent;
         }
         @media (prefers-color-scheme: dark) {
             background-color: rgba(38, 35, 21, var(--tw-bg-opacity));
@@ -193,7 +193,7 @@ export default {
     @apply bg-blue-600 text-white hover:bg-blue-800 hover:text-white;
 }
 .button.warning {
-    @apply bg-yellow-500 text-white hover:bg-yellow-700 hover:text-white;
+    @apply bg-amber-500 text-white hover:bg-amber-700 hover:text-white;
 }
 .button.danger {
     @apply bg-red-500 text-white hover:bg-red-700 hover:text-white;
