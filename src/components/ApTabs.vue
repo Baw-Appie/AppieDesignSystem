@@ -30,7 +30,7 @@ export default {
     appendTabs(defaultSetting) {
       this.titles = []
       if(isVue3) {
-        let tabsComponents = this.$slots.default().filter(item => item.type.name === 'ApTabsItem').concat(this.$slots.default().filter(item => item.type?.name != 'ApTabsItem' ).map(v => v.children)[0].filter(item => item.type.name === 'ApTabsItem'))
+        let tabsComponents = this.$slots.default().filter(item => item.type.name === 'ApTabsItem').concat(this.$slots.default().filter(item => item.type?.name != 'ApTabsItem' ).map(v => v.children).flat().filter(item => item.type.name === 'ApTabsItem'))
         this.titles = tabsComponents.map(item => {
             const { label, value, active, icon, hidden } = item.props
             return { label, value, active, icon, hidden }
