@@ -34,11 +34,7 @@ const destroyToast = (id, all) => {
 const createToast = async (options, vue) => {
   let instance
   if(isVue3) {
-    const childTree = h(Object.assign(Toast, {
-      mounted() {
-        this.init(options)
-      },
-    }))
+    const childTree = h(Toast, options)
     childTree.appContext = vue._context
     const div = document.createElement('div')
     ;(await getRender())(childTree, div)

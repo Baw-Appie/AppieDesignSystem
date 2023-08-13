@@ -1,6 +1,6 @@
 {
   "name": "@baw-appie/designsystem",
-  "version": "0.15.4",
+  "version": "0.15.5",
   "private": false,
   "scripts": {
     "serve": "yarn serve2",

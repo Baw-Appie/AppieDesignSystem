@@ -8,12 +8,21 @@
 <script>
 export default {
   name: 'ap-toast-template',
-  data: () => ({
-    text: '',
-    action: '',
-    type: '',
-    handler: () => ({}),
-  }),
+  // data: () => ({
+  //   text: '',
+  //   action: '',
+  //   type: '',
+  //   handler: () => ({}),
+  // }),
+  props: {
+  	text: String,
+  	action: String,
+  	type: String,
+  	handler: {
+  		type: Function,
+  		default: () => ({})
+  	}
+  },
   methods: {
     init(options) {
       if (typeof options !== 'object') return (this.text = options)
