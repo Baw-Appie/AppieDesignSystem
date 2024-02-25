@@ -20,6 +20,7 @@ export default {
     if (!this.inGroup()) return console.error(`Can't find ApTabs`)
     this.updateSubscription()
     this._group.appendSubscriber(this.updateSubscription.bind(this))
+    this._group.children.push(this)
   },
   watch: {
     title() {
