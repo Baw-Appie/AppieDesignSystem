@@ -99,7 +99,7 @@ div.app.p-5
 
 	h2.text-2xl.font-semibold.py-2 ap-tabs & ap-tabs-item
 	ap-button.mt-2(@click="setLoading" :disabled="isLoading" :isLoading="isLoading") Loading
-	ap-tabs(@label-selected="selectHandler")
+	ap-tabs(@label-selected="selectHandler" :prerender="true")
 		ap-tabs-item(label="Test" value="test...")
 			p It's test
 		ap-tabs-item(v-for="(item, index) in items" :label="item.label" :value="item.value" :key="item.value + index")

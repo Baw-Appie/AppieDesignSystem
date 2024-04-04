@@ -13,9 +13,11 @@ export default {
     hidden: Boolean,
     icon: Object,
   },
-  data: () => ({
-    isActive: false,
-  }),
+  data () {
+    return {
+      isActive: this.$parent.prerender,
+    }
+  },
   mounted() {
     if (!this.inGroup()) return console.error(`Can't find ApTabs`)
     this.updateSubscription()

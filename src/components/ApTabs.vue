@@ -23,6 +23,10 @@ export default {
   }),
   props: {
     disabled: Boolean,
+    prerender: {
+      type: Boolean,
+      default: false,
+    },
   },
   mounted() {
     this.appendTabs(true)
