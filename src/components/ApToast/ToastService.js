@@ -1,6 +1,5 @@
 import Toast from './toast.vue'
-import { isVue3, h } from 'vue-demi'
-import { getRender } from '../../vue-demi-render'
+import { h, render } from 'vue'
 
 const initArea = () => {
   const area = document.querySelector('.ap-toast-area')
@@ -33,25 +32,13 @@ const destroyToast = (id, all) => {
 
 const createToast = async (options, vue) => {
   let instance
-  if(isVue3) {
-    const childTree = h(Toast, options)
-    childTree.appContext = vue._context
-    const div = document.createElement('div')
-    ;(await getRender())(childTree, div)
-    instance = childTree.component.proxy
-    insertToArea(initArea(), childTree.el, childTree.component.uid)
-    instance.close = () => destroyToast(childTree.component.uid)
-  } else {
-    const ToastComponent = vue.extend(Toast)
-    instance = new ToastComponent({
-      mounted() {
-        this.init(options)
-      },
-    })
-    instance.vm = instance.$mount()
-    instance.close = () => destroyToast(instance._uid)
-    insertToArea(initArea(), instance.vm.$el, instance._uid)
-  }
+  const childTree = h(Toast, options)
+  childTree.appContext = vue._context
+  const div = document.createElement('div')
+  ;render(childTree, div)
+  instance = childTree.component.proxy
+  insertToArea(initArea(), childTree.el, childTree.component.uid)
+  instance.close = () => destroyToast(childTree.component.uid)
 
   // auto remove element
   if (options.duration || options.duration === undefined) {
@@ -71,7 +58,7 @@ const assignOptions = (options, obj) => {
 
 const hooks = (vue) => ({
   show(options) {
-    return createToast(options, vue)
+    return createToast(assignOptions(options, {}), vue)
   },
 
   success(options) {
@@ -93,7 +80,6 @@ const hooks = (vue) => ({
 
 export default {
   install: vue => {
-    if(isVue3) vue.config.globalProperties.$toast = hooks(vue)
-    else vue.prototype.$toast = hooks(vue)
+    vue.config.globalProperties.$toast = hooks(vue)
   },
 }

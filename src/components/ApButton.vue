@@ -6,8 +6,6 @@ button.button(:type="buttonType" :class="type" @click="onClick" :disabled="disab
 </template>
 
 <script>
-import { isVue2 } from "vue-demi"
-
 export default {
 	name: 'ApButton',
 	props: {
@@ -35,9 +33,6 @@ export default {
 		}
 	},
     methods: {
-        onClick () {
-            if(isVue2) this.$emit('click')
-        },
         focus () {
             this.$nextTick(() => this.$refs.button.focus())
         }
@@ -69,7 +64,7 @@ export default {
 
 .button {
 	@apply rounded-md text-sm font-medium px-4 py-2 transition-all relative ease-in;
-    i:not(.loadingIcon), i:not(.loadingIcon)::v-deep {
+    i:not(.loadingIcon), :deep(i:not(.loadingIcon)) {
         @apply mr-2;
     }
 	

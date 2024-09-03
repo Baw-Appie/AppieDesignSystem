@@ -4,8 +4,6 @@ button.button(:type="buttonType" :class="type" @click="onClick" :disabled="disab
 </template>
 
 <script>
-import { isVue2 } from "vue-demi"
-
 export default {
 	name: 'ApBigButton',
 	props: {
@@ -27,12 +25,7 @@ export default {
 			type: Boolean,
 			default: false
 		}
-	},
-    methods: {
-        onClick () {
-            if(isVue2) this.$emit('click')
-        }
-    }
+	}
 }
 </script>
 
@@ -46,7 +39,7 @@ export default {
 
 .button {
 	@apply w-full flex-none bg-gray-900 text-white leading-6 py-2 px-3 border border-transparent rounded-xl transition duration-200 sm:w-auto hover:bg-gray-700 shadow-lg;
-	i, i::v-deep {
+	i, :deep(i) {
 		@apply mr-2;
 	}
 }

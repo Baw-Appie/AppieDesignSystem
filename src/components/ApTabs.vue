@@ -11,8 +11,6 @@ div
 </template>
 
 <script>
-import { isVue3 } from 'vue-demi'
-
 export default {
   name: 'ApTabs',
   data: () => ({
@@ -34,19 +32,10 @@ export default {
   methods: {
     appendTabs(defaultSetting) {
       this.titles = []
-      if(isVue3) {
-        this.titles = this.children.map(item => {
-            const { label, value, active, icon, hidden } = item
-            return { label, value, active, icon, hidden }
-        })
-      } else {
-        this.titles = this.$children
-            .filter(item => item.$options.name === 'ApTabsItem')
-            .map(item => {
-                const { label, value, active, icon, hidden } = item
-                return { label, value, active, icon, hidden }
-            })
-      }
+      this.titles = this.children.map(item => {
+        const { label, value, active, icon, hidden } = item
+        return { label, value, active, icon, hidden }
+      })
       const activeTab = this.titles.find(item => this.selected == item.value)
       if (activeTab) {
         this.select(activeTab, defaultSetting)

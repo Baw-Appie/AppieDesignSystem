@@ -1,26 +1,16 @@
 import Dialog from './dialog.vue'
-import { isVue3, h } from 'vue-demi'
-import { getRender } from '../../vue-demi-render'
+import { h, render } from 'vue'
 
 const hooks = vue => ({
     form(content) {
         return new Promise(async (resolve, reject) => {
             if(typeof content == "string") content = { message: content, canCancel: false }
             content.formDataBus = formData => resolve(formData)
-            if(isVue3) {
-                let el = document.createElement('div')
-                let instance = h(Dialog, Object.assign(content, { el }))
-                instance.appContext = vue._context
-                ;(await getRender())(instance, el)
-                window.document.body.appendChild(el)
-            } else {
-                const DialogComponent = vue.extend(Dialog)
-                let instance = new DialogComponent({
-                    el: document.createElement('div'),
-                    propsData: content
-                })
-                window.document.body.appendChild(instance.$el)
-            }
+            let el = document.createElement('div')
+            let instance = h(Dialog, Object.assign(content, { el }))
+            instance.appContext = vue._context
+            ;render(instance, el)
+            window.document.body.appendChild(el)
         })
     },
     alert(content) {
@@ -30,7 +20,6 @@ const hooks = vue => ({
 
 export default {
   install: vue => {
-    if(isVue3) vue.config.globalProperties.$dialog = hooks(vue)
-    else vue.prototype.$dialog = hooks(vue)
+    vue.config.globalProperties.$dialog = hooks(vue)
   },
 }

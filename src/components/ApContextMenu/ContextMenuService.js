@@ -1,11 +1,10 @@
-import { isVue3, h } from 'vue-demi'
-import { getRender } from '../../vue-demi-render'
+import { h, render } from "vue"
 import ContextMenu from './context-menu.vue'
 
 const directiveHooks = {
-  beforeMount: isVue3 ? 'beforeMount' : 'bind',
-  updated: isVue3 ? 'updated' : 'update',
-  unmounted: isVue3 ? 'unmounted' : 'unbind',
+  beforeMount: 'beforeMount',
+  updated: 'updated',
+  unmounted: 'unmounted'
 }
 
 const BoundContextMenus = new Map()
@@ -38,21 +37,11 @@ function createListener(value, vue) {
       mouseY: mouseY(event)
     }
 
-    if(isVue3) {
-        let el = document.createElement('div')
-        let instance = h(ContextMenu, Object.assign(content, { el }))
-        instance.appContext = vue._context
-        ;(await getRender())(instance, el)
-        window.document.body.appendChild(el)
-    } else {
-        const ContextMenuComponent = vue.extend(ContextMenu)
-        let instance = new ContextMenuComponent({
-            el: document.createElement('div'),
-            propsData: content
-        })
-        window.document.body.appendChild(instance.$el)
-    }
-
+    let el = document.createElement('div')
+    let instance = h(ContextMenu, Object.assign(content, { el }))
+    instance.appContext = vue._context
+    ;render(instance, el)
+    window.document.body.appendChild(el)
   }
 }
 

@@ -1,55 +1,34 @@
 {
   "name": "@baw-appie/designsystem",
-  "version": "0.15.7",
+  "version": "1.0.0",
   "private": false,
+  "type": "module",
   "scripts": {
-    "serve": "yarn serve2",
-    "serve2": "vue-demi-switch 2 && vite -c vite-vue2.js",
-    "serve3": "vue-demi-switch 3 vue3 && vite -c vite-vue3.js",
-    "build2": "vue-demi-switch 2 && vite build -c vite-vue2.js",
-    "build3": "vue-demi-switch 3 vue3 && vite build -c vite-vue3.js",
-    "build": "yarn build2 && yarn build3",
+    "serve": "vite",
+    "build": "vite build",
     "deploy": "npm publish"
   },
-  "main": "./dist/designsystem.es.min.js",
+  "main": "./dist/designsystem3.es.mjs",
   "files": [
     "dist"
   ],
   "dependencies": {
-    "@vue/composition-api": "^1.4.9",
-    "core-js": "^3.24.1",
-    "v-click-outside": "^3.1.2",
-    "vue-demi": "^0.13.8",
-    "vue-loader": "^15.9.6"
+    "v-click-outside": "^3.2.0"
   },
   "devDependencies": {
-    "@tailwindcss/forms": "^0.4.0",
-    "@vitejs/plugin-legacy": "^1.8.0",
-    "@vitejs/plugin-vue": "^2.2.4",
-    "@vue/compiler-sfc": "^3.2.31",
-    "autoprefixer": "^10.4.2",
+    "@tailwindcss/forms": "^0.5.8",
+    "@vitejs/plugin-vue": "^5.1.3",
+    "autoprefixer": "^10.4.20",
     "babel-eslint": "^10.1.0",
-    "eslint": "^6.7.2",
-    "eslint-plugin-vue": "^6.2.2",
-    "postcss": "^8.4.7",
-    "postcss-import": "^14.0.2",
-    "pug": "^3.0.2",
-    "pug-plain-loader": "^1.1.0",
-    "tailwindcss": "^3.0.23",
-    "vite": "^2.8.6",
-    "vite-plugin-vue2": "^1.9.3",
-    "vue": "2",
-    "vue-template-compiler": "^2.6.14",
-    "vue/compiler-sfc": "npm:@vue/compiler-sfc",
-    "vue3": "npm:vue@3"
-  },
-  "peerDependencies": {
-    "@vue/composition-api": "^1.0.0-rc.1"
-  },
-  "peerDependenciesMeta": {
-    "@vue/composition-api": {
-      "optional": true
-    }
+    "eslint": "^9.9.1",
+    "eslint-plugin-vue": "^9.28.0",
+    "postcss": "^8.4.44",
+    "postcss-import": "^16.1.0",
+    "pug": "^3.0.3",
+    "tailwindcss": "^3.4.10",
+    "vite": "^5.4.2",
+    "vite-plugin-lib-inject-css": "^2.1.1",
+    "vue": "^3.4.38"
   },
   "browserslist": [
     "> 1%",

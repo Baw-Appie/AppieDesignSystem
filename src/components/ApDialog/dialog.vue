@@ -22,8 +22,6 @@ ap-modal(v-show="active")
 </template>
 
 <script>
-import { isVue3 } from 'vue-demi'
-
 export default {
   name: "ApDialog",
   data () {
@@ -38,8 +36,7 @@ export default {
     this.$nextTick(() => {
       for(const form of this.forms) {
         const value = form.inputType == "checkbox" ? form.value || false : form.value || ""
-        if(isVue3) this.formData[form.id] = value
-        else this.$set(this.formData, form.id, value)
+        this.formData[form.id] = value
       }
     })
   },
@@ -86,12 +83,7 @@ export default {
       this.$emit('update:active', false)
       this.active = false
       setTimeout(() => {
-        if(isVue3) {
-          this.el.remove()
-        } else {
-          this.$destroy()
-          this.$el.remove()
-        }
+        this.el.remove()
       }, 150)
     },
     cancel () {

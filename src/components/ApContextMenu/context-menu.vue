@@ -8,8 +8,6 @@
 </template>
 
 <script>
-import { isVue3 } from 'vue-demi'
-
 export default {
 	props: {
 		menus: Array,
@@ -26,12 +24,7 @@ export default {
       this.removeContextMenu()
     },
     removeContextMenu () {
-      if(isVue3) {
-        this.el.remove()
-      } else {
-        this.$destroy()
-        this.$el.remove()
-      }
+      this.el.remove()
     },
     rem2px(rem) {
       return rem * parseFloat(getComputedStyle(document.documentElement).fontSize)
