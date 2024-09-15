@@ -1,12 +1,11 @@
 {
   "name": "@baw-appie/designsystem",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": false,
   "type": "module",
   "scripts": {
     "serve": "vite",
-    "build": "vite build",
-    "deploy": "npm publish"
+    "build": "vite build"
   },
   "main": "./dist/designsystem3.es.mjs",
   "files": [

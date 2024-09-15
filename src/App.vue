@@ -24,8 +24,8 @@ div.app.p-5
 		| Button with Icon
 
 	h2.text-2xl.font-semibold.py-2 ap-button with light
-	ap-button.spacer-left(@click="showAlert('Success Button Clicked')" type="default light") Default
-	ap-button.spacer-left(@click="showAlert('Success Button Clicked')" type="success light") Success
+	ap-button.spacer-left(@click="compositionDialog()" type="default light") Default
+	ap-button.spacer-left(@click="compositionToast()" type="success light") Success
 	ap-button.spacer-left(@click="showAlert('Info Button Clicked')" type="info light") Info
 	ap-button.spacer-left(@click="showAlert('Warning Button Clicked')" type="warning light") Warning
 	ap-button.spacer-left(@click="showAlert('Danger Button Clicked')" type="danger light") Danger
@@ -133,10 +133,17 @@ div.app.p-5
 </template>
 
 <script>
-import ApPopover from "./components/ApPopover.vue";
+import { useDialog, useToast } from "./main.module.js"
+
 export default {
 	name: 'App',
-	components: {ApPopover},
+	setup () {
+		const dialog = useDialog()
+		const toast = useToast()
+		const compositionDialog = () => dialog.alert({ title: 'OK!', message: 'Default Button Clicked.', canCancel: true, confirmText: 'Back' })
+		const compositionToast = () => toast.show('Default Button Clicked')
+		return { compositionDialog, compositionToast }
+	},
 	data: () => ({
 		isLoading: false,
 

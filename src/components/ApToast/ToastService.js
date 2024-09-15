@@ -1,3 +1,4 @@
+import { _useADSCurrentApp } from '../../main.module.js'
 import Toast from './toast.vue'
 import { h, render } from 'vue'
 
@@ -35,7 +36,7 @@ const createToast = async (options, vue) => {
   const childTree = h(Toast, options)
   childTree.appContext = vue._context
   const div = document.createElement('div')
-  ;render(childTree, div)
+  render(childTree, div)
   instance = childTree.component.proxy
   insertToArea(initArea(), childTree.el, childTree.component.uid)
   instance.close = () => destroyToast(childTree.component.uid)
@@ -83,3 +84,5 @@ export default {
     vue.config.globalProperties.$toast = hooks(vue)
   },
 }
+
+export const useToast = () => hooks(_useADSCurrentApp())
