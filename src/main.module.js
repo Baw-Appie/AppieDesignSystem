@@ -56,13 +56,10 @@ export default {
     });
 
     app.provide('__ADS_CURRENT_APP__', app)
-
-    console.log("@baw-appie/designsystem installed!")
   }
 }
 
 export function _useADSCurrentApp() {
-  // console.log('__ADS_CURRENT_APP__', inject('__ADS_CURRENT_APP__'))
   return inject('__ADS_CURRENT_APP__')
 }
 
