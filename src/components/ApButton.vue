@@ -85,87 +85,39 @@ export default {
 
 .light {
     &.button.default {
-        @apply bg-light-blue-200 text-light-blue-600 hover:bg-light-blue-300 hover:text-light-blue-800;
+        @apply bg-light-blue-200 text-light-blue-600 hover:bg-light-blue-300 hover:text-light-blue-800 dark:bg-light-blue-600/50 dark:text-white dark:hover:bg-light-blue-600/30 dark:hover:text-white;
         .loader {
             @apply border-light-blue-600 border-t-transparent;
         }
-        @media (prefers-color-scheme: dark) {
-            background-color: rgba(38, 63, 76, var(--tw-bg-opacity));
-            color: #DBEAFE;
-            &:hover {
-                background-color: rgba(63, 106, 126, var(--tw-bg-opacity));
-                color: #DBEAFE;
-            }
-        }
     }
     &.button.success {
-        @apply bg-green-200 text-green-600 hover:bg-green-300 hover:text-green-800;
+        @apply bg-green-200 text-green-600 hover:bg-green-300 hover:text-green-800 dark:bg-green-600/50 dark:text-white dark:hover:bg-green-600/30 dark:hover:text-white;
         .loader {
             @apply border-green-600 border-t-transparent;
         }
-        @media (prefers-color-scheme: dark) {
-            background-color: rgba(25, 36, 31, var(--tw-bg-opacity));
-            color: #D1FAE5;
-            &:hover {
-                background-color: rgba(84, 122, 104, var(--tw-bg-opacity));
-                color: #D1FAE5;
-            }
-        }
     }
     &.button.info {
-        @apply bg-blue-200 text-blue-600 hover:bg-blue-300 hover:text-blue-800;
+        @apply bg-blue-200 text-blue-600 hover:bg-blue-300 hover:text-blue-800 dark:bg-blue-600/50 dark:text-white dark:hover:bg-blue-600/30 dark:hover:text-white;
         .loader {
             @apply border-blue-600 border-t-transparent;
         }
-        @media (prefers-color-scheme: dark) {
-            background-color: rgba(38, 63, 76, var(--tw-bg-opacity));
-            color: #DBEAFE;
-            &:hover {
-                background-color: rgba(63, 106, 126, var(--tw-bg-opacity));
-                color: #DBEAFE;
-            }
-        }
     }
     &.button.warning {
-        @apply bg-amber-200 text-amber-600 hover:bg-amber-300 hover:text-amber-800;
+        @apply bg-amber-200 text-amber-600 hover:bg-amber-300 hover:text-amber-800 dark:bg-amber-600/50 dark:text-white dark:hover:bg-amber-600/30 dark:hover:text-white;
         .loader {
             @apply border-amber-600 border-t-transparent;
         }
-        @media (prefers-color-scheme: dark) {
-            background-color: rgba(38, 35, 21, var(--tw-bg-opacity));
-            color: #FEF3C7;
-            &:hover {
-                background-color: rgba(127, 115, 69, var(--tw-bg-opacity));
-                color: #FEF3C7;
-            }
-        }
     }
     &.button.danger {
-        @apply bg-red-200 text-red-600 hover:bg-red-300 hover:text-red-800;
+        @apply bg-red-200 text-red-600 hover:bg-red-300 hover:text-red-800 dark:bg-red-600/50 dark:text-white dark:hover:bg-red-600/30 dark:hover:text-white;
         .loader {
             @apply border-red-600 border-t-transparent;
         }
-        @media (prefers-color-scheme: dark) {
-            background-color: rgba(38, 30, 30, var(--tw-bg-opacity));
-            color: #FEE2E2;
-            &:hover {
-                background-color: rgba(127, 101, 101, var(--tw-bg-opacity));
-                color: #FEE2E2;
-            }
-        }
     }
     &.button.dismiss {
-        @apply bg-gray-100 text-gray-600 hover:bg-gray-200 hover:text-gray-800;
+        @apply bg-gray-100 text-gray-600 hover:bg-gray-200 hover:text-gray-800 dark:bg-gray-600/50 dark:text-white dark:hover:bg-gray-600/30 dark:hover:text-white;
         .loader {
             @apply border-gray-600 border-t-transparent;
-        }
-        @media (prefers-color-scheme: dark) {
-            background-color: rgba(34, 35, 35, var(--tw-bg-opacity));
-            color: #F3F4F6;
-            &:hover {
-                background-color: rgba(115, 116, 118, var(--tw-bg-opacity));
-                color: #F3F4F6;
-            }
         }
     }
 }

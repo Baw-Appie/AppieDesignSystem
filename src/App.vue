@@ -121,7 +121,7 @@ div.app.p-5
 				th Action
 		template(#body="value")
 			tr(v-for="v in value.data")
-				td {{ v.id }}
+				td.primary {{ v.id }}
 				td {{ v.nickname }}
 				td {{ v.mail }}
 				td {{ v.babo }}

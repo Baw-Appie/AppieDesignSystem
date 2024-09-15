@@ -4,12 +4,12 @@ div
 		table.table
 			thead
 				slot(name="header")
-			tbody
+			tbody.tbody(:class="{'condensed': condensed}")
 				slot(name="body" :data="getPaginatedData")
 	.tableButtons(v-if="!(pageCount == 0 || pageCount == 1)")
-		ap-button.tableButton(class="hover:border-black" @click='prevPage') {{ prevText }}
+		ap-button.tableButton(@click='prevPage') {{ prevText }}
 		ap-button.tableButton(type="dismiss" @click="pageNum = 0") {{ pageNum + 1 }} / {{ pageCount }}
-		ap-button.tableButton(class="hover:border-black" @click='nextPage') {{ nextText }}
+		ap-button.tableButton(@click='nextPage') {{ nextText }}
 </template>
 
 <script>
@@ -21,6 +21,11 @@ export default {
 		}
 	},
 	props: {
+		condensed: {
+			type: Boolean,
+			required: false,
+			default: false
+		},
 		page: {
 			type: Number,
 			required: false,
@@ -91,10 +96,13 @@ export default {
 
 <style lang="postcss" scoped>
 .table {
-	@apply border-collapse table-auto w-full text-center rounded-lg border-gray-200;
+	@apply table-auto w-full rounded-lg divide-y divide-zinc-300 dark:divide-zinc-700;
 }
 .tableWrapper {
 	@apply overflow-x-auto overflow-y-hidden;
+}
+.tbody {
+	@apply divide-y divide-zinc-200 dark:divide-zinc-600;
 }
 .tableButtons {
 	@apply flex justify-end mt-5 -ml-1;
@@ -103,49 +111,26 @@ export default {
 	@apply mx-1;
 }
 
+.tbody.condensed:deep(td) {
+	@apply py-2;
+}
+.tbody:deep(td.primary) {
+	@apply font-semibold text-zinc-900 dark:text-white;
+}
+
 :deep(*) {
 	tr, td, th {
 		@apply whitespace-nowrap;
 	}
 
+	th {
+		@apply px-3 py-3 text-left text-base font-bold text-black dark:text-white;
+	}
+
 	td {
-		@apply px-4 py-2 border text-sm font-light tracking-tighter border-gray-200;
+		@apply whitespace-nowrap px-3 py-4 text-sm text-zinc-500 dark:text-zinc-300;
+		@apply font-light tracking-tighter;
 		word-spacing: .1px;
-	}
-
-	th {
-		@apply px-4 py-2 border font-semibold border-gray-200 bg-gray-100;
-	}
-
-	@media (prefers-color-scheme: dark) {
-		table, td, th {
-			@apply border-gray-900;
-		}
-		th {
-			@apply bg-gray-900;
-		}
-	}
-}
-
-tr, td, th {
-	@apply whitespace-nowrap;
-}
-
-td {
-	@apply px-4 py-2 border text-sm font-light tracking-tighter border-gray-200;
-	word-spacing: .1px;
-}
-
-th {
-	@apply px-4 py-2 border font-semibold border-gray-200 bg-gray-100;
-}
-
-@media (prefers-color-scheme: dark) {
-	table, td, th {
-		@apply border-gray-900;
-	}
-	th {
-		@apply bg-gray-900;
 	}
 }
 </style>
