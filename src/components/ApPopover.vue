@@ -53,13 +53,18 @@ export default {
 	@apply inline-block bg-zinc-800 text-white rounded-lg py-2 px-3 text-sm whitespace-pre text-center;
 }
 
-.popover-fade-enter-active, .popover-fade-leave-active {
+.popover-fade-enter-active,
+.popover-fade-enter-from-active, /* vue3 */
+.popover-fade-leave-active {
   transition: all .4s;
 }
-.popover-fade-enter, .popover-fade-leave-active {
+.popover-fade-enter,
+.popover-fade-enter-from, /* vue3 */
+.popover-fade-leave-active {
   opacity: 0;
 }
-.popover-fade-enter {
+.popover-fade-enter,
+.popover-fade-enter-from /* vue3 */ {
   transform: translateY(5px);
 }
 .popover-fade-leave-active {
