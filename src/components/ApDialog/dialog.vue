@@ -18,7 +18,7 @@ ap-modal(v-show="active")
       .button-margin(v-if="canCancel")
         ap-button(type="dismiss" @click="cancel()" auto) {{ dismissText }}
       .button-margin(v-if="canConfirm")
-        ap-button(@click="confirm()" ref="confirmButton") {{ confirmText }}
+        ap-button(:type="confirmButtonType" @click="confirm()" ref="confirmButton") {{ confirmText }}
 </template>
 
 <script>
@@ -66,6 +66,10 @@ export default {
     canConfirm: {
       type: Boolean,
       default: true
+    },
+    confirmButtonType: {
+      type: String,
+      default: "default"
     },
     forms: {
       default: () => ([])
