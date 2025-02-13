@@ -61,6 +61,11 @@ div.app.p-5
 	ap-input.spacer-top(inputType="custom")
 		p #[strong ap-input] with custom
 	p.spacer-top Input string: {{ inputString2 }}
+	div
+		ap-input(type="default" v-model="inputString2" inputType="checkbox" placeholder="[필수] 만 19세 이상입니다")
+		ap-input(type="default" v-model="inputString2" inputType="checkbox")
+			template(#checkboxLabel)
+				span #CheckboxLabel
 	.flex.spacer-top
 		ap-input.spacer-left(type="default" v-model="inputString2" inputType="checkbox")
 		ap-input.spacer-left(type="success" v-model="inputString2" inputType="checkbox")
