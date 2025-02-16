@@ -62,7 +62,7 @@ export default {
   background-color: rgba(0, 0, 0, .5);
   display: table;
   transition: opacity .3s ease;
-  z-index: 9999;
+  z-index: 3000;
 }
 
 .modal-wrapper {

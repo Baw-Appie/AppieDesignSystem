@@ -42,7 +42,7 @@ export default {
 	bottom: 0.625rem;
 	right: 1.25rem;
 	max-width: 26.25rem;
-	z-index: 2000;
+	z-index: 4000;
 	transition: transform 0.4s, opacity 0.4s ease;
 }
 @media only screen and (max-width: 767px) {
@@ -76,23 +76,23 @@ export default {
 		transform: none;
 	}
 	&:nth-last-child(1) {
-		z-index: 2004;
+		z-index: 4004;
 	}
 	&:nth-last-child(2) {
 		transform: translate3d(0, -14px, 0) scale(0.95);
-		z-index: 2003;
+		z-index: 4003;
 	}
 	&:nth-last-child(3) {
 		transform: translate3d(0, -28px, 0) scale(0.9);
-		z-index: 2002;
+		z-index: 4002;
 	}
 	&:nth-last-child(4) {
 		transform: translate3d(0, -36px, 0) scale(0.85);
-		z-index: 2001;
+		z-index: 4001;
 	}
 	&:nth-last-child(5) {
 		transform: translate3d(0, -46px, 0) scale(0.8);
-		z-index: 2000;
+		z-index: 4000;
 	}
 	&:nth-last-child(n+4) {
 		visibility: hidden;

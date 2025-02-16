@@ -11,7 +11,7 @@ div.app.p-5
 
 	h2.text-2xl.font-semibold.py-2 ap-button
 	ap-popover.spacer-left(text="Test" v-ap-context-menu="testMenu")
-		ap-button(@click="$dialog.alert({title: 'OK!', message: 'Default Button Clicked.', canCancel: true, confirmText: 'Back'})") Default
+		ap-button(@click="showDialogToast") Default
 	ap-popover.spacer-left(text="홍팜바보\n애피천재\n\n홍팜은 바보에요")
 		ap-button(@click="showDialogForm" type="success") Success
 	ap-button.spacer-left(@click="showAlert('Info Button Clicked')" type="info") Info
@@ -189,6 +189,10 @@ export default {
 		document.head.appendChild(polyfill)
 	},
 	methods: {
+		showDialogToast() {
+			this.$toast.show({ type: 'success', text: 'Success Button Clicked', action: 'action', duration:99999 })
+			this.$dialog.alert({ title: 'OK!', message: 'Default Button Clicked.', canCancel: true, confirmText: 'Back' })
+		},
 		async showDialogForm() {
 			const data = await this.$dialog.form({
 				title: "Test form",
