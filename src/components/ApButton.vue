@@ -13,7 +13,7 @@ export default {
 			type: String,
 			default: 'default',
 			validator: (value) => {
-				return ['default', 'success', 'info', 'warning', 'danger', 'dismiss'].includes(value.split(" ")[0])
+				return ['default', 'success', 'info', 'warning', 'danger', 'dismiss', 'small'].includes(value.split(" ")[0])
 			}
 		},
 		buttonType: {
