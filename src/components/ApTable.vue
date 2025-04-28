@@ -96,13 +96,13 @@ export default {
 
 <style lang="postcss" scoped>
 .table {
-	@apply table-auto w-full rounded-lg divide-y divide-zinc-300 dark:divide-zinc-700;
+	@apply table-auto w-full rounded-lg divide-y divide-zinc-300 dark:divide-zinc-800;
 }
 .tableWrapper {
 	@apply overflow-x-auto overflow-y-hidden;
 }
 .tbody {
-	@apply divide-y divide-zinc-200 dark:divide-zinc-600;
+	@apply divide-y divide-zinc-200 dark:divide-zinc-900;
 }
 .tableButtons {
 	@apply flex justify-end mt-5 -ml-1;
@@ -128,7 +128,7 @@ export default {
 	}
 
 	td {
-		@apply whitespace-nowrap px-3 py-4 text-sm text-zinc-500 dark:text-zinc-300;
+		@apply whitespace-nowrap px-3 py-4 text-sm;
 		@apply font-light tracking-tighter;
 		word-spacing: .1px;
 	}
