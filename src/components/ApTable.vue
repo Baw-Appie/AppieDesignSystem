@@ -129,7 +129,7 @@ export default {
 
 	td {
 		@apply whitespace-nowrap px-3 py-4 text-sm;
-		@apply font-light tracking-tighter;
+		@apply tracking-tighter;
 		word-spacing: .1px;
 	}
 }
