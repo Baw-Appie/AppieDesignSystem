@@ -3,7 +3,7 @@ ap-modal(v-show="active")
   template(#header)
     h3.title {{ title }}
   template(#body)
-    .inputContainer(v-html="message")
+    .inputContainer(v-html="filteredMessage")
     .inputContainer(v-for="form in forms")
       template(v-if="form.inputType == 'checkbox'")
         .flex
@@ -22,6 +22,8 @@ ap-modal(v-show="active")
 </template>
 
 <script>
+import filterXSS from "xss"
+
 export default {
   name: "ApDialog",
   data () {
@@ -39,6 +41,11 @@ export default {
         this.formData[form.id] = value
       }
     })
+  },
+  computed: {
+    filteredMessage () {
+      return filterXSS(this.message)
+    }
   },
   props: {
     title: String,

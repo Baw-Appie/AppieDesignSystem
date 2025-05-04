@@ -191,7 +191,7 @@ export default {
 	methods: {
 		showDialogToast() {
 			this.$toast.show({ type: 'success', text: 'Success Button Clicked', action: 'action', duration:99999 })
-			this.$dialog.alert({ title: 'OK!', message: 'Default Button Clicked.', canCancel: true, confirmText: 'Back' })
+			this.$dialog.alert({ title: 'OK!', message: 'Default Button Clicked<br><span style="color: red !important;">This is Style Tag</span>.', canCancel: true, confirmText: 'Back' })
 		},
 		async showDialogForm() {
 			const data = await this.$dialog.form({
