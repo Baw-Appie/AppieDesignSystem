@@ -14,7 +14,7 @@
           .itemStyle(v-for='(item, index) in options' :key='index' @click='handleClick(index)' :class="{ 'focused': getOptionIndex(index) === focusedOptionIndex }")
             .flex-center
               template(v-if="icon")
-                img.iconStyle(:src="icon+index+'.svg'" :class="iconReverse ? 'iconReverse' : ''")
+                img.iconStyle(:src="icon+index+'.svg'" :class="iconReverse ? 'iconReverse' : ''" @error="iconErrorIndex")
               | {{ item || "&nbsp;" }}
 </template>
 
@@ -85,6 +85,10 @@ export default {
 
     iconError () {
       this.hideIconTemp = true
+    },
+    iconErrorIndex(event) {
+      // 1x1 transparent GIF
+      event.target.src = "data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
     },
 
     handleKeydown(event) {
