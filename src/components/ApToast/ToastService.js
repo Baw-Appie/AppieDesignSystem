@@ -5,9 +5,12 @@ import { h, render } from 'vue'
 const initArea = () => {
   const area = document.querySelector('.ap-toast-area')
   if (area) return area
+  const areaContainer = document.createElement('div')
+  areaContainer.classList.add('ap-toast-area-container')
   const _div = document.createElement('div')
   _div.classList.add('ap-toast-area')
-  document.body.appendChild(_div)
+  areaContainer.appendChild(_div)
+  document.body.appendChild(areaContainer)
   return _div
 }
 
@@ -24,7 +27,8 @@ const insertToArea = (area, el, id) => {
 const destroyToast = (id, all) => {
   const el = all ? initArea() : document.querySelector(`#ap-toast-${id}`)
   if (!el) return
-  el.setAttribute('style', 'opacity: 0; visibility: hidden')
+  // el.setAttribute('style', 'opacity: 0; visibility: hidden')
+  el.classList.add('closing')
   const timer = setTimeout(() => {
     el.parentElement.removeChild(el)
     clearTimeout(timer)
