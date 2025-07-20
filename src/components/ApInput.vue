@@ -2,14 +2,14 @@
 .relative-container(v-if="inputType == 'textarea'")
   textarea.input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :placeholder="placeholder" :value="modelValue" :name="name" :checked="modelValue" @input="$emit('update:modelValue', $event.target.value); $emit('input', $event)" @keypress="$emit('keypress', $event)" @focus="$emit('focus', $event)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
 .relative-container.inline-container(v-else-if="inputType == 'radio'")
-  input.input(type="radio" :class="type" :value="radioValue" :checked="radioValue == modelValue" :name="name" @change="$emit('update:modelValue', $event.target.value); $emit('change', $event.target.value)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
+  input.input(type="radio" :class="type" :value="radioValue" :checked="radioValue == modelValue" :name="name" @change="$emit('update:modelValue', $event.target.value)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
 .relative-container(v-else-if="inputType == 'checkbox' && (placeholder || $slots.checkboxLabel)")
   label.checkbox-label
-    input.input(type="checkbox" :class="type" :value="modelValue" :checked="modelValue" :name="name" @input="$emit('input', $event)" @change="$emit('update:modelValue', $event.target.checked); $emit('change', $event.target.checked)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
+    input.input(type="checkbox" :class="type" :value="modelValue" :checked="modelValue" :name="name" @input="$emit('input', $event)" @change="$emit('update:modelValue', $event.target.checked)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
     slot(name="checkboxLabel")
     span(v-if="placeholder") {{ placeholder }}
 .relative-container.inline-container(v-else-if="inputType == 'checkbox' && !placeholder")
-  input.input(type="checkbox" :class="type" :value="modelValue" :checked="modelValue" :name="name" @input="$emit('input', $event)" @change="$emit('update:modelValue', $event.target.checked); $emit('change', $event.target.checked)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
+  input.input(type="checkbox" :class="type" :value="modelValue" :checked="modelValue" :name="name" @input="$emit('input', $event)" @change="$emit('update:modelValue', $event.target.checked)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
 .relative-container(v-else-if="inputType == 'custom'")
   .input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :name="name" ref="inputRef" :disabled="disabled" :tabindex="tabindex || 0")
     slot

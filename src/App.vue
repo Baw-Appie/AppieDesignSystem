@@ -62,7 +62,7 @@ div.app.p-5
 		p #[strong ap-input] with custom
 	p.spacer-top Input string: {{ inputString2 }}
 	div
-		ap-input(type="default" v-model="inputString2" inputType="checkbox" placeholder="[필수] 만 19세 이상입니다")
+		ap-input(type="default" v-model="inputString2" inputType="checkbox" placeholder="[필수] 만 19세 이상입니다" @change="$toast.show({ type: 'success', text: 'Success Button Clicked', action: 'action' })")
 		ap-input(type="default" v-model="inputString2" inputType="checkbox")
 			template(#checkboxLabel)
 				span #CheckboxLabel
@@ -74,8 +74,8 @@ div.app.p-5
 		ap-input.spacer-left(type="danger" v-model="inputString2" inputType="checkbox" @change="showAlert(inputString2)")
 	p.spacer-top Input string: {{ inputString4 }}
 	.flex.spacer-top
-		ap-input.spacer-left(type="default" v-model="inputString4" name="inputRadio" radioValue="a" inputType="radio")
-		ap-input.spacer-left(type="success" v-model="inputString4" name="inputRadio" radioValue="b" inputType="radio")
+		ap-input.spacer-left(type="default" v-model="inputString4" name="inputRadio" radioValue="a" inputType="radio" @change="$toast.show({ type: 'success', text: 'a', action: 'action' })")
+		ap-input.spacer-left(type="success" v-model="inputString4" name="inputRadio" radioValue="b" inputType="radio" @change="$toast.show({ type: 'success', text: 'b', action: 'action' })")
 
 	h2.text-2xl.font-semibold.py-2 ap-input with inputType="file"
 	ap-input.spacer-top(inputType="file" v-model="inputFile")
