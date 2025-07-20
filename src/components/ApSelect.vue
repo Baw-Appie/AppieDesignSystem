@@ -8,55 +8,55 @@
     .downIcon
       svg(aria-hidden='true' focusable='false' role='img' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512')
         path(fill='currentColor' d='M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z')
-
-    .popup(v-show='showOptions' style="top: 110%; z-index: 5000;")
-      .itemList(style="max-height: 15rem; overflow-y: scroll;")
-        .itemStyle(v-for='(item, index) in options' :key='index' @click='handleClick(index)')
-          .flex-center
-            template(v-if="icon")
-              img.iconStyle(:src="icon+index+'.svg'" :class="iconReverse ? 'iconReverse' : ''")
-            | {{ item || "&nbsp;" }}
+    Transition(name="popup-fade-in")
+      .popup(v-show='showOptions' style="top: 110%; z-index: 5000;")
+        .itemList(style="max-height: 15rem; overflow-y: scroll;")
+          .itemStyle(v-for='(item, index) in options' :key='index' @click='handleClick(index)')
+            .flex-center
+              template(v-if="icon")
+                img.iconStyle(:src="icon+index+'.svg'" :class="iconReverse ? 'iconReverse' : ''")
+              | {{ item || "&nbsp;" }}
 </template>
 
 <script>
 export default {
     name: "ApSelect",
     model: {
-        prop: 'modelValue',
-        event: 'update:modelValue',
+      prop: 'modelValue',
+      event: 'update:modelValue',
     },
     props: {
-        modelValue: {
-            type: String,
-            required: false,
-        },
-        options: {
-            type: Object,
-            required: true,
-        },
-        placeholder: {
-            type: String,
-            required: false,
-            default: "선택해주세요."
-        },
-        icon: {
-            type: String,
-            required: false,
-        },
-        iconReverse: {
-            type: Boolean,
-            required: false, 
-            default: false
-        },
-        value: {
+      modelValue: {
+        type: String,
+        required: false,
+      },
+      options: {
+        type: Object,
+        required: true,
+      },
+      placeholder: {
+        type: String,
+        required: false,
+        default: "선택해주세요."
+      },
+      icon: {
+        type: String,
+        required: false,
+      },
+      iconReverse: {
+        type: Boolean,
+        required: false, 
+        default: false
+      },
+      value: {
 
-        }
+      }
     },
 
   data() {
     return {
-        showOptions: false,
-        hideIconTemp: false
+      showOptions: false,
+      hideIconTemp: false
     };
   },
 
@@ -66,22 +66,22 @@ export default {
 
   methods: {
     reset() {
-        this.$emit("update:modelValue", "")
+      this.$emit("update:modelValue", "")
     },
 
     handleClick(item) {
-        this.$emit("update:modelValue", item)
-        this.$emit("chosen", item)
-        this.showOptions = !this.showOptions
-        this.hideIconTemp = false
+      this.$emit("update:modelValue", item)
+      this.$emit("chosen", item)
+      this.showOptions = !this.showOptions
+      this.hideIconTemp = false
     },
 
     clickedOutside() {
-        this.showOptions = false
+      this.showOptions = false
     },
 
     iconError () {
-        this.hideIconTemp = true
+      this.hideIconTemp = true
     }
   },
 };
@@ -89,26 +89,26 @@ export default {
 
 <style lang="postcss" scoped>
 .mainBlock {
-    @apply relative select-none;
+  @apply relative select-none;
 }
 .flex-center {
-    @apply flex items-center;
+  @apply flex items-center;
 }
 .downIcon {
-    @apply absolute right-3 transform w-3 h-3 top-1/2 -translate-y-1/2;
+  @apply absolute right-3 transform w-3 h-3 top-1/2 -translate-y-1/2;
 }
 .popup {
-    @apply absolute shadow-2xl rounded-lg w-full p-2 bg-white;
-    @supports (backdrop-filter: blur(24px)) {
-      --tw-bg-opacity: 0.5;
-      backdrop-filter: blur(24px);
-    }
+  @apply absolute shadow-2xl rounded-lg w-full p-2 bg-white;
+  @supports (backdrop-filter: blur(24px)) {
+    --tw-bg-opacity: 0.5;
+    backdrop-filter: blur(24px);
+  }
 }
 .itemStyle {
-    @apply px-3 py-2 cursor-pointer rounded-lg text-sm transition hover:bg-gray-400 hover:bg-opacity-30;
+  @apply px-3 py-2 cursor-pointer rounded-lg text-sm transition hover:bg-gray-400 hover:bg-opacity-30;
 }
 .iconStyle {
-    @apply w-5 h-5 mr-2;
+  @apply w-5 h-5 mr-2;
 }
 .itemList {
   scrollbar-width: none;
@@ -118,22 +118,55 @@ export default {
 }
 
 @media (prefers-color-scheme: dark) {
-  .iconReverse {
-    filter: invert(1);
-  }
+.iconReverse {
+  filter: invert(1);
+}
 }
 
 @media (prefers-color-scheme: dark) {    
-    .itemStyle {
-      @apply hover:bg-black hover:bg-opacity-30 !important;
-    }
+  .itemStyle {
+    @apply hover:bg-black hover:bg-opacity-30 !important;
+  }
 
-    .popup {
-      @apply bg-gray-800;
-      @supports (backdrop-filter: blur(24px)) {
-        --tw-bg-opacity: 0.5;
-        backdrop-filter: blur(24px);
-      }
+  .popup {
+    @apply bg-gray-800;
+    @supports (backdrop-filter: blur(24px)) {
+      --tw-bg-opacity: 0.5;
+      backdrop-filter: blur(24px);
     }
+  }
+}
+
+.popup-fade-in-enter-active,
+.popup-fade-in-leave-active {
+  transition: opacity 0.15s ease;
+}
+
+.popup-fade-in-enter-from,
+.popup-fade-in-leave-to {
+  opacity: 0;
+  scale: 0.95;
+}
+
+.popup-fade-in-enter-to,
+.popup-fade-in-leave-from {
+  opacity: 1;
+  scale: 1;
+}
+
+.popup-fade-in-enter-active {
+  transition: all 0.15s ease;
+}
+
+.popup-fade-in-leave-active {
+  transition: all 0.15s ease;
+}
+
+.popup-fade-in-enter-from {
+  transform: translateY(-10px);
+}
+
+.popup-fade-in-leave-to {
+  transform: translateY(-10px);
 }
 </style>
