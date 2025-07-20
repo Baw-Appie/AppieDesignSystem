@@ -1,5 +1,5 @@
 <template lang="pug">
-.mainBlock(v-click-outside='clickedOutside')
+.mainBlock(v-click-outside='clickedOutside' @keydown='handleKeydown' tabindex='0')
     ap-input(inputType="custom" @click.native='showOptions = !showOptions' :class="showOptions ? 'focus' : ''")
       .flex-center
         template(v-if="icon && !hideIconTemp")
@@ -11,7 +11,7 @@
     Transition(name="popup-fade-in")
       .popup(v-show='showOptions' style="top: 110%; z-index: 5000;")
         .itemList(style="max-height: 15rem; overflow-y: scroll;")
-          .itemStyle(v-for='(item, index) in options' :key='index' @click='handleClick(index)')
+          .itemStyle(v-for='(item, index) in options' :key='index' @click='handleClick(index)' :class="{ 'focused': getOptionIndex(index) === focusedOptionIndex }")
             .flex-center
               template(v-if="icon")
                 img.iconStyle(:src="icon+index+'.svg'" :class="iconReverse ? 'iconReverse' : ''")
@@ -56,7 +56,8 @@ export default {
   data() {
     return {
       showOptions: false,
-      hideIconTemp: false
+      hideIconTemp: false,
+      focusedOptionIndex: -1
     };
   },
 
@@ -74,14 +75,57 @@ export default {
       this.$emit("chosen", item)
       this.showOptions = !this.showOptions
       this.hideIconTemp = false
+      this.focusedOptionIndex = -1
     },
 
     clickedOutside() {
       this.showOptions = false
+      this.focusedOptionIndex = -1
     },
 
     iconError () {
       this.hideIconTemp = true
+    },
+
+    handleKeydown(event) {
+      const optionKeys = Object.keys(this.options);
+      
+      if (!this.showOptions && (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowDown')) {
+        event.preventDefault();
+        this.showOptions = true;
+        this.focusedOptionIndex = 0;
+        return;
+      }
+
+      if (!this.showOptions) return;
+
+      switch (event.key) {
+        case 'ArrowDown':
+          event.preventDefault();
+          this.focusedOptionIndex = (this.focusedOptionIndex + 1) % optionKeys.length;
+          break;
+        case 'ArrowUp':
+          event.preventDefault();
+          this.focusedOptionIndex = this.focusedOptionIndex <= 0 ? optionKeys.length - 1 : this.focusedOptionIndex - 1;
+          break;
+        case 'Enter':
+        case ' ':
+          event.preventDefault();
+          if (this.focusedOptionIndex >= 0) {
+            const selectedKey = optionKeys[this.focusedOptionIndex];
+            this.handleClick(selectedKey);
+          }
+          break;
+        case 'Escape':
+          event.preventDefault();
+          this.showOptions = false;
+          this.focusedOptionIndex = -1;
+          break;
+      }
+    },
+
+    getOptionIndex(key) {
+      return Object.keys(this.options).indexOf(key);
     }
   },
 };
@@ -90,6 +134,9 @@ export default {
 <style lang="postcss" scoped>
 .mainBlock {
   @apply relative select-none;
+}
+.mainBlock:focus {
+  @apply outline-none;
 }
 .flex-center {
   @apply flex items-center;
@@ -106,6 +153,9 @@ export default {
 }
 .itemStyle {
   @apply px-3 py-2 cursor-pointer rounded-lg text-sm transition hover:bg-gray-400 hover:bg-opacity-30;
+}
+.itemStyle.focused {
+  @apply bg-blue-500 bg-opacity-20 text-blue-700;
 }
 .iconStyle {
   @apply w-5 h-5 mr-2;
@@ -126,6 +176,10 @@ export default {
 @media (prefers-color-scheme: dark) {    
   .itemStyle {
     @apply hover:bg-black hover:bg-opacity-30 !important;
+  }
+  
+  .itemStyle.focused {
+    @apply bg-blue-600 bg-opacity-30 text-blue-300;
   }
 
   .popup {
