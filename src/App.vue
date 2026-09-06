@@ -98,6 +98,8 @@ div.app.p-5
 	h2.text-2xl.font-semibold.py-2 ap-select
 	p.pb-2 Input select: {{ inputString3 }}
 	ap-select(:options='{ "카드": "신용/체크 카드", "가상계좌": "가상계좌", "문화상품권": "문화상품권" }' icon="https://pay.stella-it.com/payMethod/" :iconReverse="true" v-model='inputString3' placeholder='결제수단을 선택해주세요.')
+	p.py-2 Input searchable select: {{ searchableSelectValue }}
+	ap-select(:options='{ "카드": "신용/체크 카드", "가상계좌": "가상계좌", "문화상품권": "문화상품권" }' v-model='searchableSelectValue' searchable search-placeholder='결제수단 검색' placeholder='결제수단을 검색해서 선택해주세요.')
 	img(src="https://fastly.picsum.photos/id/193/200/300.jpg?hmac=b5ZG1TfdndbrnQ8UJbIu-ykB2PRWv0QpHwehH0pqMgE")
 
 
@@ -168,6 +170,7 @@ export default {
 		inputString2: true,
 		inputString3: '',
 		inputString4: 'b',
+		searchableSelectValue: '',
 
 		inputFile: null,
 		inputFile2: null,

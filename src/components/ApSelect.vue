@@ -10,12 +10,14 @@
         path(fill='currentColor' d='M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z')
     Transition(name="popup-fade-in")
       .popup(v-show='showOptions' style="top: 110%; z-index: 5000;")
+        ap-input.mb-2(v-if="searchable" ref="searchInput" v-model="searchQuery" :placeholder="searchPlaceholder" autocomplete="off")
         .itemList(style="max-height: 15rem; overflow-y: scroll;")
-          .itemStyle(v-for='(item, index) in options' :key='index' @click='handleClick(index)' :class="{ 'focused': getOptionIndex(index) === focusedOptionIndex }")
+          .itemStyle(v-for='(key, index) in optionKeys' :key='key' @click='handleClick(key)' :class="{ 'focused': index === focusedOptionIndex }")
             .flex-center
               template(v-if="icon")
-                img.iconStyle(:src="icon+index+'.svg'" :class="iconReverse ? 'iconReverse' : ''" @error="iconErrorIndex")
-              | {{ item || "&nbsp;" }}
+                img.iconStyle(:src="icon+key+'.svg'" :class="iconReverse ? 'iconReverse' : ''" @error="iconErrorIndex")
+              | {{ options[key] || "&nbsp;" }}
+          .px-3.py-2.text-sm.text-gray-500(v-if="searchable && !optionKeys.length") {{ noSearchResultText }}
 </template>
 
 <script>
@@ -37,7 +39,19 @@ export default {
       placeholder: {
         type: String,
         required: false,
-        default: "선택해주세요."
+        default: "Select an option",
+      },
+      searchable: {
+        type: Boolean,
+        default: false,
+      },
+      searchPlaceholder: {
+        type: String,
+        default: "Typing to search",
+      },
+      noSearchResultText: {
+        type: String,
+        default: "No results found",
       },
       icon: {
         type: String,
@@ -56,6 +70,7 @@ export default {
   data() {
     return {
       showOptions: false,
+      searchQuery: '',
       hideIconTemp: false,
       focusedOptionIndex: -1
     };
@@ -63,6 +78,26 @@ export default {
 
   mounted () {
     if(this.value) this.$emit("update:modelValue", this.value)
+  },
+
+  computed: {
+    optionKeys() {
+      const keys = Object.keys(this.options);
+      const query = this.searchQuery.trim().toLowerCase();
+      return this.searchable && query
+        ? keys.filter(key => String(this.options[key] ?? '').toLowerCase().includes(query))
+        : keys;
+    }
+  },
+
+  watch: {
+    showOptions(isOpen) {
+      if (!isOpen) this.searchQuery = '';
+      else if (this.searchable) this.$nextTick(() => this.$refs.searchInput?.focus());
+    },
+    optionKeys(keys) {
+      this.focusedOptionIndex = this.showOptions && keys.length ? 0 : -1;
+    }
   },
 
   methods: {
@@ -76,6 +111,7 @@ export default {
       this.showOptions = !this.showOptions
       this.hideIconTemp = false
       this.focusedOptionIndex = -1
+      if (this.searchable) this.$el.focus()
     },
 
     clickedOutside() {
@@ -92,12 +128,13 @@ export default {
     },
 
     handleKeydown(event) {
-      const optionKeys = Object.keys(this.options);
+      if (event.isComposing || event.keyCode === 229 || (event.key === ' ' && event.target.tagName === 'INPUT')) return;
+      const optionKeys = this.optionKeys;
       
       if (!this.showOptions && (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowDown')) {
         event.preventDefault();
         this.showOptions = true;
-        this.focusedOptionIndex = 0;
+        this.focusedOptionIndex = optionKeys.length ? 0 : -1;
         return;
       }
 
@@ -106,7 +143,7 @@ export default {
       switch (event.key) {
         case 'ArrowDown':
           event.preventDefault();
-          this.focusedOptionIndex = (this.focusedOptionIndex + 1) % optionKeys.length;
+          this.focusedOptionIndex = optionKeys.length ? (this.focusedOptionIndex + 1) % optionKeys.length : -1;
           break;
         case 'ArrowUp':
           event.preventDefault();
@@ -115,7 +152,7 @@ export default {
         case 'Enter':
         case ' ':
           event.preventDefault();
-          if (this.focusedOptionIndex >= 0) {
+          if (this.focusedOptionIndex >= 0 && this.focusedOptionIndex < optionKeys.length) {
             const selectedKey = optionKeys[this.focusedOptionIndex];
             this.handleClick(selectedKey);
           }
@@ -124,12 +161,9 @@ export default {
           event.preventDefault();
           this.showOptions = false;
           this.focusedOptionIndex = -1;
+          if (this.searchable) this.$el.focus();
           break;
       }
-    },
-
-    getOptionIndex(key) {
-      return Object.keys(this.options).indexOf(key);
     }
   },
 };
