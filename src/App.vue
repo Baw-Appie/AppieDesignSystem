@@ -135,6 +135,18 @@ div.app.p-5
 
 	.h-64
 
+	h2.text-2xl.font-semibold.py-2 ap-date-picker
+	p.pb-2 Selected date: {{ selectedDate ? formatDate(selectedDate) : '선택된 날짜 없음' }}
+	ap-date-picker.spacer-top(v-model="selectedDate" placeholder="날짜를 선택해주세요" format="YYYY-MM-DD" enable-time-picker :use24-hour-time="false" :time-step="15")
+	ap-date-picker.spacer-top(v-model="selectedDateWithMinMax" placeholder="2026-01-01 ~ 2026-12-31" format="YYYY-MM-DD" :min-date="minDate" :max-date="maxDate")
+	.flex.gap-4.mt-4
+		div
+			p.font-semibold 시작일
+			ap-date-picker(v-model="startDate" placeholder="시작일" format="YYYY-MM-DD")
+		div
+			p.font-semibold 종료일
+			ap-date-picker(v-model="endDate" placeholder="종료일" format="YYYY-MM-DD" :min-date="startDate")
+
 </template>
 
 <script>
@@ -159,6 +171,13 @@ export default {
 
 		inputFile: null,
 		inputFile2: null,
+
+		selectedDate: null,
+		selectedDateWithMinMax: null,
+		startDate: null,
+		endDate: null,
+		minDate: new Date(2026, 0, 1), // 2026-01-01
+		maxDate: new Date(2026, 11, 31), // 2026-12-31
 
 		testMenu: Array(15).fill({ icon: "fas fa-exclamation-triangle", label: "Test", handler: () => alert('Test') }),
 
@@ -189,6 +208,16 @@ export default {
 		document.head.appendChild(polyfill)
 	},
 	methods: {
+		formatDate(date) {
+			if (!date) return '';
+			
+			const d = new Date(date);
+			const year = d.getFullYear();
+			const month = String(d.getMonth() + 1).padStart(2, '0');
+			const day = String(d.getDate()).padStart(2, '0');
+			
+			return `${year}-${month}-${day}`;
+		},
 		showDialogToast() {
 			this.$toast.show({ type: 'success', text: 'Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah', action: 'action', duration:99999 })
 			this.$dialog.alert({ title: 'OK!', message: 'Default Button Clicked<br><span style="color: red !important;">This is Style Tag</span>.', canCancel: true, confirmText: 'Back' })
