@@ -18,6 +18,7 @@ import ApDialog from './components/ApDialog/dialog.vue'
 import ApDialogService from './components/ApDialog/DialogService'
 import ApContextMenuService from './components/ApContextMenu/ContextMenuService'
 import ApSkeleton from './components/ApSkeleton.vue'
+import ApDatePicker from './components/ApDatePicker.vue'
 
 const components = [
   ApButton,
@@ -33,6 +34,7 @@ const components = [
   ApPopover,
   ApDialog,
   ApSkeleton,
+  ApDatePicker,
 ]
 
 export default {
