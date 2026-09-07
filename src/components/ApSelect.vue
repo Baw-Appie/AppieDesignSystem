@@ -1,10 +1,10 @@
 <template lang="pug">
 .mainBlock(v-click-outside='clickedOutside' @keydown='handleKeydown' tabindex='0')
     ap-input(inputType="custom" @click.native='showOptions = !showOptions' :class="showOptions ? 'focus' : ''")
-      .flex-center
+      .flex-center.pr-6
         template(v-if="icon && !hideIconTemp")
           img.iconStyle(:src="icon+modelValue+'.svg'" :class="iconReverse ? 'iconReverse' : ''" @error="iconError")
-        | {{ modelValue && modelValue != "" && options[modelValue] ? options[modelValue] : placeholder }}
+        span.truncate {{ modelValue && modelValue != "" && options[modelValue] ? options[modelValue] : placeholder }}
     .downIcon(:class="showOptions ? 'rotate' : ''")
       svg(aria-hidden='true' focusable='false' role='img' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512')
         path(fill='currentColor' d='M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z')
@@ -16,8 +16,8 @@
             .flex-center
               template(v-if="icon")
                 img.iconStyle(:src="icon+key+'.svg'" :class="iconReverse ? 'iconReverse' : ''" @error="iconErrorIndex")
-              | {{ options[key] || "&nbsp;" }}
-          .px-3.py-2.text-sm.text-gray-500(v-if="searchable && !optionKeys.length") {{ noSearchResultText }}
+              span.truncate {{ options[key] || "&nbsp;" }}
+          .px-3.py-2.text-sm.text-gray-500(v-if="!optionKeys.length") {{ noSearchResultText }}
 </template>
 
 <script>
@@ -171,7 +171,7 @@ export default {
 
 <style lang="postcss" scoped>
 .mainBlock {
-  @apply relative select-none;
+  @apply relative min-w-0 select-none;
 }
 .mainBlock:focus {
   @apply outline-none;
@@ -200,7 +200,7 @@ export default {
   @apply bg-blue-500 bg-opacity-20 text-blue-700;
 }
 .iconStyle {
-  @apply w-5 h-5 mr-2;
+  @apply w-5 h-5 mr-2 shrink-0;
 }
 .itemList {
   scrollbar-width: none;
