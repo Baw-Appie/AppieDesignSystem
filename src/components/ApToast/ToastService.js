@@ -1,6 +1,7 @@
 import { _useADSCurrentApp } from '../../main.module.js'
 import Toast from './toast.vue'
 import { h, render } from 'vue'
+import { appConfig } from '../../config.js'
 
 const initArea = () => {
   const area = document.querySelector('.ap-toast-area')
@@ -63,7 +64,11 @@ const assignOptions = (options, obj) => {
 
 const hooks = (vue) => ({
   show(options) {
-    return createToast(assignOptions(options, {}), vue)
+    const content = assignOptions(options, {})
+    if (content.duration === undefined) {
+      content.duration = appConfig(vue).defaults.toast.duration
+    }
+    return createToast(content, vue)
   },
 
   success(options) {

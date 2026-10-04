@@ -1,5 +1,5 @@
 <template lang="pug">
-.ap-toast-container
+.ap-toast-container(:style="adsThemeStyle")
 	.ap-toast
 		span.icon(:class="type && type" v-if="type == 'success' || type == 'info' || type == 'warning' || type == 'danger'")
 			svg(xmlns='http://www.w3.org/2000/svg' version="1.1" viewBox='0 0 512 512')
@@ -13,8 +13,11 @@
 </template>
 
 <script>
+import { primaryThemeMixin } from '../../config.js'
+
 export default {
   name: 'ap-toast-template',
+  mixins: [primaryThemeMixin],
   props: {
   	text: String,
   	action: String,

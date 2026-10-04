@@ -1,6 +1,6 @@
 <template lang="pug">
-.background(:class="type")
-    .text(:class="type")
+.background(:class="adsType" :style="adsThemeStyle")
+    .text(:class="adsType")
         i.icon(v-if="icon" :class="icon")
         p
             slot
@@ -8,8 +8,11 @@
 </template>
 
 <script>
+import { primaryThemeMixin } from '../config.js'
+
 export default {
     name: "ApAlert",
+    mixins: [primaryThemeMixin],
     props: {
         icon: {
             type: String,
@@ -19,7 +22,7 @@ export default {
 			type: String,
 			default: 'default',
 			validator: (value) => {
-				return ['default', 'success', 'info', 'warning', 'danger', 'dismiss'].includes(value)
+				return ['default', 'primary', 'success', 'info', 'warning', 'danger', 'dismiss'].includes(value)
 			}
 		}
     }
@@ -38,7 +41,7 @@ export default {
 }
 
 .default {
-    &.background { @apply bg-light-blue-500; }
+    &.background { @apply bg-ap-primary-sky-500; }
     &.text { @apply text-white; }
 }
 

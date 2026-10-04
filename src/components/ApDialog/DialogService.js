@@ -4,18 +4,23 @@ import { h, render } from 'vue'
 
 const hooks = vue => ({
   form(content) {
-    return new Promise(async (resolve, reject) => {
-      if(typeof content == "string") content = { message: content, canCancel: false }
-      content.formDataBus = formData => resolve(formData)
-      let el = document.createElement('div')
-      let instance = h(Dialog, Object.assign(content, { el }))
+    return new Promise(resolve => {
+      const options = typeof content === 'string'
+        ? { message: content, canCancel: false }
+        : { ...content }
+      const el = document.createElement('div')
+      const instance = h(Dialog, {
+        ...options,
+        formDataBus: formData => resolve(formData),
+        el,
+      })
       instance.appContext = vue._context
       render(instance, el)
       window.document.body.appendChild(el)
     })
   },
   alert(content) {
-    this.form(content)
+    return this.form(content)
   }
 })
 

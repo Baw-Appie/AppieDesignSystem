@@ -1,6 +1,7 @@
 import "./main.module.css";
 import { inject } from "vue";
 import vClickOutside from "v-click-outside"
+import { ADS_CONFIG_KEY, createADSConfig } from './config.js'
 
 import ApButton from './components/ApButton.vue'
 import ApBigButton from './components/ApBigButton.vue'
@@ -38,7 +39,8 @@ const components = [
 ]
 
 export default {
-  install: function (app) {
+  install: function (app, options = {}) {
+    app.provide(ADS_CONFIG_KEY, createADSConfig(options))
     const { bind, unbind } = vClickOutside.directive
 
     app.directive('click-outside', {

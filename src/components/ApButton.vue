@@ -1,19 +1,22 @@
 <template lang="pug">
-button.button(:type="buttonType" :class="type" @click="onClick" :disabled="disabled || isLoading" :data-loading="isLoading" ref="button")
+button.button(:type="buttonType" :class="adsType" :style="adsThemeStyle" @click="onClick" :disabled="disabled || isLoading" :data-loading="isLoading" ref="button")
 	.loadingIcon
 		.loader
 	slot
 </template>
 
 <script>
+import { primaryThemeMixin } from '../config.js'
+
 export default {
   name: 'ApButton',
+  mixins: [primaryThemeMixin],
   props: {
     type: {
       type: String,
       default: 'default',
       validator: (value) => {
-        return ['default', 'success', 'info', 'warning', 'danger', 'dismiss', 'small'].includes(value.split(" ")[0])
+        return ['default', 'primary', 'success', 'info', 'warning', 'danger', 'dismiss', 'small'].includes(value.split(" ")[0])
       }
     },
     buttonType: {
@@ -99,10 +102,10 @@ export default {
 
 .light {
   &.button.default {
-    @apply bg-light-blue-200 text-light-blue-600 hover:bg-light-blue-300 hover:text-light-blue-800 dark:bg-light-blue-600/50 dark:text-white dark:hover:bg-light-blue-600/30 dark:hover:text-white;
+    @apply bg-ap-primary-sky-200 text-ap-primary-sky-600 hover:bg-ap-primary-sky-300 hover:text-ap-primary-sky-800 dark:bg-ap-primary-sky-600/50 dark:text-white dark:hover:bg-ap-primary-sky-600/30 dark:hover:text-white;
 
     .loader {
-      @apply border-light-blue-600 border-t-transparent;
+      @apply border-ap-primary-sky-600 border-t-transparent;
     }
   }
 
@@ -157,7 +160,7 @@ export default {
 }
 
 .button.default {
-  @apply bg-blue-500 text-white hover:bg-blue-700 hover:text-white;
+  @apply bg-ap-primary-blue-500 text-white hover:bg-ap-primary-blue-700 hover:text-white;
 }
 
 .button.success {

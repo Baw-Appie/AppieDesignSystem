@@ -1,17 +1,20 @@
 <template lang="pug">
-button.button(:type="buttonType" :class="type" @click="onClick" :disabled="disabled")
+button.button(:type="buttonType" :class="adsType" :style="adsThemeStyle" @click="onClick" :disabled="disabled")
 	slot
 </template>
 
 <script>
+import { primaryThemeMixin } from '../config.js'
+
 export default {
 	name: 'ApBigButton',
+	mixins: [primaryThemeMixin],
 	props: {
 		type: {
 			type: String,
 			default: 'default',
 			validator: (value) => {
-				return ['default', 'success', 'info', 'warning', 'danger', 'dismiss'].includes(value)
+				return ['default', 'primary', 'success', 'info', 'warning', 'danger', 'dismiss'].includes(value)
 			}
 		},
 		buttonType: {
@@ -45,7 +48,7 @@ export default {
 }
 
 .button.default {
-	@apply bg-gradient-to-tr from-light-blue-500 to-light-blue-400;
+	@apply bg-gradient-to-tr from-ap-primary-sky-500 to-ap-primary-sky-400;
 }
 .button.success {
 	@apply bg-gradient-to-tr from-green-500 to-green-400;
@@ -71,7 +74,7 @@ export default {
 
 @media (prefers-color-scheme: dark) {
 	.button.default {
-		@apply bg-blue-500 text-white hover:bg-blue-700 hover:text-white !important;
+		@apply bg-ap-primary-blue-500 text-white hover:bg-ap-primary-blue-700 hover:text-white !important;
 	}
 	.button.success {
 		@apply bg-green-500 text-white hover:bg-green-700 hover:text-white !important;

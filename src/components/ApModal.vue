@@ -1,9 +1,9 @@
 <template lang="pug">
 transition(name='modal')
-  .modal-mask
+  .modal-mask(:style="adsThemeStyle")
     .modal-wrapper
       .modal-container
-        .modal-icon(:class="`modal-icon-${iconColor}`" v-if="$slots.icon")
+        .modal-icon(:class="`modal-icon-${resolvedIconColor}`" v-if="$slots.icon")
           slot(name='icon')
         .modal-content
           .modal-header
@@ -15,18 +15,30 @@ transition(name='modal')
           .modal-footer(ref="footer")
             slot(name='footer')
               .button-flex
-                ap-button Dismiss
+                ap-button {{ dismissText }}
 </template>
 
 <script>
+import { normalizePrimaryType, primaryThemeMixin, projectDefault } from '../config.js'
+
 export default {
   name: "ApModal",
+  mixins: [primaryThemeMixin],
+  computed: {
+    resolvedIconColor() {
+      return normalizePrimaryType(this.iconColor)
+    },
+  },
   props: {
+    dismissText: {
+      type: String,
+      default: () => projectDefault('modal', 'dismissText'),
+    },
     iconColor: {
       type: String,
       default: 'info',
       validator: (value) => {
-        return ['default', 'success', 'info', 'warning', 'danger', 'dismiss'].includes(value)
+        return ['default', 'primary', 'success', 'info', 'warning', 'danger', 'dismiss'].includes(value)
       }
     },
     autoClose: {
@@ -86,7 +98,7 @@ export default {
 .modal-icon {
   @apply mx-auto flex-shrink-0 flex items-center justify-center h-10 w-10 rounded-full mr-3;
   &.modal-icon-default {
-    @apply bg-opacity-90 bg-light-blue-200;
+    @apply bg-opacity-90 bg-ap-primary-sky-200;
   }
   &.modal-icon-success {
     @apply bg-opacity-90 bg-green-200;
@@ -110,7 +122,7 @@ export default {
   }
   
   &.modal-icon-default > i {
-    @apply text-light-blue-600;
+    @apply text-ap-primary-sky-600;
   }
   &.modal-icon-success > i {
     @apply text-green-600;

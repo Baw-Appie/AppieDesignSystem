@@ -13,6 +13,8 @@ div
 </template>
 
 <script>
+import { projectDefault } from '../config.js'
+
 export default {
 	name: 'ApTable',
 	data () {
@@ -42,11 +44,11 @@ export default {
 		},
 		prevText: {
 			type: String,
-			default: "Prev"
+			default: () => projectDefault('table', 'prevText')
 		},
 		nextText: {
 			type: String,
-			default: "Next"
+			default: () => projectDefault('table', 'nextText')
 		},
 		
 		listLength: {

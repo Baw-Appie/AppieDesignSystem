@@ -1,5 +1,5 @@
 <template>
-  <div class="ap-date-picker">
+  <div class="ap-date-picker" :style="adsThemeStyle">
     <div class="ap-date-picker__input-wrapper">
       <div class="relative-container">
         <ap-input 
@@ -80,7 +80,7 @@
       <!-- Time picker section -->
       <div v-if="enableTimePicker && selectedDate" class="ap-date-picker__time">
         <div class="ap-date-picker__time-header">
-          Select Time
+          {{ selectTimeText }}
         </div>
         <div class="ap-date-picker__time-selectors">
           <!-- Hours selector -->
@@ -126,14 +126,14 @@
           class="ap-date-picker__today-button"
           @click="setToday"
         >
-          Today
+          {{ todayText }}
         </button>
         <button 
           type="button" 
           class="ap-date-picker__clear-button"
           @click="clearDate"
         >
-          Clear
+          {{ clearText }}
         </button>
       </div>
     </div>
@@ -141,16 +141,31 @@
 </template>
 
 <script>
+import { primaryThemeMixin, projectDefault } from '../config.js'
+
 export default {
   name: 'ApDatePicker',
+  mixins: [primaryThemeMixin],
   props: {
+    todayText: {
+      type: String,
+      default: () => projectDefault('datePicker', 'todayText')
+    },
+    clearText: {
+      type: String,
+      default: () => projectDefault('datePicker', 'clearText')
+    },
+    selectTimeText: {
+      type: String,
+      default: () => projectDefault('datePicker', 'selectTimeText')
+    },
     modelValue: {
       type: [Date, String, Number],
       default: null
     },
     placeholder: {
       type: String,
-      default: 'Select date'
+      default: () => projectDefault('datePicker', 'placeholder')
     },
     format: {
       type: String,
@@ -617,11 +632,11 @@ export default {
 }
 
 .ap-date-picker__day--selected {
-  background-color: #4299e1;
+  background-color: rgb(var(--ap-primary-500, 66 153 225));
   color: white;
 
   @media (prefers-color-scheme: dark) {
-    background-color: #3182ce;
+    background-color: rgb(var(--ap-primary-600, 49 130 206));
   }
 }
 
@@ -652,12 +667,12 @@ export default {
   background: transparent;
   border: none;
   font-size: 0.875rem;
-  color: #4299e1;
+  color: rgb(var(--ap-primary-500, 66 153 225));
   cursor: pointer;
   transition: opacity 0.2s;
 
   @media (prefers-color-scheme: dark) {
-    color: #63b3ed;
+    color: rgb(var(--ap-primary-300, 99 179 237));
   }
 }
 

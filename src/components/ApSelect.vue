@@ -1,5 +1,5 @@
 <template lang="pug">
-.mainBlock(v-click-outside='clickedOutside' @keydown='handleKeydown' tabindex='0')
+.mainBlock(v-click-outside='clickedOutside' @keydown='handleKeydown' tabindex='0' :style="adsThemeStyle")
     ap-input(inputType="custom" @click.native='showOptions = !showOptions' :class="showOptions ? 'focus' : ''")
       .flex-center.pr-6
         template(v-if="icon && !hideIconTemp")
@@ -21,8 +21,11 @@
 </template>
 
 <script>
+import { primaryThemeMixin, projectDefault } from '../config.js'
+
 export default {
     name: "ApSelect",
+    mixins: [primaryThemeMixin],
     model: {
       prop: 'modelValue',
       event: 'update:modelValue',
@@ -39,7 +42,7 @@ export default {
       placeholder: {
         type: String,
         required: false,
-        default: "Select an option",
+        default: () => projectDefault('select', 'placeholder'),
       },
       searchable: {
         type: Boolean,
@@ -47,11 +50,11 @@ export default {
       },
       searchPlaceholder: {
         type: String,
-        default: "Typing to search",
+        default: () => projectDefault('select', 'searchPlaceholder'),
       },
       noSearchResultText: {
         type: String,
-        default: "No results found",
+        default: () => projectDefault('select', 'noSearchResultText'),
       },
       icon: {
         type: String,
@@ -197,7 +200,7 @@ export default {
   @apply px-3 py-2 cursor-pointer rounded-lg text-sm transition hover:bg-gray-400 hover:bg-opacity-30;
 }
 .itemStyle.focused {
-  @apply bg-blue-500 bg-opacity-20 text-blue-700;
+  @apply bg-ap-primary-blue-500 bg-opacity-20 text-ap-primary-blue-700;
 }
 .iconStyle {
   @apply w-5 h-5 mr-2 shrink-0;
@@ -221,7 +224,7 @@ export default {
   }
   
   .itemStyle.focused {
-    @apply bg-blue-600 bg-opacity-30 text-blue-300;
+    @apply bg-ap-primary-blue-600 bg-opacity-30 text-ap-primary-blue-300;
   }
 
   .popup {

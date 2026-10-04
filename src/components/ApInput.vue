@@ -1,25 +1,25 @@
 <template lang="pug">
-.relative-container(v-if="inputType == 'textarea'")
-  textarea.input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :placeholder="placeholder" :value="modelValue" :name="name" :checked="modelValue" @input="$emit('update:modelValue', $event.target.value); $emit('input', $event)" @keypress="$emit('keypress', $event)" @focus="$emit('focus', $event)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
-.relative-container.inline-container(v-else-if="inputType == 'radio'")
-  input.input(type="radio" :class="type" :value="radioValue" :checked="radioValue == modelValue" :name="name" @change="$emit('update:modelValue', $event.target.value)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
-.relative-container(v-else-if="inputType == 'checkbox' && (placeholder || $slots.checkboxLabel)")
+.relative-container(v-if="inputType == 'textarea'" :style="adsThemeStyle")
+  textarea.input(:type="inputType" :class="adsType + (icon ? ' hasIcon' : '')" :placeholder="placeholder" :value="modelValue" :name="name" :checked="modelValue" @input="$emit('update:modelValue', $event.target.value); $emit('input', $event)" @keypress="$emit('keypress', $event)" @focus="$emit('focus', $event)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
+.relative-container.inline-container(v-else-if="inputType == 'radio'" :style="adsThemeStyle")
+  input.input(type="radio" :class="adsType" :value="radioValue" :checked="radioValue == modelValue" :name="name" @change="$emit('update:modelValue', $event.target.value)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
+.relative-container(v-else-if="inputType == 'checkbox' && (placeholder || $slots.checkboxLabel)" :style="adsThemeStyle")
   label.checkbox-label
-    input.input(type="checkbox" :class="type" :value="modelValue" :checked="modelValue" :name="name" @input="$emit('input', $event)" @change="$emit('update:modelValue', $event.target.checked)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
+    input.input(type="checkbox" :class="adsType" :value="modelValue" :checked="modelValue" :name="name" @input="$emit('input', $event)" @change="$emit('update:modelValue', $event.target.checked)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
     slot(name="checkboxLabel")
     span(v-if="placeholder") {{ placeholder }}
-.relative-container.inline-container(v-else-if="inputType == 'checkbox' && !placeholder")
-  input.input(type="checkbox" :class="type" :value="modelValue" :checked="modelValue" :name="name" @input="$emit('input', $event)" @change="$emit('update:modelValue', $event.target.checked)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
-.relative-container(v-else-if="inputType == 'custom'")
-  .input(:type="inputType" :class="type + (icon ? ' hasIcon' : '')" :name="name" ref="inputRef" :disabled="disabled" :tabindex="tabindex || 0")
+.relative-container.inline-container(v-else-if="inputType == 'checkbox' && !placeholder" :style="adsThemeStyle")
+  input.input(type="checkbox" :class="adsType" :value="modelValue" :checked="modelValue" :name="name" @input="$emit('input', $event)" @change="$emit('update:modelValue', $event.target.checked)" ref="inputRef" :disabled="disabled" :tabindex="tabindex")
+.relative-container(v-else-if="inputType == 'custom'" :style="adsThemeStyle")
+  .input(:type="inputType" :class="adsType + (icon ? ' hasIcon' : '')" :name="name" ref="inputRef" :disabled="disabled" :tabindex="tabindex || 0")
     slot
   i.isIcon(:class="icon" v-if="icon")
-.relative-container(v-else-if="inputType == 'file'")
+.relative-container(v-else-if="inputType == 'file'" :style="adsThemeStyle")
   .file-wrapper
     ap-button(buttonType="button" @click="$refs['file-input'].click()") {{ selectText }}
     span(v-if="getSelectedFilename") {{ getSelectedFilename }}
     input(ref="file-input" type="file" @change="fileUpdate" :multiple="multiple" :accept="accept")
-.relative-container(v-else-if="inputType == 'filearea'")
+.relative-container(v-else-if="inputType == 'filearea'" :style="adsThemeStyle")
   .filearea-wrapper(@click="$refs['filearea-input'].click()" @dragover.prevent @drop.stop.prevent="fileDrop" @dragenter="fileAreaHasFileCursor = true" @dragleave="fileAreaHasFileCursor = false" :class="{ 'has-file-cursor': fileAreaHasFileCursor }")
     svg.w-6.h-6(xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='1.5' stroke='currentColor' v-if="getSelectedFilename")
       path(stroke-linecap='round' stroke-linejoin='round' d='M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z')
@@ -28,19 +28,22 @@
     span(v-if="getSelectedFilename") {{ getSelectedFilename }}
     span(v-else) {{ dragText }}
     input.hidden(ref="filearea-input" type="file" @change="fileUpdate" :multiple="multiple" :accept="accept")
-.flex-container.group(v-else) 
+.flex-container.group(v-else :style="adsThemeStyle")
   .prefix-box-container(v-if="prefix")
     span.prefix {{ prefix }}
   .prefix-box-content
-    input.input(:type="inputType" :class="type + (icon ? ' hasIcon' : '') + (prefix ? ' hasPrefix' : '') + (suffix ? ' hasSuffix' : '')" :placeholder="placeholder" :value="modelValue" :name="name" :checked="modelValue" @input="$emit('update:modelValue', $event.target.value); $emit('input', $event)" @keypress="$emit('keypress', $event)" @focus="$emit('focus', $event)" ref="inputRef" :disabled="disabled" :tabindex="tabindex" :autocomplete="autocomplete")
+    input.input(:type="inputType" :class="adsType + (icon ? ' hasIcon' : '') + (prefix ? ' hasPrefix' : '') + (suffix ? ' hasSuffix' : '')" :placeholder="placeholder" :value="modelValue" :name="name" :checked="modelValue" @input="$emit('update:modelValue', $event.target.value); $emit('input', $event)" @keypress="$emit('keypress', $event)" @focus="$emit('focus', $event)" ref="inputRef" :disabled="disabled" :tabindex="tabindex" :autocomplete="autocomplete")
     i.isIcon(:class="icon" v-if="icon")
   .prefix-box-container(v-if="suffix")
     span.suffix {{ suffix }}
 </template>
 
 <script>
+import { primaryThemeMixin, projectDefault } from '../config.js'
+
 export default {
   name: 'ApInput',
+  mixins: [primaryThemeMixin],
   data() {
     return {
       fileAreaHasFileCursor: false
@@ -55,7 +58,7 @@ export default {
       type: String,
       default: 'default',
       validator: (value) => {
-        return ['default', 'success', 'info', 'warning', 'danger', 'dismiss'].includes(value.split(" ")[0])
+        return ['default', 'primary', 'success', 'info', 'warning', 'danger', 'dismiss'].includes(value.split(" ")[0])
       }
     },
     placeholder: {
@@ -109,11 +112,11 @@ export default {
     },
     selectText: {
       type: String,
-      default: "Select File"
+      default: () => projectDefault('input', 'selectText')
     },
     dragText: {
       type: String,
-      default: "Drop your file here or click to select"
+      default: () => projectDefault('input', 'dragText')
     },
     value: {
 
@@ -156,11 +159,11 @@ export default {
   @apply h-48 w-full rounded-lg border-2 border-dashed border-gray-200 flex flex-col gap-3 items-center justify-center cursor-pointer transition duration-200;
 
   &:hover {
-    @apply border-blue-500 text-blue-600;
+    @apply border-ap-primary-blue-500 text-ap-primary-blue-600;
   }
 
   &.has-file-cursor {
-    @apply bg-blue-100 border-blue-500 text-blue-600;
+    @apply bg-ap-primary-blue-100 border-ap-primary-blue-500 text-ap-primary-blue-600;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -169,7 +172,7 @@ export default {
     }
 
     &.has-file-cursor {
-      @apply bg-blue-600 bg-opacity-10;
+      @apply bg-ap-primary-blue-600 bg-opacity-10;
     }
   }
 }
@@ -272,7 +275,7 @@ textarea.input {
 }
 
 .input[type="checkbox"] {
-  @apply h-4 w-4 text-light-blue-600 rounded cursor-pointer focus:ring-light-blue-500 duration-300 border-0;
+  @apply h-4 w-4 text-ap-primary-sky-600 rounded cursor-pointer focus:ring-ap-primary-sky-500 duration-300 border-0;
 
   &:not(:checked) {
     @apply bg-gray-200;
@@ -284,10 +287,10 @@ textarea.input {
 }
 
 .input.default {
-  @apply focus:border-light-blue-500 focus:ring-light-blue-500;
+  @apply focus:border-ap-primary-sky-500 focus:ring-ap-primary-sky-500;
 
   &[type="radio"] {
-    @apply ring-light-blue-500 text-light-blue-500;
+    @apply ring-ap-primary-sky-500 text-ap-primary-sky-500;
   }
 }
 

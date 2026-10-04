@@ -11,7 +11,7 @@ ap-modal(v-show="active")
           span {{ form.label }}
       template(v-else)
         p.form-label {{ form.label }}
-        ap-select(v-if="form.inputType == 'select'" :placeholder="form.placeholder || ''" v-model="formData[form.id]" :options="form.options")
+        ap-select(v-if="form.inputType == 'select'" :placeholder="selectPlaceholder(form)" v-model="formData[form.id]" :options="form.options")
         ap-input(v-else :inputType="form.inputType || 'text'" :type="form.type || 'default'" :placeholder="form.placeholder || ''" v-model="formData[form.id]")
   template(#footer)
     .button-flex
@@ -23,9 +23,11 @@ ap-modal(v-show="active")
 
 <script>
 import filterXSS from "xss"
+import { primaryThemeMixin, projectDefault } from '../../config.js'
 
 export default {
   name: "ApDialog",
+  mixins: [primaryThemeMixin],
   data () {
     return {
       active: false,
@@ -52,11 +54,11 @@ export default {
     message: String,
     dismissText: {
       type: String,
-      default: "Dismiss"
+      default: () => projectDefault('dialog', 'dismissText')
     },
     confirmText: {
       type: String,
-      default: "Confirm"
+      default: () => projectDefault('dialog', 'confirmText')
     },
     onCancel: {
       type: Function,
@@ -68,15 +70,15 @@ export default {
     },
     canCancel: {
       type: Boolean,
-      default: true
+      default: () => projectDefault('dialog', 'canCancel')
     },
     canConfirm: {
       type: Boolean,
-      default: true
+      default: () => projectDefault('dialog', 'canConfirm')
     },
     confirmButtonType: {
       type: String,
-      default: "default"
+      default: () => projectDefault('dialog', 'confirmButtonType')
     },
     forms: {
       default: () => ([])
@@ -90,11 +92,16 @@ export default {
     }
   },
   methods: {
+    selectPlaceholder(form) {
+      const configured = this.adsConfig.defaultOverrides.select.placeholder
+      if (form.placeholder !== undefined) return form.placeholder
+      return configured === undefined ? '' : configured
+    },
     dismiss () {
       this.$emit('update:active', false)
       this.active = false
       setTimeout(() => {
-        this.el.remove()
+        this.el?.remove()
       }, 150)
     },
     cancel () {
