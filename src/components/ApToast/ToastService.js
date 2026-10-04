@@ -1,6 +1,6 @@
 import { _useADSCurrentApp } from '../../main.module.js'
 import Toast from './toast.vue'
-import { h, render } from 'vue'
+import { h, proxyRefs, render } from 'vue'
 import { appConfig } from '../../config.js'
 
 const initArea = () => {
@@ -42,7 +42,7 @@ const createToast = async (options, vue) => {
   childTree.appContext = vue._context
   const div = document.createElement('div')
   render(childTree, div)
-  instance = childTree.component.proxy
+  instance = proxyRefs(childTree.component.exposed)
   insertToArea(initArea(), childTree.el, childTree.component.uid)
   instance.close = () => destroyToast(childTree.component.uid)
 

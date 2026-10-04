@@ -1,46 +1,49 @@
 <template lang="pug">
-button.button(:type="buttonType" :class="adsType" :style="adsThemeStyle" @click="onClick" :disabled="disabled || isLoading" :data-loading="isLoading" ref="button")
+button.button(:type="buttonType" :class="adsType" :style="adsThemeStyle" :disabled="disabled || isLoading" :data-loading="isLoading" ref="button")
 	.loadingIcon
 		.loader
 	slot
 </template>
 
-<script>
-import { primaryThemeMixin } from '../config.js'
+<script setup>
+import { nextTick, ref } from 'vue'
+import { usePrimaryTheme } from '../config.js'
 
-export default {
-  name: 'ApButton',
-  mixins: [primaryThemeMixin],
-  props: {
-    type: {
-      type: String,
-      default: 'default',
-      validator: (value) => {
-        return ['default', 'primary', 'success', 'info', 'warning', 'danger', 'dismiss', 'small'].includes(value.split(" ")[0])
-      }
-    },
-    buttonType: {
-      type: String,
-      default: 'submit',
-      validator: (value) => {
-        return ['submit', 'button', 'reset'].includes(value)
-      }
-    },
-    disabled: {
-      type: Boolean,
-      default: false
-    },
-    isLoading: {
-      type: Boolean,
-      default: false
+defineOptions({ name: 'ApButton' })
+
+const props = defineProps({
+  type: {
+    type: String,
+    default: 'default',
+    validator: (value) => {
+      return ['default', 'primary', 'success', 'info', 'warning', 'danger', 'dismiss', 'small'].includes(value.split(" ")[0])
     }
   },
-  methods: {
-    focus() {
-      this.$nextTick(() => this.$refs.button.focus())
+  buttonType: {
+    type: String,
+    default: 'submit',
+    validator: (value) => {
+      return ['submit', 'button', 'reset'].includes(value)
     }
+  },
+  disabled: {
+    type: Boolean,
+    default: false
+  },
+  isLoading: {
+    type: Boolean,
+    default: false
   }
+})
+
+const { adsType, adsThemeStyle } = usePrimaryTheme(props)
+const button = ref(null)
+
+const focus = () => {
+  nextTick(() => button.value.focus())
 }
+
+defineExpose({ focus })
 </script>
 
 <style lang="postcss" scoped>

@@ -7,26 +7,26 @@
                 
 </template>
 
-<script>
-import { primaryThemeMixin } from '../config.js'
+<script setup>
+import { usePrimaryTheme } from '../config.js'
 
-export default {
-    name: "ApAlert",
-    mixins: [primaryThemeMixin],
-    props: {
-        icon: {
-            type: String,
-            default: undefined
-        },
-		type: {
-			type: String,
-			default: 'default',
-			validator: (value) => {
-				return ['default', 'primary', 'success', 'info', 'warning', 'danger', 'dismiss'].includes(value)
-			}
-		}
+defineOptions({ name: 'ApAlert' })
+
+const props = defineProps({
+  icon: {
+    type: String,
+    default: undefined
+  },
+  type: {
+    type: String,
+    default: 'default',
+    validator: (value) => {
+      return ['default', 'primary', 'success', 'info', 'warning', 'danger', 'dismiss'].includes(value)
     }
-}
+  }
+})
+
+const { adsType, adsThemeStyle } = usePrimaryTheme(props)
 </script>
 
 <style lang="postcss" scoped>

@@ -21,101 +21,101 @@ ap-modal(v-show="active")
         ap-button(:type="confirmButtonType" @click="confirm()" ref="confirmButton") {{ confirmText }}
 </template>
 
-<script>
+<script setup>
+import { computed, nextTick, onMounted, reactive, ref } from 'vue'
 import filterXSS from "xss"
-import { primaryThemeMixin, projectDefault } from '../../config.js'
+import { projectDefault, useADSConfig } from '../../config.js'
 
-export default {
-  name: "ApDialog",
-  mixins: [primaryThemeMixin],
-  data () {
-    return {
-      active: false,
-      formData: {}
-    }
+defineOptions({ name: 'ApDialog' })
+
+const props = defineProps({
+  title: String,
+  message: String,
+  dismissText: {
+    type: String,
+    default: () => projectDefault('dialog', 'dismissText')
   },
-  mounted () {
-    this.active = true
-    if(this.$refs.confirmButton) this.$refs.confirmButton.focus()
-    this.$nextTick(() => {
-      for(const form of this.forms) {
-        const value = form.inputType == "checkbox" ? form.value || false : form.value || ""
-        this.formData[form.id] = value
-      }
-    })
+  confirmText: {
+    type: String,
+    default: () => projectDefault('dialog', 'confirmText')
   },
-  computed: {
-    filteredMessage () {
-      return filterXSS(this.message)
-    }
+  onCancel: {
+    type: Function,
+    default: () => {}
   },
-  props: {
-    title: String,
-    message: String,
-    dismissText: {
-      type: String,
-      default: () => projectDefault('dialog', 'dismissText')
-    },
-    confirmText: {
-      type: String,
-      default: () => projectDefault('dialog', 'confirmText')
-    },
-    onCancel: {
-      type: Function,
-      default: () => {}
-    },
-    onConfirm: {
-      type: Function,
-      default: () => {}
-    },
-    canCancel: {
-      type: Boolean,
-      default: () => projectDefault('dialog', 'canCancel')
-    },
-    canConfirm: {
-      type: Boolean,
-      default: () => projectDefault('dialog', 'canConfirm')
-    },
-    confirmButtonType: {
-      type: String,
-      default: () => projectDefault('dialog', 'confirmButtonType')
-    },
-    forms: {
-      default: () => ([])
-    },
-    formDataBus: {
-      type: Function,
-      default: () => {}
-    },
-    el: {
-      type: Object,
-    }
+  onConfirm: {
+    type: Function,
+    default: () => {}
   },
-  methods: {
-    selectPlaceholder(form) {
-      const configured = this.adsConfig.defaultOverrides.select.placeholder
-      if (form.placeholder !== undefined) return form.placeholder
-      return configured === undefined ? '' : configured
-    },
-    dismiss () {
-      this.$emit('update:active', false)
-      this.active = false
-      setTimeout(() => {
-        this.el?.remove()
-      }, 150)
-    },
-    cancel () {
-      this.onCancel()
-      this.dismiss()
-      if(this.formDataBus) this.formDataBus(null)
-    },
-    confirm () {
-      this.onConfirm()
-      this.dismiss()
-      if(this.formDataBus) this.formDataBus(this.formData)
-    }
+  canCancel: {
+    type: Boolean,
+    default: () => projectDefault('dialog', 'canCancel')
+  },
+  canConfirm: {
+    type: Boolean,
+    default: () => projectDefault('dialog', 'canConfirm')
+  },
+  confirmButtonType: {
+    type: String,
+    default: () => projectDefault('dialog', 'confirmButtonType')
+  },
+  forms: {
+    default: () => ([])
+  },
+  formDataBus: {
+    type: Function,
+    default: () => {}
+  },
+  el: {
+    type: Object,
   }
+})
+
+const emit = defineEmits(['update:active'])
+const adsConfig = useADSConfig()
+const active = ref(false)
+const formData = reactive({})
+const confirmButton = ref(null)
+const filteredMessage = computed(() => filterXSS(props.message))
+
+const selectPlaceholder = (form) => {
+  const configured = adsConfig.defaultOverrides.select.placeholder
+  if (form.placeholder !== undefined) return form.placeholder
+  return configured === undefined ? '' : configured
 }
+
+const dismiss = () => {
+  emit('update:active', false)
+  active.value = false
+  setTimeout(() => {
+    props.el?.remove()
+  }, 150)
+}
+
+const cancel = () => {
+  props.onCancel()
+  dismiss()
+  if (props.formDataBus) props.formDataBus(null)
+}
+
+const confirm = () => {
+  props.onConfirm()
+  dismiss()
+  if (props.formDataBus) props.formDataBus(formData)
+}
+
+onMounted(() => {
+  active.value = true
+  confirmButton.value?.focus()
+  nextTick(() => {
+    for (const form of props.forms) {
+      const value = form.inputType == 'checkbox' ? form.value || false : form.value || ''
+      formData[form.id] = value
+    }
+  })
+})
+
+defineExpose({ selectPlaceholder, dismiss, cancel, confirm })
 </script>
 
 <style lang="postcss" scoped>

@@ -7,41 +7,44 @@
         | {{ item.label || "&nbsp;" }}
 </template>
 
-<script>
-export default {
-	props: {
-		menus: Array,
-		mouseX: Number,
-		mouseY: Number,
-    el: Object,
-	},
-  methods: {
-    handleClick(item) {
-      item.handler()
-      this.removeContextMenu()
-    },
-    onClickOuside() {
-      this.removeContextMenu()
-    },
-    removeContextMenu () {
-      this.el.remove()
-    },
-    rem2px(rem) {
-      return rem * parseFloat(getComputedStyle(document.documentElement).fontSize)
-    }
-  },
-	computed: {
-		contextMenuLocationStyle () {
-      const result = {
-        top: `${this.mouseY}px`,
-        left: `${this.mouseX}px`,
-      }
-      if(this.mouseX+this.rem2px(15) > window.innerWidth) result.left = `${this.mouseX-this.rem2px(14)}px`
-      if(this.mouseY+this.rem2px(16) > window.innerHeight) result.top = `${this.mouseY-this.rem2px(16)}px`
-      return result
-		}
-	}
+<script setup>
+import { computed } from 'vue'
+
+const props = defineProps({
+  menus: Array,
+  mouseX: Number,
+  mouseY: Number,
+  el: Object,
+})
+
+const removeContextMenu = () => {
+  props.el.remove()
 }
+
+const handleClick = (item) => {
+  item.handler()
+  removeContextMenu()
+}
+
+const onClickOuside = () => {
+  removeContextMenu()
+}
+
+const rem2px = (rem) => {
+  return rem * parseFloat(getComputedStyle(document.documentElement).fontSize)
+}
+
+const contextMenuLocationStyle = computed(() => {
+  const result = {
+    top: `${props.mouseY}px`,
+    left: `${props.mouseX}px`,
+  }
+  if (props.mouseX + rem2px(15) > window.innerWidth) result.left = `${props.mouseX - rem2px(14)}px`
+  if (props.mouseY + rem2px(16) > window.innerHeight) result.top = `${props.mouseY - rem2px(16)}px`
+  return result
+})
+
+defineExpose({ handleClick, onClickOuside, removeContextMenu, rem2px })
 </script>
 
 <style lang="postcss" scoped>

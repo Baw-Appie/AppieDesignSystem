@@ -2,56 +2,49 @@
 .loader(:class="loaderClass" :style="loaderStyle")
 </template>
 
-<script>
-export default {
-	name: "ApSkeleton",
-  props: {
-    type: {
-      type: String,
-      default: 'square',
-      validator: (value) => {
-        return ['square', 'circle'].includes(value)
-      }
-    },
-    size: {
-      type: [Number, String],
-    },
-    animation: {
-      type: String,
-      default: 'wave',
-    },
-    height: {
-      type: [Number, String],
-	    default: 15
-    },
-    width: {
-      type: [Number, String],
-	    default: 100
-    },
-  },
-  computed: {
-  	loaderClass() {
-  		let result = `animation-${this.animation}`
-  		if(this.type === "circle") result += " circle"
-  		else if(this.type == "square") result += " square"
-  		return result
-  	},
-  	loaderStyle() {
-      return {
-        width:  typeof this.loaderWidth === 'number' ? `${this.loaderWidth}px` : this.loaderWidth,
-        height: typeof this.loaderHeight === 'number' ? `${this.loaderHeight}px` : this.loaderHeight,
-      }
-  	},
-    loaderWidth() {
-      if (this.size) return this.size
-      else return this.width
-    },
-    loaderHeight() {
-      if (this.size) return this.size
-      else return this.height
+<script setup>
+import { computed } from 'vue'
+
+defineOptions({ name: 'ApSkeleton' })
+
+const props = defineProps({
+  type: {
+    type: String,
+    default: 'square',
+    validator: (value) => {
+      return ['square', 'circle'].includes(value)
     }
   },
-}
+  size: {
+    type: [Number, String],
+  },
+  animation: {
+    type: String,
+    default: 'wave',
+  },
+  height: {
+    type: [Number, String],
+    default: 15
+  },
+  width: {
+    type: [Number, String],
+    default: 100
+  },
+})
+
+const loaderClass = computed(() => {
+  let result = `animation-${props.animation}`
+  if (props.type === 'circle') result += ' circle'
+  else if (props.type === 'square') result += ' square'
+  return result
+})
+
+const loaderWidth = computed(() => props.size || props.width)
+const loaderHeight = computed(() => props.size || props.height)
+const loaderStyle = computed(() => ({
+  width: typeof loaderWidth.value === 'number' ? `${loaderWidth.value}px` : loaderWidth.value,
+  height: typeof loaderHeight.value === 'number' ? `${loaderHeight.value}px` : loaderHeight.value,
+}))
 </script>
 
 <style lang="postcss" scoped>

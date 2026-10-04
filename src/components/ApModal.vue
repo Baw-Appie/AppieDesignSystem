@@ -18,41 +18,41 @@ transition(name='modal')
                 ap-button {{ dismissText }}
 </template>
 
-<script>
-import { normalizePrimaryType, primaryThemeMixin, projectDefault } from '../config.js'
+<script setup>
+import { computed, onMounted, ref } from 'vue'
+import { normalizePrimaryType, projectDefault, usePrimaryTheme } from '../config.js'
 
-export default {
-  name: "ApModal",
-  mixins: [primaryThemeMixin],
-  computed: {
-    resolvedIconColor() {
-      return normalizePrimaryType(this.iconColor)
-    },
+defineOptions({ name: 'ApModal' })
+
+const props = defineProps({
+  dismissText: {
+    type: String,
+    default: () => projectDefault('modal', 'dismissText'),
   },
-  props: {
-    dismissText: {
-      type: String,
-      default: () => projectDefault('modal', 'dismissText'),
-    },
-    iconColor: {
-      type: String,
-      default: 'info',
-      validator: (value) => {
-        return ['default', 'primary', 'success', 'info', 'warning', 'danger', 'dismiss'].includes(value)
-      }
-    },
-    autoClose: {
-      type: Boolean,
-      default: true
+  iconColor: {
+    type: String,
+    default: 'info',
+    validator: (value) => {
+      return ['default', 'primary', 'success', 'info', 'warning', 'danger', 'dismiss'].includes(value)
     }
   },
-  mounted () {
-    if(this.autoClose) {
-      const  buttons = this.$refs.footer.querySelectorAll("button")
-      for(const el of buttons) el.onclick = () => this.$emit("close")
-    }
+  autoClose: {
+    type: Boolean,
+    default: true
   }
-}
+})
+
+const emit = defineEmits(['close'])
+const { adsThemeStyle } = usePrimaryTheme(props)
+const footer = ref(null)
+const resolvedIconColor = computed(() => normalizePrimaryType(props.iconColor))
+
+onMounted(() => {
+  if (props.autoClose) {
+    const buttons = footer.value.querySelectorAll('button')
+    for (const el of buttons) el.onclick = () => emit('close')
+  }
+})
 </script>
 
 <style lang="postcss" scoped>

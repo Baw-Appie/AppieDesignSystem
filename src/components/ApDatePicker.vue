@@ -1,5 +1,5 @@
 <template>
-  <div class="ap-date-picker" :style="adsThemeStyle">
+  <div class="ap-date-picker" :style="adsThemeStyle" ref="root">
     <div class="ap-date-picker__input-wrapper">
       <div class="relative-container">
         <ap-input 
@@ -140,341 +140,320 @@
   </div>
 </template>
 
-<script>
-import { primaryThemeMixin, projectDefault } from '../config.js'
+<script setup>
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { projectDefault, usePrimaryTheme } from '../config.js'
 
-export default {
-  name: 'ApDatePicker',
-  mixins: [primaryThemeMixin],
-  props: {
-    todayText: {
-      type: String,
-      default: () => projectDefault('datePicker', 'todayText')
-    },
-    clearText: {
-      type: String,
-      default: () => projectDefault('datePicker', 'clearText')
-    },
-    selectTimeText: {
-      type: String,
-      default: () => projectDefault('datePicker', 'selectTimeText')
-    },
-    modelValue: {
-      type: [Date, String, Number],
-      default: null
-    },
-    placeholder: {
-      type: String,
-      default: () => projectDefault('datePicker', 'placeholder')
-    },
-    format: {
-      type: String,
-      default: 'YYYY-MM-DD'
-    },
-    disabled: {
-      type: Boolean,
-      default: false
-    },
-    minDate: {
-      type: [Date, String],
-      default: null
-    },
-    maxDate: {
-      type: [Date, String],
-      default: null
-    },
-    enableTimePicker: {
-      type: Boolean,
-      default: false
-    },
-    use24HourTime: {
-      type: Boolean,
-      default: false
-    },
-    timeStep: {
-      type: Number,
-      default: 15  // minutes
-    }
+defineOptions({ name: 'ApDatePicker' })
+
+const props = defineProps({
+  todayText: {
+    type: String,
+    default: () => projectDefault('datePicker', 'todayText')
   },
-  data() {
-    return {
-      isOpen: false,
-      currentDate: this.modelValue ? new Date(this.modelValue) : new Date(),
-      selectedDate: this.modelValue ? new Date(this.modelValue) : null,
-      selectedHour: this.modelValue ? new Date(this.modelValue).getHours() : 0,
-      selectedMinute: this.modelValue ? new Date(this.modelValue).getMinutes() : 0,
-      selectedPeriod: this.modelValue ? (new Date(this.modelValue).getHours() >= 12 ? 'PM' : 'AM') : 'AM',
-      weekdays: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
-    };
+  clearText: {
+    type: String,
+    default: () => projectDefault('datePicker', 'clearText')
   },
-  computed: {
-    formattedDate() {
-      if (!this.selectedDate) return '';
-      
-      const date = this.selectedDate;
-      const year = date.getFullYear();
-      const month = String(date.getMonth() + 1).padStart(2, '0');
-      const day = String(date.getDate()).padStart(2, '0');
-      
-      let dateStr = '';
-      
-      if (this.format === 'YYYY-MM-DD') {
-        dateStr = `${year}-${month}-${day}`;
-      } else if (this.format === 'MM/DD/YYYY') {
-        dateStr = `${month}/${day}/${year}`;
-      } else if (this.format === 'DD/MM/YYYY') {
-        dateStr = `${day}/${month}/${year}`;
-      } else {
-        dateStr = `${year}-${month}-${day}`;
-      }
-      
-      // Add time if time picker is enabled
-      if (this.enableTimePicker && this.selectedDate) {
-        let hours = this.selectedHour;
-        let minutes = String(this.selectedMinute).padStart(2, '0');
-        
-        if (this.use24HourTime) {
-          hours = String(hours).padStart(2, '0');
-          dateStr += ` ${hours}:${minutes}`;
-        } else {
-          const period = this.selectedPeriod;
-          hours = hours % 12 || 12; // Convert 0 to 12 for 12-hour format
-          dateStr += ` ${hours}:${minutes} ${period}`;
-        }
-      }
-      
-      return dateStr;
-    },
-    currentYear() {
-      return this.currentDate.getFullYear();
-    },
-    currentMonth() {
-      return this.currentDate.getMonth();
-    },
-    currentMonthName() {
-      return new Date(this.currentYear, this.currentMonth).toLocaleString('default', { month: 'long' });
-    },
-    calendarDays() {
-      const days = [];
-      
-      // Get first day of the month
-      const firstDayOfMonth = new Date(this.currentYear, this.currentMonth, 1);
-      const lastDayOfMonth = new Date(this.currentYear, this.currentMonth + 1, 0);
-      
-      // Get days from previous month to fill first week
-      const firstWeekDay = firstDayOfMonth.getDay();
-      const prevMonth = new Date(this.currentYear, this.currentMonth, 0);
-      
-      for (let i = firstWeekDay - 1; i >= 0; i--) {
-        const day = prevMonth.getDate() - i;
-        const date = new Date(this.currentYear, this.currentMonth - 1, day);
-        days.push({
-          day,
-          date,
-          isCurrentMonth: false,
-          isToday: this.isToday(date),
-          isSelected: this.isSelected(date),
-          isDisabled: this.isDisabled(date)
-        });
-      }
-      
-      // Current month days
-      for (let day = 1; day <= lastDayOfMonth.getDate(); day++) {
-        const date = new Date(this.currentYear, this.currentMonth, day);
-        days.push({
-          day,
-          date,
-          isCurrentMonth: true,
-          isToday: this.isToday(date),
-          isSelected: this.isSelected(date),
-          isDisabled: this.isDisabled(date)
-        });
-      }
-      
-      // Next month days to fill calendar
-      const remainingDays = 42 - days.length; // 6 rows * 7 days = 42
-      for (let day = 1; day <= remainingDays; day++) {
-        const date = new Date(this.currentYear, this.currentMonth + 1, day);
-        days.push({
-          day,
-          date,
-          isCurrentMonth: false,
-          isToday: this.isToday(date),
-          isSelected: this.isSelected(date),
-          isDisabled: this.isDisabled(date)
-        });
-      }
-      
-      return days;
-    },
-    hourOptions() {
-      const hours = [];
-      const maxHour = this.use24HourTime ? 23 : 12;
-      const minHour = this.use24HourTime ? 0 : 1;
-      
-      for (let i = minHour; i <= maxHour; i++) {
-        hours.push(i);
-      }
-      
-      return hours;
-    },
-    minuteOptions() {
-      const minutes = [];
-      const step = this.timeStep;
-      
-      for (let i = 0; i < 60; i += step) {
-        minutes.push(i);
-      }
-      
-      return minutes;
-    }
+  selectTimeText: {
+    type: String,
+    default: () => projectDefault('datePicker', 'selectTimeText')
   },
-  mounted() {
-    document.addEventListener('click', this.handleClickOutside);
+  modelValue: {
+    type: [Date, String, Number],
+    default: null
   },
-  beforeUnmount() {
-    document.removeEventListener('click', this.handleClickOutside);
+  placeholder: {
+    type: String,
+    default: () => projectDefault('datePicker', 'placeholder')
   },
-  methods: {
-    toggleCalendar() {
-      if (!this.disabled) {
-        this.isOpen = !this.isOpen;
-      }
-    },
-    closeCalendar() {
-      this.isOpen = false;
-    },
-    prevMonth() {
-      this.currentDate = new Date(this.currentYear, this.currentMonth - 1, 1);
-    },
-    nextMonth() {
-      this.currentDate = new Date(this.currentYear, this.currentMonth + 1, 1);
-    },
-    selectDate(day) {
-      if (day.isDisabled) return;
-      
-      // Create a new date object with the selected date
-      this.selectedDate = new Date(day.date);
-      this.currentDate = new Date(day.date);
-      
-      // If time picker is enabled, we want to keep the current time selection
-      // otherwise just close the calendar
-      if (this.enableTimePicker) {
-        this.applyTimeToDate();
-      } else {
-        this.$emit('update:modelValue', this.selectedDate);
-        this.$emit('change', this.selectedDate);
-        this.closeCalendar();
-      }
-    },
-    setToday() {
-      const today = new Date();
-      if (this.isDisabled(today)) return;
-      
-      this.selectedDate = today;
-      this.currentDate = today;
-      
-      if (this.enableTimePicker) {
-        this.selectedHour = today.getHours();
-        this.selectedMinute = today.getMinutes();
-        this.selectedPeriod = today.getHours() >= 12 ? 'PM' : 'AM';
-      }
-      
-      this.$emit('update:modelValue', this.selectedDate);
-      this.$emit('change', this.selectedDate);
-      
-      if (!this.enableTimePicker) {
-        this.closeCalendar();
-      }
-    },
-    clearDate() {
-      this.selectedDate = null;
-      this.$emit('update:modelValue', null);
-      this.$emit('change', null);
-      this.closeCalendar();
-    },
-    isToday(date) {
-      const today = new Date();
-      return date.getDate() === today.getDate() &&
-        date.getMonth() === today.getMonth() &&
-        date.getFullYear() === today.getFullYear();
-    },
-    isSelected(date) {
-      if (!this.selectedDate) return false;
-      
-      return date.getDate() === this.selectedDate.getDate() &&
-        date.getMonth() === this.selectedDate.getMonth() &&
-        date.getFullYear() === this.selectedDate.getFullYear();
-    },
-    isDisabled(date) {
-      // Check if date is within min/max range
-      if (this.minDate) {
-        const min = new Date(this.minDate);
-        if (date < min) return true;
-      }
-      
-      if (this.maxDate) {
-        const max = new Date(this.maxDate);
-        if (date > max) return true;
-      }
-      
-      return false;
-    },
-    handleClickOutside(event) {
-      if (this.$el && !this.$el.contains(event.target)) {
-        this.closeCalendar();
-      }
-    },
-    setHour(hour) {
-      this.selectedHour = parseInt(hour);
-      this.applyTimeToDate();
-    },
-    setMinute(minute) {
-      this.selectedMinute = parseInt(minute);
-      this.applyTimeToDate();
-    },
-    setPeriod(period) {
-      this.selectedPeriod = period;
-      this.applyTimeToDate();
-    },
-    applyTimeToDate() {
-      if (!this.selectedDate) return;
-      
-      const dateWithTime = new Date(this.selectedDate);
-      
-      // Calculate the actual hour based on 24-hour time or AM/PM
-      let hour = this.selectedHour;
-      if (!this.use24HourTime) {
-        if (this.selectedPeriod === 'PM' && hour < 12) {
-          hour += 12;
-        } else if (this.selectedPeriod === 'AM' && hour === 12) {
-          hour = 0;
-        }
-      }
-      
-      dateWithTime.setHours(hour);
-      dateWithTime.setMinutes(this.selectedMinute);
-      dateWithTime.setSeconds(0);
-      
-      this.selectedDate = dateWithTime;
-      this.$emit('update:modelValue', dateWithTime);
-      this.$emit('change', dateWithTime);
-    }
+  format: {
+    type: String,
+    default: 'YYYY-MM-DD'
   },
-  watch: {
-    modelValue(newVal) {
-      this.selectedDate = newVal ? new Date(newVal) : null;
-      if (newVal) {
-        this.currentDate = new Date(newVal);
-        // Also update the time properties
-        const date = new Date(newVal);
-        this.selectedHour = date.getHours();
-        this.selectedMinute = date.getMinutes();
-        this.selectedPeriod = date.getHours() >= 12 ? 'PM' : 'AM';
-      }
+  disabled: {
+    type: Boolean,
+    default: false
+  },
+  minDate: {
+    type: [Date, String],
+    default: null
+  },
+  maxDate: {
+    type: [Date, String],
+    default: null
+  },
+  enableTimePicker: {
+    type: Boolean,
+    default: false
+  },
+  use24HourTime: {
+    type: Boolean,
+    default: false
+  },
+  timeStep: {
+    type: Number,
+    default: 15  // minutes
+  }
+})
+
+const emit = defineEmits(['update:modelValue', 'change'])
+const { adsThemeStyle } = usePrimaryTheme(props)
+const root = ref(null)
+const isOpen = ref(false)
+const currentDate = ref(props.modelValue ? new Date(props.modelValue) : new Date())
+const selectedDate = ref(props.modelValue ? new Date(props.modelValue) : null)
+const selectedHour = ref(props.modelValue ? new Date(props.modelValue).getHours() : 0)
+const selectedMinute = ref(props.modelValue ? new Date(props.modelValue).getMinutes() : 0)
+const selectedPeriod = ref(props.modelValue ? (new Date(props.modelValue).getHours() >= 12 ? 'PM' : 'AM') : 'AM')
+const weekdays = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
+
+const formattedDate = computed(() => {
+  if (!selectedDate.value) return ''
+
+  const date = selectedDate.value
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+
+  let dateStr = ''
+  if (props.format === 'MM/DD/YYYY') {
+    dateStr = `${month}/${day}/${year}`
+  } else if (props.format === 'DD/MM/YYYY') {
+    dateStr = `${day}/${month}/${year}`
+  } else {
+    dateStr = `${year}-${month}-${day}`
+  }
+
+  if (props.enableTimePicker) {
+    let hours = selectedHour.value
+    const minutes = String(selectedMinute.value).padStart(2, '0')
+    if (props.use24HourTime) {
+      hours = String(hours).padStart(2, '0')
+      dateStr += ` ${hours}:${minutes}`
+    } else {
+      hours = hours % 12 || 12
+      dateStr += ` ${hours}:${minutes} ${selectedPeriod.value}`
     }
   }
-};
+
+  return dateStr
+})
+
+const currentYear = computed(() => currentDate.value.getFullYear())
+const currentMonth = computed(() => currentDate.value.getMonth())
+const currentMonthName = computed(() => {
+  return new Date(currentYear.value, currentMonth.value).toLocaleString('default', { month: 'long' })
+})
+
+const isToday = (date) => {
+  const today = new Date()
+  return date.getDate() === today.getDate() &&
+    date.getMonth() === today.getMonth() &&
+    date.getFullYear() === today.getFullYear()
+}
+
+const isSelected = (date) => {
+  if (!selectedDate.value) return false
+  return date.getDate() === selectedDate.value.getDate() &&
+    date.getMonth() === selectedDate.value.getMonth() &&
+    date.getFullYear() === selectedDate.value.getFullYear()
+}
+
+const isDisabled = (date) => {
+  if (props.minDate && date < new Date(props.minDate)) return true
+  if (props.maxDate && date > new Date(props.maxDate)) return true
+  return false
+}
+
+const calendarDays = computed(() => {
+  const days = []
+  const firstDayOfMonth = new Date(currentYear.value, currentMonth.value, 1)
+  const lastDayOfMonth = new Date(currentYear.value, currentMonth.value + 1, 0)
+  const firstWeekDay = firstDayOfMonth.getDay()
+  const previousMonth = new Date(currentYear.value, currentMonth.value, 0)
+
+  for (let i = firstWeekDay - 1; i >= 0; i--) {
+    const day = previousMonth.getDate() - i
+    const date = new Date(currentYear.value, currentMonth.value - 1, day)
+    days.push({
+      day,
+      date,
+      isCurrentMonth: false,
+      isToday: isToday(date),
+      isSelected: isSelected(date),
+      isDisabled: isDisabled(date)
+    })
+  }
+
+  for (let day = 1; day <= lastDayOfMonth.getDate(); day++) {
+    const date = new Date(currentYear.value, currentMonth.value, day)
+    days.push({
+      day,
+      date,
+      isCurrentMonth: true,
+      isToday: isToday(date),
+      isSelected: isSelected(date),
+      isDisabled: isDisabled(date)
+    })
+  }
+
+  const remainingDays = 42 - days.length
+  for (let day = 1; day <= remainingDays; day++) {
+    const date = new Date(currentYear.value, currentMonth.value + 1, day)
+    days.push({
+      day,
+      date,
+      isCurrentMonth: false,
+      isToday: isToday(date),
+      isSelected: isSelected(date),
+      isDisabled: isDisabled(date)
+    })
+  }
+
+  return days
+})
+
+const hourOptions = computed(() => {
+  const hours = []
+  const maxHour = props.use24HourTime ? 23 : 12
+  const minHour = props.use24HourTime ? 0 : 1
+  for (let i = minHour; i <= maxHour; i++) hours.push(i)
+  return hours
+})
+
+const minuteOptions = computed(() => {
+  const minutes = []
+  for (let i = 0; i < 60; i += props.timeStep) minutes.push(i)
+  return minutes
+})
+
+const toggleCalendar = () => {
+  if (!props.disabled) isOpen.value = !isOpen.value
+}
+
+const closeCalendar = () => {
+  isOpen.value = false
+}
+
+const prevMonth = () => {
+  currentDate.value = new Date(currentYear.value, currentMonth.value - 1, 1)
+}
+
+const nextMonth = () => {
+  currentDate.value = new Date(currentYear.value, currentMonth.value + 1, 1)
+}
+
+const applyTimeToDate = () => {
+  if (!selectedDate.value) return
+  const dateWithTime = new Date(selectedDate.value)
+  let hour = selectedHour.value
+  if (!props.use24HourTime) {
+    if (selectedPeriod.value === 'PM' && hour < 12) {
+      hour += 12
+    } else if (selectedPeriod.value === 'AM' && hour === 12) {
+      hour = 0
+    }
+  }
+
+  dateWithTime.setHours(hour)
+  dateWithTime.setMinutes(selectedMinute.value)
+  dateWithTime.setSeconds(0)
+  selectedDate.value = dateWithTime
+  emit('update:modelValue', dateWithTime)
+  emit('change', dateWithTime)
+}
+
+const selectDate = (day) => {
+  if (day.isDisabled) return
+  selectedDate.value = new Date(day.date)
+  currentDate.value = new Date(day.date)
+  if (props.enableTimePicker) {
+    applyTimeToDate()
+  } else {
+    emit('update:modelValue', selectedDate.value)
+    emit('change', selectedDate.value)
+    closeCalendar()
+  }
+}
+
+const setToday = () => {
+  const today = new Date()
+  if (isDisabled(today)) return
+  selectedDate.value = today
+  currentDate.value = today
+  if (props.enableTimePicker) {
+    selectedHour.value = today.getHours()
+    selectedMinute.value = today.getMinutes()
+    selectedPeriod.value = today.getHours() >= 12 ? 'PM' : 'AM'
+  }
+  emit('update:modelValue', selectedDate.value)
+  emit('change', selectedDate.value)
+  if (!props.enableTimePicker) closeCalendar()
+}
+
+const clearDate = () => {
+  selectedDate.value = null
+  emit('update:modelValue', null)
+  emit('change', null)
+  closeCalendar()
+}
+
+const handleClickOutside = (event) => {
+  if (root.value && !root.value.contains(event.target)) closeCalendar()
+}
+
+const setHour = (hour) => {
+  selectedHour.value = parseInt(hour)
+  applyTimeToDate()
+}
+
+const setMinute = (minute) => {
+  selectedMinute.value = parseInt(minute)
+  applyTimeToDate()
+}
+
+const setPeriod = (period) => {
+  selectedPeriod.value = period
+  applyTimeToDate()
+}
+
+watch(() => props.modelValue, (newVal) => {
+  selectedDate.value = newVal ? new Date(newVal) : null
+  if (newVal) {
+    currentDate.value = new Date(newVal)
+    const date = new Date(newVal)
+    selectedHour.value = date.getHours()
+    selectedMinute.value = date.getMinutes()
+    selectedPeriod.value = date.getHours() >= 12 ? 'PM' : 'AM'
+  }
+})
+
+onMounted(() => {
+  document.addEventListener('click', handleClickOutside)
+})
+
+onBeforeUnmount(() => {
+  document.removeEventListener('click', handleClickOutside)
+})
+
+defineExpose({
+  toggleCalendar,
+  closeCalendar,
+  prevMonth,
+  nextMonth,
+  selectDate,
+  setToday,
+  clearDate,
+  isToday,
+  isSelected,
+  isDisabled,
+  handleClickOutside,
+  setHour,
+  setMinute,
+  setPeriod,
+  applyTimeToDate,
+})
 </script>
 
 <style lang="postcss">

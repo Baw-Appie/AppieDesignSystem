@@ -12,88 +12,88 @@ div
 		ap-button.tableButton(@click='nextPage') {{ nextText }}
 </template>
 
-<script>
+<script setup>
+import { computed, ref, watch } from 'vue'
 import { projectDefault } from '../config.js'
 
-export default {
-	name: 'ApTable',
-	data () {
-		return {
-			pageNum: 0
-		}
-	},
-	props: {
-		condensed: {
-			type: Boolean,
-			required: false,
-			default: false
-		},
-		page: {
-			type: Number,
-			required: false,
-			default: 0
-		},
-		listArray: {
-			type: Array,
-			required: false,
-		},
-		pageSize: {
-			type: Number,
-			required: false,
-			default: 10
-		},
-		prevText: {
-			type: String,
-			default: () => projectDefault('table', 'prevText')
-		},
-		nextText: {
-			type: String,
-			default: () => projectDefault('table', 'nextText')
-		},
+defineOptions({ name: 'ApTable' })
+
+const props = defineProps({
+  condensed: {
+    type: Boolean,
+    required: false,
+    default: false
+  },
+  page: {
+    type: Number,
+    required: false,
+    default: 0
+  },
+  listArray: {
+    type: Array,
+    required: false,
+  },
+  pageSize: {
+    type: Number,
+    required: false,
+    default: 10
+  },
+  prevText: {
+    type: String,
+    default: () => projectDefault('table', 'prevText')
+  },
+  nextText: {
+    type: String,
+    default: () => projectDefault('table', 'nextText')
+  },
 		
-		listLength: {
-			type: Number,
-			required: false
-		},
-		paginatedData: {
-			type: Array,
-			required: false
-		}
-	},
-	watch: {
-		page(newValue) {
-			this.pageNum = newValue
-		},
-		pageNum(newValue) {
-			this.$emit('update:page', newValue)
-		}
-	},
-	methods: {
-		nextPage () {
-			if(this.pageNum >= this.pageCount - 1) return
-			this.pageNum += 1
-		},
-		prevPage () {
-			if(this.pageNum === 0) return
-			this.pageNum -= 1
-		}
-	},
-	computed: {
-		pageCount () {
-			let listLen = this.listLength || this.listArray?.length
-			let listSize = this.pageSize
-			let page = Math.floor(listLen / listSize)
-			if (listLen % listSize > 0) page += 1
-			return page
-		},
-		getPaginatedData () {
-			if(this.paginatedData) return this.paginatedData
-			const start = this.pageNum * this.pageSize
-			const end = start + this.pageSize
-			return this.listArray.slice(start, end)
-		}
-	}
+  listLength: {
+    type: Number,
+    required: false
+  },
+  paginatedData: {
+    type: Array,
+    required: false
+  }
+})
+
+const emit = defineEmits(['update:page'])
+const pageNum = ref(0)
+
+const pageCount = computed(() => {
+  const listLen = props.listLength || props.listArray?.length
+  const listSize = props.pageSize
+  let page = Math.floor(listLen / listSize)
+  if (listLen % listSize > 0) page += 1
+  return page
+})
+
+const getPaginatedData = computed(() => {
+  if (props.paginatedData) return props.paginatedData
+  const start = pageNum.value * props.pageSize
+  const end = start + props.pageSize
+  return props.listArray.slice(start, end)
+})
+
+const nextPage = () => {
+  if (pageNum.value >= pageCount.value - 1) return
+  pageNum.value += 1
 }
+
+const prevPage = () => {
+  if (pageNum.value === 0) return
+  pageNum.value -= 1
+}
+
+watch(() => props.page, (newValue) => {
+  pageNum.value = newValue
+})
+
+watch(pageNum, (newValue) => {
+  emit('update:page', newValue)
+})
+
+defineExpose({ nextPage, prevPage })
 </script>
 
 <style lang="postcss" scoped>

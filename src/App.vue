@@ -33,12 +33,12 @@ div.app.p-5
 	ap-button.spacer-left(@click="setLoading" :disabled="isLoading" :isLoading="isLoading" type="default light") Disabled
 
 	h2.text-2xl.font-semibold.py-2 ap-big-button
-	ap-big-button.spacer-left(@click="$toast.show('Default Button Clicked')") Default
-	ap-big-button.spacer-left(@click="$toast.show({ type: 'success', text: 'Success Button Clicked', action: 'action' })" type="success") Success
-	ap-big-button.spacer-left(@click="$toast.show({ type: 'info', text: 'Info Button Clicked'})" type="info") Info
-	ap-big-button.spacer-left(@click="$toast.show({ type: 'warning', text: 'Warning Button Clicked'})" type="warning") Warning
-	ap-big-button.spacer-left(@click="$toast.show({ type: 'danger', text: 'Danger Button Clicked'})" type="danger") Danger
-	ap-big-button.spacer-left(@click="$toast.show({ type: 'dismiss', text: 'Dismiss Button Clicked'})" type="dismiss") Dismiss
+	ap-big-button.spacer-left(@click="toast.show('Default Button Clicked')") Default
+	ap-big-button.spacer-left(@click="toast.show({ type: 'success', text: 'Success Button Clicked', action: 'action' })" type="success") Success
+	ap-big-button.spacer-left(@click="toast.show({ type: 'info', text: 'Info Button Clicked'})" type="info") Info
+	ap-big-button.spacer-left(@click="toast.show({ type: 'warning', text: 'Warning Button Clicked'})" type="warning") Warning
+	ap-big-button.spacer-left(@click="toast.show({ type: 'danger', text: 'Danger Button Clicked'})" type="danger") Danger
+	ap-big-button.spacer-left(@click="toast.show({ type: 'dismiss', text: 'Dismiss Button Clicked'})" type="dismiss") Dismiss
 	ap-big-button.spacer-left(@click="setLoading" :disabled="isLoading" :isLoading="isLoading" v-ap-context-menu="testMenu") Disabled
 	br
 	ap-big-button.w-full.mt-2(@click="setLoading" :disabled="isLoading" :isLoading="isLoading")
@@ -62,7 +62,7 @@ div.app.p-5
 		p #[strong ap-input] with custom
 	p.spacer-top Input string: {{ inputString2 }}
 	div
-		ap-input(type="default" v-model="inputString2" inputType="checkbox" placeholder="[필수] 만 19세 이상입니다" @change="$toast.show({ type: 'success', text: 'Success Button Clicked', action: 'action' })")
+		ap-input(type="default" v-model="inputString2" inputType="checkbox" placeholder="[필수] 만 19세 이상입니다" @change="toast.show({ type: 'success', text: 'Success Button Clicked', action: 'action' })")
 		ap-input(type="default" v-model="inputString2" inputType="checkbox")
 			template(#checkboxLabel)
 				span #CheckboxLabel
@@ -74,8 +74,8 @@ div.app.p-5
 		ap-input.spacer-left(type="danger" v-model="inputString2" inputType="checkbox" @change="showAlert(inputString2)")
 	p.spacer-top Input string: {{ inputString4 }}
 	.flex.spacer-top
-		ap-input.spacer-left(type="default" v-model="inputString4" name="inputRadio" radioValue="a" inputType="radio" @change="$toast.show({ type: 'success', text: 'a', action: 'action' })")
-		ap-input.spacer-left(type="success" v-model="inputString4" name="inputRadio" radioValue="b" inputType="radio" @change="$toast.show({ type: 'success', text: 'b', action: 'action' })")
+		ap-input.spacer-left(type="default" v-model="inputString4" name="inputRadio" radioValue="a" inputType="radio" @change="toast.show({ type: 'success', text: 'a', action: 'action' })")
+		ap-input.spacer-left(type="success" v-model="inputString4" name="inputRadio" radioValue="b" inputType="radio" @change="toast.show({ type: 'success', text: 'b', action: 'action' })")
 
 	h2.text-2xl.font-semibold.py-2 ap-input with inputType="file"
 	ap-input.spacer-top(inputType="file" v-model="inputFile")
@@ -118,7 +118,7 @@ div.app.p-5
 
 	h2.text-2xl.font-semibold.py-2 ap-table {{ tablePage }} 
 
-	ap-table(:page.sync="tablePage" :listArray="tableValue")
+	ap-table(v-model:page="tablePage" :listArray="tableValue")
 		template(#header)
 			tr
 				th ID
@@ -151,117 +151,114 @@ div.app.p-5
 
 </template>
 
-<script>
-import { useDialog, useToast } from "./main.module.js"
+<script setup>
+import { onMounted, ref } from 'vue'
+import { useDialog, useToast } from './main.module.js'
 
-export default {
-	name: 'App',
-	setup () {
-		const dialog = useDialog()
-		const toast = useToast()
-		const compositionDialog = () => dialog.alert({ title: 'OK!', message: 'Default Button Clicked.', canCancel: true, confirmText: 'Back' })
-		const compositionToast = () => toast.show('Default Button Clicked')
-		return { compositionDialog, compositionToast }
-	},
-	data: () => ({
-		isLoading: false,
+defineOptions({ name: 'App' })
 
-		inputString: 'Test',
-		inputString2: true,
-		inputString3: '',
-		inputString4: 'b',
-		searchableSelectValue: '',
+const dialog = useDialog()
+const toast = useToast()
+const isLoading = ref(false)
+const inputString = ref('Test')
+const inputString2 = ref(true)
+const inputString3 = ref('')
+const inputString4 = ref('b')
+const searchableSelectValue = ref('')
+const inputFile = ref(null)
+const inputFile2 = ref(null)
+const selectedDate = ref(null)
+const selectedDateWithMinMax = ref(null)
+const startDate = ref(null)
+const endDate = ref(null)
+const minDate = ref(new Date(2026, 0, 1))
+const maxDate = ref(new Date(2026, 11, 31))
+const testMenu = ref(Array(15).fill({ icon: 'fas fa-exclamation-triangle', label: 'Test', handler: () => alert('Test') }))
+const items = ref([
+  { label: 'hongfarm', value: 'winstar0070' },
+  { label: 'Baw_Appie', value: 'pp121324' },
+  { label: 'LDM', value: 'umanle SRL' },
+  { label: 'Make overflow', value: 'XD' },
+])
+const tablePage = ref(0)
+const tableValue = ref([
+  { id: 'winstar0070', mail: 'winstar0070@stella-it.com', nickname: 'Hongfarm', babo: true },
+  { id: 'BawAppie', mail: 'BawAppie@stella-it.com', nickname: 'Baw_Appie', babo: false },
+  { id: 'ldmsys', mail: 'ldmsys@stella-it.com', nickname: 'idmsys', babo: true },
+  { id: 'alex4386', mail: 'alex4386@stella-it.com', nickname: 'Alex4386', babo: true },
+  { id: 'winstar0070', mail: 'winstar0070@stella-it.com', nickname: 'Hongfarm', babo: true },
+  { id: 'winstar0070', mail: 'winstar0070@stella-it.com', nickname: 'Hongfarm', babo: true },
+  { id: 'winstar0070', mail: 'winstar0070@stella-it.com', nickname: 'Hongfarm', babo: true },
+  { id: 'winstar0070', mail: 'winstar0070@stella-it.com', nickname: 'Hongfarm', babo: true },
+  { id: 'winstar0070', mail: 'winstar0070@stella-it.com', nickname: 'Hongfarm', babo: true },
+  { id: 'winstar0070', mail: 'winstar0070@stella-it.com', nickname: 'Hongfarm', babo: true },
+  { id: 'winstar0070', mail: 'winstar0070@stella-it.com', nickname: 'Hongfarm', babo: true },
+])
 
-		inputFile: null,
-		inputFile2: null,
-
-		selectedDate: null,
-		selectedDateWithMinMax: null,
-		startDate: null,
-		endDate: null,
-		minDate: new Date(2026, 0, 1), // 2026-01-01
-		maxDate: new Date(2026, 11, 31), // 2026-12-31
-
-		testMenu: Array(15).fill({ icon: "fas fa-exclamation-triangle", label: "Test", handler: () => alert('Test') }),
-
-		items: [
-			{ label: 'hongfarm', value: 'winstar0070' },
-			{ label: 'Baw_Appie', value: 'pp121324' },
-			{ label: 'LDM', value: 'umanle SRL' },
-			{ label: 'Make overflow', value: 'XD' },
-		],
-		tablePage: 0,
-		tableValue: [
-			{ id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
-			{ id: "BawAppie", mail: "BawAppie@stella-it.com", nickname: "Baw_Appie", babo: false },
-			{ id: "ldmsys", mail: "ldmsys@stella-it.com", nickname: "idmsys", babo: true },
-			{ id: "alex4386", mail: "alex4386@stella-it.com", nickname: "Alex4386", babo: true },
-			{ id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
-			{ id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
-			{ id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
-			{ id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
-			{ id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
-			{ id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
-			{ id: "winstar0070", mail: "winstar0070@stella-it.com", nickname: "Hongfarm", babo: true },
-		]
-	}),
-	mounted() {
-		let polyfill = document.createElement('script')
-		polyfill.setAttribute('src', 'https://polyfill.appie.dev/polyfill.min.js')
-		document.head.appendChild(polyfill)
-	},
-	methods: {
-		formatDate(date) {
-			if (!date) return '';
-			
-			const d = new Date(date);
-			const year = d.getFullYear();
-			const month = String(d.getMonth() + 1).padStart(2, '0');
-			const day = String(d.getDate()).padStart(2, '0');
-			
-			return `${year}-${month}-${day}`;
-		},
-		showDialogToast() {
-			this.$toast.show({ type: 'success', text: 'Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah', action: 'action', duration:99999 })
-			this.$dialog.alert({ title: 'OK!', message: 'Default Button Clicked<br><span style="color: red !important;">This is Style Tag</span>.', canCancel: true, confirmText: 'Back' })
-		},
-		async showDialogForm() {
-			const data = await this.$dialog.form({
-				title: "Test form",
-				message: "This is a test form",
-				forms: [
-					{ id: "text_test", label: "Test1", placeholder: "Placeholder1", type: "warning", inputType: "text" },
-					{ id: "textarea_test", label: "Test2", placeholder: "Placeholder2", value: "textarea value", inputType: "textarea" },
-					{ id: "select_test", label: "Test3", placeholder: "Placeholder3", value: "option_1", options: {"option_1": "Option 1", "option_2": "Option 2"},  inputType: "select" },
-					{ id: "checkbox_test", label: "Test4", placeholder: "Placeholder4", value: false, inputType: "checkbox" },
-				],
-			})
-			console.log(data)
-		},
-		selectHandler(selected) {
-			console.log("Selected value: "+selected.value)
-		},
-
-		showAlert(msg) {
-			alert(msg)
-		},
-		setLoading() {
-			this.isLoading = true
-			setTimeout(() => this.isLoading = false, 1000)
-		},
-
-		onlyNumber (evt) {
-			evt = (evt) ? evt : window.event
-			var charCode = (evt.which) ? evt.which : evt.keyCode
-			if ((charCode > 31 && (charCode < 48 || charCode > 57)) && charCode !== 46) {
-				evt.preventDefault()
-			} else {
-				return true;
-			}
-		},
-
-	}
+const compositionDialog = () => {
+  return dialog.alert({ title: 'OK!', message: 'Default Button Clicked.', canCancel: true, confirmText: 'Back' })
 }
+
+const compositionToast = () => toast.show('Default Button Clicked')
+
+const formatDate = (date) => {
+  if (!date) return ''
+  const d = new Date(date)
+  const year = d.getFullYear()
+  const month = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+
+const showDialogToast = () => {
+  toast.show({ type: 'success', text: 'Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah', action: 'action', duration: 99999 })
+  dialog.alert({ title: 'OK!', message: 'Default Button Clicked<br><span style="color: red !important;">This is Style Tag</span>.', canCancel: true, confirmText: 'Back' })
+}
+
+const showDialogForm = async () => {
+  const data = await dialog.form({
+    title: 'Test form',
+    message: 'This is a test form',
+    forms: [
+      { id: 'text_test', label: 'Test1', placeholder: 'Placeholder1', type: 'warning', inputType: 'text' },
+      { id: 'textarea_test', label: 'Test2', placeholder: 'Placeholder2', value: 'textarea value', inputType: 'textarea' },
+      { id: 'select_test', label: 'Test3', placeholder: 'Placeholder3', value: 'option_1', options: { option_1: 'Option 1', option_2: 'Option 2' }, inputType: 'select' },
+      { id: 'checkbox_test', label: 'Test4', placeholder: 'Placeholder4', value: false, inputType: 'checkbox' },
+    ],
+  })
+  console.log(data)
+}
+
+const selectHandler = (selected) => {
+  console.log('Selected value: ' + selected.value)
+}
+
+const showAlert = (msg) => {
+  alert(msg)
+}
+
+const setLoading = () => {
+  isLoading.value = true
+  setTimeout(() => {
+    isLoading.value = false
+  }, 1000)
+}
+
+const onlyNumber = (evt) => {
+  evt = evt || window.event
+  const charCode = evt.which || evt.keyCode
+  if ((charCode > 31 && (charCode < 48 || charCode > 57)) && charCode !== 46) {
+    evt.preventDefault()
+  } else {
+    return true
+  }
+}
+
+onMounted(() => {
+  const polyfill = document.createElement('script')
+  polyfill.setAttribute('src', 'https://polyfill.appie.dev/polyfill.min.js')
+  document.head.appendChild(polyfill)
+})
 </script>
 
 <style lang="postcss">

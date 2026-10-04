@@ -8,34 +8,30 @@
 		slot
 </template>
 
-<script>
-export default {
-	name: "ApPopover",
-	props: {
-		text: {
-			type: String,
-			required: true
-		}
-	},
-	data () {
-		return {
-			showPopoverContent: false,
-		}
-	},
-	methods: {
-		mouseenter () {
-			if(!this.showPopoverContent) this.showPopoverContent = true
-		},
-		mouseleave () {
-			if(this.showPopoverContent) this.showPopoverContent = false
-		}
-	},
-	computed: {
-		getText () {
-			return this.text.replace(/\\n/g, "")
-		}
-	}
+<script setup>
+import { computed, ref } from 'vue'
+
+defineOptions({ name: 'ApPopover' })
+
+const props = defineProps({
+  text: {
+    type: String,
+    required: true
+  }
+})
+
+const showPopoverContent = ref(false)
+const getText = computed(() => props.text.replace(/\\n/g, ''))
+
+const mouseenter = () => {
+  showPopoverContent.value = true
 }
+
+const mouseleave = () => {
+  showPopoverContent.value = false
+}
+
+defineExpose({ mouseenter, mouseleave })
 </script>
 
 <style lang="postcss" scoped>

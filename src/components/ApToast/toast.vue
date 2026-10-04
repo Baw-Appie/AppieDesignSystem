@@ -12,32 +12,40 @@
 		ap-button(v-if="action" :type="type || 'primary'" @click="handler && handler()") {{ action }}
 </template>
 
-<script>
-import { primaryThemeMixin } from '../../config.js'
+<script setup>
+import { computed, reactive } from 'vue'
+import { usePrimaryTheme } from '../../config.js'
 
-export default {
-  name: 'ap-toast-template',
-  mixins: [primaryThemeMixin],
-  props: {
-  	text: String,
-  	action: String,
-  	type: String,
-  	handler: {
-  		type: Function,
-  		default: () => ({})
-  	}
-  },
-  methods: {
-    init(options) {
-      if (typeof options !== 'object') return (this.text = options)
-      const { text, action, handler, type } = options
-      this.text = text
-      this.action = action
-      this.handler = handler
-      this.type = type
-    },
-  },
+defineOptions({ name: 'ap-toast-template' })
+
+const props = defineProps({
+  text: String,
+  action: String,
+  type: String,
+  handler: {
+    type: Function,
+    default: () => ({})
+  }
+})
+
+const { adsThemeStyle } = usePrimaryTheme(props)
+const overrides = reactive({})
+const getOption = (key) => {
+  return key in overrides ? overrides[key] : props[key]
 }
+
+const text = computed(() => getOption('text'))
+const action = computed(() => getOption('action'))
+const type = computed(() => getOption('type'))
+const handler = computed(() => getOption('handler'))
+
+const init = (options) => {
+  if (typeof options !== 'object') return (overrides.text = options)
+  const { text, action, handler, type } = options
+  Object.assign(overrides, { text, action, handler, type })
+}
+
+defineExpose({ init, text, action, type, handler })
 </script>
 
 <style>

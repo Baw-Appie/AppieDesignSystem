@@ -1,35 +1,35 @@
 <template lang="pug">
-button.button(:type="buttonType" :class="adsType" :style="adsThemeStyle" @click="onClick" :disabled="disabled")
+button.button(:type="buttonType" :class="adsType" :style="adsThemeStyle" :disabled="disabled")
 	slot
 </template>
 
-<script>
-import { primaryThemeMixin } from '../config.js'
+<script setup>
+import { usePrimaryTheme } from '../config.js'
 
-export default {
-	name: 'ApBigButton',
-	mixins: [primaryThemeMixin],
-	props: {
-		type: {
-			type: String,
-			default: 'default',
-			validator: (value) => {
-				return ['default', 'primary', 'success', 'info', 'warning', 'danger', 'dismiss'].includes(value)
-			}
-		},
-		buttonType: {
-			type: String,
-			default: 'submit',
-			validator: (value) => {
-				return ['submit', 'button', 'reset'].includes(value)
-			}
-		},
-		disabled: {
-			type: Boolean,
-			default: false
-		}
-	}
-}
+defineOptions({ name: 'ApBigButton' })
+
+const props = defineProps({
+  type: {
+    type: String,
+    default: 'default',
+    validator: (value) => {
+      return ['default', 'primary', 'success', 'info', 'warning', 'danger', 'dismiss'].includes(value)
+    }
+  },
+  buttonType: {
+    type: String,
+    default: 'submit',
+    validator: (value) => {
+      return ['submit', 'button', 'reset'].includes(value)
+    }
+  },
+  disabled: {
+    type: Boolean,
+    default: false
+  }
+})
+
+const { adsType, adsThemeStyle } = usePrimaryTheme(props)
 </script>
 
 <style lang="postcss" scoped>

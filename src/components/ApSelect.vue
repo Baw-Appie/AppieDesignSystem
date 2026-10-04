@@ -1,6 +1,6 @@
 <template lang="pug">
-.mainBlock(v-click-outside='clickedOutside' @keydown='handleKeydown' tabindex='0' :style="adsThemeStyle")
-    ap-input(inputType="custom" @click.native='showOptions = !showOptions' :class="showOptions ? 'focus' : ''")
+.mainBlock(v-click-outside='clickedOutside' @keydown='handleKeydown' tabindex='0' :style="adsThemeStyle" ref="root")
+    ap-input(inputType="custom" @click='showOptions = !showOptions' :class="showOptions ? 'focus' : ''")
       .flex-center.pr-6
         template(v-if="icon && !hideIconTemp")
           img.iconStyle(:src="icon+modelValue+'.svg'" :class="iconReverse ? 'iconReverse' : ''" @error="iconError")
@@ -20,156 +20,148 @@
           .px-3.py-2.text-sm.text-gray-500(v-if="!optionKeys.length") {{ noSearchResultText }}
 </template>
 
-<script>
-import { primaryThemeMixin, projectDefault } from '../config.js'
+<script setup>
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { projectDefault, usePrimaryTheme } from '../config.js'
 
-export default {
-    name: "ApSelect",
-    mixins: [primaryThemeMixin],
-    model: {
-      prop: 'modelValue',
-      event: 'update:modelValue',
-    },
-    props: {
-      modelValue: {
-        type: String,
-        required: false,
-      },
-      options: {
-        type: Object,
-        required: true,
-      },
-      placeholder: {
-        type: String,
-        required: false,
-        default: () => projectDefault('select', 'placeholder'),
-      },
-      searchable: {
-        type: Boolean,
-        default: false,
-      },
-      searchPlaceholder: {
-        type: String,
-        default: () => projectDefault('select', 'searchPlaceholder'),
-      },
-      noSearchResultText: {
-        type: String,
-        default: () => projectDefault('select', 'noSearchResultText'),
-      },
-      icon: {
-        type: String,
-        required: false,
-      },
-      iconReverse: {
-        type: Boolean,
-        required: false, 
-        default: false
-      },
-      value: {
+defineOptions({ name: 'ApSelect' })
 
-      }
-    },
-
-  data() {
-    return {
-      showOptions: false,
-      searchQuery: '',
-      hideIconTemp: false,
-      focusedOptionIndex: -1
-    };
+const props = defineProps({
+  modelValue: {
+    type: String,
+    required: false,
   },
-
-  mounted () {
-    if(this.value) this.$emit("update:modelValue", this.value)
+  options: {
+    type: Object,
+    required: true,
   },
+  placeholder: {
+    type: String,
+    required: false,
+    default: () => projectDefault('select', 'placeholder'),
+  },
+  searchable: {
+    type: Boolean,
+    default: false,
+  },
+  searchPlaceholder: {
+    type: String,
+    default: () => projectDefault('select', 'searchPlaceholder'),
+  },
+  noSearchResultText: {
+    type: String,
+    default: () => projectDefault('select', 'noSearchResultText'),
+  },
+  icon: {
+    type: String,
+    required: false,
+  },
+  iconReverse: {
+    type: Boolean,
+    required: false,
+    default: false
+  },
+  value: {
 
-  computed: {
-    optionKeys() {
-      const keys = Object.keys(this.options);
-      const query = this.searchQuery.trim().toLowerCase();
-      return this.searchable && query
-        ? keys.filter(key => String(this.options[key] ?? '').toLowerCase().includes(query))
-        : keys;
+  }
+})
+
+const emit = defineEmits(['update:modelValue', 'chosen'])
+const { adsThemeStyle } = usePrimaryTheme(props)
+const root = ref(null)
+const searchInput = ref(null)
+const showOptions = ref(false)
+const searchQuery = ref('')
+const hideIconTemp = ref(false)
+const focusedOptionIndex = ref(-1)
+
+const optionKeys = computed(() => {
+  const keys = Object.keys(props.options)
+  const query = searchQuery.value.trim().toLowerCase()
+  return props.searchable && query
+    ? keys.filter(key => String(props.options[key] ?? '').toLowerCase().includes(query))
+    : keys
+})
+
+const reset = () => {
+  emit('update:modelValue', '')
+}
+
+const handleClick = (item) => {
+  emit('update:modelValue', item)
+  emit('chosen', item)
+  showOptions.value = !showOptions.value
+  hideIconTemp.value = false
+  focusedOptionIndex.value = -1
+  if (props.searchable) root.value.focus()
+}
+
+const clickedOutside = () => {
+  showOptions.value = false
+  focusedOptionIndex.value = -1
+}
+
+const iconError = () => {
+  hideIconTemp.value = true
+}
+
+const iconErrorIndex = (event) => {
+  // 1x1 transparent GIF
+  event.target.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=='
+}
+
+const handleKeydown = (event) => {
+  if (event.isComposing || event.keyCode === 229 || (event.key === ' ' && event.target.tagName === 'INPUT')) return
+  const keys = optionKeys.value
+
+  if (!showOptions.value && (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowDown')) {
+    event.preventDefault()
+    showOptions.value = true
+    focusedOptionIndex.value = keys.length ? 0 : -1
+    return
+  }
+
+  if (!showOptions.value) return
+
+  switch (event.key) {
+  case 'ArrowDown':
+    event.preventDefault()
+    focusedOptionIndex.value = keys.length ? (focusedOptionIndex.value + 1) % keys.length : -1
+    break
+  case 'ArrowUp':
+    event.preventDefault()
+    focusedOptionIndex.value = focusedOptionIndex.value <= 0 ? keys.length - 1 : focusedOptionIndex.value - 1
+    break
+  case 'Enter':
+  case ' ':
+    event.preventDefault()
+    if (focusedOptionIndex.value >= 0 && focusedOptionIndex.value < keys.length) {
+      handleClick(keys[focusedOptionIndex.value])
     }
-  },
+    break
+  case 'Escape':
+    event.preventDefault()
+    showOptions.value = false
+    focusedOptionIndex.value = -1
+    if (props.searchable) root.value.focus()
+    break
+  }
+}
 
-  watch: {
-    showOptions(isOpen) {
-      if (!isOpen) this.searchQuery = '';
-      else if (this.searchable) this.$nextTick(() => this.$refs.searchInput?.focus());
-    },
-    optionKeys(keys) {
-      this.focusedOptionIndex = this.showOptions && keys.length ? 0 : -1;
-    }
-  },
+watch(showOptions, (isOpen) => {
+  if (!isOpen) searchQuery.value = ''
+  else if (props.searchable) nextTick(() => searchInput.value?.focus())
+})
 
-  methods: {
-    reset() {
-      this.$emit("update:modelValue", "")
-    },
+watch(optionKeys, (keys) => {
+  focusedOptionIndex.value = showOptions.value && keys.length ? 0 : -1
+})
 
-    handleClick(item) {
-      this.$emit("update:modelValue", item)
-      this.$emit("chosen", item)
-      this.showOptions = !this.showOptions
-      this.hideIconTemp = false
-      this.focusedOptionIndex = -1
-      if (this.searchable) this.$el.focus()
-    },
+onMounted(() => {
+  if (props.value) emit('update:modelValue', props.value)
+})
 
-    clickedOutside() {
-      this.showOptions = false
-      this.focusedOptionIndex = -1
-    },
-
-    iconError () {
-      this.hideIconTemp = true
-    },
-    iconErrorIndex(event) {
-      // 1x1 transparent GIF
-      event.target.src = "data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
-    },
-
-    handleKeydown(event) {
-      if (event.isComposing || event.keyCode === 229 || (event.key === ' ' && event.target.tagName === 'INPUT')) return;
-      const optionKeys = this.optionKeys;
-      
-      if (!this.showOptions && (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowDown')) {
-        event.preventDefault();
-        this.showOptions = true;
-        this.focusedOptionIndex = optionKeys.length ? 0 : -1;
-        return;
-      }
-
-      if (!this.showOptions) return;
-
-      switch (event.key) {
-        case 'ArrowDown':
-          event.preventDefault();
-          this.focusedOptionIndex = optionKeys.length ? (this.focusedOptionIndex + 1) % optionKeys.length : -1;
-          break;
-        case 'ArrowUp':
-          event.preventDefault();
-          this.focusedOptionIndex = this.focusedOptionIndex <= 0 ? optionKeys.length - 1 : this.focusedOptionIndex - 1;
-          break;
-        case 'Enter':
-        case ' ':
-          event.preventDefault();
-          if (this.focusedOptionIndex >= 0 && this.focusedOptionIndex < optionKeys.length) {
-            const selectedKey = optionKeys[this.focusedOptionIndex];
-            this.handleClick(selectedKey);
-          }
-          break;
-        case 'Escape':
-          event.preventDefault();
-          this.showOptions = false;
-          this.focusedOptionIndex = -1;
-          if (this.searchable) this.$el.focus();
-          break;
-      }
-    }
-  },
-};
+defineExpose({ reset, handleClick, clickedOutside, iconError, iconErrorIndex, handleKeydown })
 </script>
 
 <style lang="postcss" scoped>

@@ -16,18 +16,18 @@
   i.isIcon(:class="icon" v-if="icon")
 .relative-container(v-else-if="inputType == 'file'" :style="adsThemeStyle")
   .file-wrapper
-    ap-button(buttonType="button" @click="$refs['file-input'].click()") {{ selectText }}
+    ap-button(buttonType="button" @click="fileInput.click()") {{ selectText }}
     span(v-if="getSelectedFilename") {{ getSelectedFilename }}
-    input(ref="file-input" type="file" @change="fileUpdate" :multiple="multiple" :accept="accept")
+    input(ref="fileInput" type="file" @change="fileUpdate" :multiple="multiple" :accept="accept")
 .relative-container(v-else-if="inputType == 'filearea'" :style="adsThemeStyle")
-  .filearea-wrapper(@click="$refs['filearea-input'].click()" @dragover.prevent @drop.stop.prevent="fileDrop" @dragenter="fileAreaHasFileCursor = true" @dragleave="fileAreaHasFileCursor = false" :class="{ 'has-file-cursor': fileAreaHasFileCursor }")
+  .filearea-wrapper(@click="fileAreaInput.click()" @dragover.prevent @drop.stop.prevent="fileDrop" @dragenter="fileAreaHasFileCursor = true" @dragleave="fileAreaHasFileCursor = false" :class="{ 'has-file-cursor': fileAreaHasFileCursor }")
     svg.w-6.h-6(xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='1.5' stroke='currentColor' v-if="getSelectedFilename")
       path(stroke-linecap='round' stroke-linejoin='round' d='M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z')
     svg.w-6.h-6(xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='1.5' stroke='currentColor' v-else)
       path(stroke-linecap='round' stroke-linejoin='round' d='M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5')
     span(v-if="getSelectedFilename") {{ getSelectedFilename }}
     span(v-else) {{ dragText }}
-    input.hidden(ref="filearea-input" type="file" @change="fileUpdate" :multiple="multiple" :accept="accept")
+    input.hidden(ref="fileAreaInput" type="file" @change="fileUpdate" :multiple="multiple" :accept="accept")
 .flex-container.group(v-else :style="adsThemeStyle")
   .prefix-box-container(v-if="prefix")
     span.prefix {{ prefix }}
@@ -38,120 +38,120 @@
     span.suffix {{ suffix }}
 </template>
 
-<script>
-import { primaryThemeMixin, projectDefault } from '../config.js'
+<script setup>
+import { computed, onMounted, ref } from 'vue'
+import { projectDefault, usePrimaryTheme } from '../config.js'
 
-export default {
-  name: 'ApInput',
-  mixins: [primaryThemeMixin],
-  data() {
-    return {
-      fileAreaHasFileCursor: false
-    }
-  },
-  model: {
-    prop: 'modelValue',
-    event: 'update:modelValue',
-  },
-  props: {
-    type: {
-      type: String,
-      default: 'default',
-      validator: (value) => {
-        return ['default', 'primary', 'success', 'info', 'warning', 'danger', 'dismiss'].includes(value.split(" ")[0])
-      }
-    },
-    placeholder: {
-      type: String,
-      default: ''
-    },
-    name: {
-      type: String,
-      default: ''
-    },
-    inputType: {
-      type: String,
-      default: 'text'
-    },
-    radioValue: {
-      default: ''
-    },
-    modelValue: {
-      default: ''
-    },
-    icon: {
-      type: String,
-      default: undefined
-    },
-    disabled: {
-      type: Boolean,
-      default: false
-    },
-    multiple: {
-      type: Boolean,
-      default: false
-    },
-    tabindex: {
-      default: undefined
-    },
-    autocomplete: {
-      type: String,
-      default: undefined
-    },
-    prefix: {
-      type: String,
-      default: undefined
-    },
-    suffix: {
-      type: String,
-      default: undefined
-    },
-    accept: {
-      type: String,
-      default: undefined
-    },
-    selectText: {
-      type: String,
-      default: () => projectDefault('input', 'selectText')
-    },
-    dragText: {
-      type: String,
-      default: () => projectDefault('input', 'dragText')
-    },
-    value: {
+defineOptions({ name: 'ApInput' })
 
+const props = defineProps({
+  type: {
+    type: String,
+    default: 'default',
+    validator: (value) => {
+      return ['default', 'primary', 'success', 'info', 'warning', 'danger', 'dismiss'].includes(value.split(" ")[0])
     }
   },
-  mounted() {
-    if (this.value) this.$emit("update:modelValue", this.value)
+  placeholder: {
+    type: String,
+    default: ''
   },
-  computed: {
-    getSelectedFilename() {
-      if (this.modelValue instanceof FileList) return Array.from(this.modelValue).map(v => v.name).join(", ")
-      if (this.modelValue instanceof File) return this.modelValue.name
-    },
+  name: {
+    type: String,
+    default: ''
   },
-  methods: {
-    fileDrop(event) {
-      const file = this.multiple ? event.dataTransfer.files : event.dataTransfer.files[0]
-      this.$emit('update:modelValue', event.dataTransfer.files[0])
-      this.$emit('change', event)
-      this.fileAreaHasFileCursor = false
-    },
-    fileUpdate(event) {
-      const file = this.multiple ? event.target.files : event.target.files[0]
-      this.$emit('update:modelValue', file)
-      this.$emit('change', event)
-    },
-    focus() {
-      this.$refs['inputRef'].focus()
-    },
-    updateValue(newValue) {
-      this.$emit("change", newValue)
-      this.$emit("update:modelValue", newValue)
-    }
+  inputType: {
+    type: String,
+    default: 'text'
+  },
+  radioValue: {
+    default: ''
+  },
+  modelValue: {
+    default: ''
+  },
+  icon: {
+    type: String,
+    default: undefined
+  },
+  disabled: {
+    type: Boolean,
+    default: false
+  },
+  multiple: {
+    type: Boolean,
+    default: false
+  },
+  tabindex: {
+    default: undefined
+  },
+  autocomplete: {
+    type: String,
+    default: undefined
+  },
+  prefix: {
+    type: String,
+    default: undefined
+  },
+  suffix: {
+    type: String,
+    default: undefined
+  },
+  accept: {
+    type: String,
+    default: undefined
+  },
+  selectText: {
+    type: String,
+    default: () => projectDefault('input', 'selectText')
+  },
+  dragText: {
+    type: String,
+    default: () => projectDefault('input', 'dragText')
+  },
+  value: {
+
   }
+})
+
+const emit = defineEmits()
+const { adsType, adsThemeStyle } = usePrimaryTheme(props)
+const fileAreaHasFileCursor = ref(false)
+const inputRef = ref(null)
+const fileInput = ref(null)
+const fileAreaInput = ref(null)
+
+const getSelectedFilename = computed(() => {
+  if (props.modelValue instanceof FileList) return Array.from(props.modelValue).map(file => file.name).join(', ')
+  if (props.modelValue instanceof File) return props.modelValue.name
+})
+
+const fileDrop = (event) => {
+  emit('update:modelValue', event.dataTransfer.files[0])
+  emit('change', event)
+  fileAreaHasFileCursor.value = false
 }
+
+const fileUpdate = (event) => {
+  const file = props.multiple ? event.target.files : event.target.files[0]
+  emit('update:modelValue', file)
+  emit('change', event)
+}
+
+const focus = () => {
+  inputRef.value.focus()
+}
+
+const updateValue = (newValue) => {
+  emit('change', newValue)
+  emit('update:modelValue', newValue)
+}
+
+onMounted(() => {
+  if (props.value) emit('update:modelValue', props.value)
+})
+
+defineExpose({ focus, updateValue, fileDrop, fileUpdate })
 </script>
 
 <style lang="postcss" scoped>

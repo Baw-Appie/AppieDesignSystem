@@ -3,55 +3,47 @@
   slot
 </template>
 
-<script>
-export default {
-  name: 'ApTabsItem',
-  props: {
-    label: [String, Number],
-    value: [String, Number],
-    active: Boolean,
-    hidden: Boolean,
-    icon: Object,
-  },
-  data () {
-    return {
-      isActive: this.$parent.prerender,
-    }
-  },
-  mounted() {
-    if (!this.inGroup()) return console.error(`Can't find ApTabs`)
-    this.updateSubscription()
-    this._group.appendSubscriber(this.updateSubscription.bind(this))
-    this._group.children.push(this)
-  },
-  watch: {
-    title() {
-      this._group.appendTabs(false)
-    },
-    value() {
-      this._group.appendTabs(false)
-    },
-    hidden() {
-      this._group.appendTabs(false)
-    },
-  },
-  methods: {
-    inGroup() {
-      let parent = this.$parent
-      while (parent) {
-        if (parent.$options.name === 'ApTabs') {
-          this._group = parent
-          return true
-        }
-        parent = parent.$parent
-      }
-      return false
-    },
-    updateSubscription() {
-      this.isActive = this._group.isSelected(this.value)
-    },
-  },
+<script setup>
+import { inject, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { AP_TABS_KEY } from './tabs.js'
+
+defineOptions({ name: 'ApTabsItem' })
+
+const props = defineProps({
+  label: [String, Number],
+  value: [String, Number],
+  active: Boolean,
+  hidden: Boolean,
+  icon: Object,
+})
+
+const group = inject(AP_TABS_KEY, null)
+const isActive = ref(group?.prerender.value || false)
+const inGroup = () => group !== null
+
+const updateSubscription = () => {
+  isActive.value = group?.isSelected(props.value) || false
 }
+
+onMounted(() => {
+  if (!inGroup()) {
+    console.error("Can't find ApTabs")
+    return
+  }
+  updateSubscription()
+  group.registerTab(props, updateSubscription)
+})
+
+onBeforeUnmount(() => {
+  group?.unregisterTab(props, updateSubscription)
+})
+
+watch(
+  () => [props.label, props.value, props.hidden, props.icon, props.active],
+  () => group?.appendTabs(false),
+)
+
+defineExpose({ inGroup, updateSubscription })
 </script>
 
 <style lang="postcss" scoped>

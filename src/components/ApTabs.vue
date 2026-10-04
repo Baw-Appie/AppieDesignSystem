@@ -10,59 +10,86 @@ div
     slot
 </template>
 
-<script>
-export default {
-  name: 'ApTabs',
-  data: () => ({
-    titles: [],
-    selected: '',
-    subscribers: [],
-    children: [],
-  }),
-  props: {
-    disabled: Boolean,
-    prerender: {
-      type: Boolean,
-      default: false,
-    },
+<script setup>
+import { computed, onBeforeUnmount, onMounted, provide, ref } from 'vue'
+import { AP_TABS_KEY } from './tabs.js'
+
+defineOptions({ name: 'ApTabs' })
+
+const props = defineProps({
+  disabled: Boolean,
+  prerender: {
+    type: Boolean,
+    default: false,
   },
-  mounted() {
-    this.appendTabs(true)
-  },
-  methods: {
-    appendTabs(defaultSetting) {
-      this.titles = []
-      this.titles = this.children.map(item => {
-        const { label, value, active, icon, hidden } = item
-        return { label, value, active, icon, hidden }
-      })
-      const activeTab = this.titles.find(item => this.selected == item.value)
-      if (activeTab) {
-        this.select(activeTab, defaultSetting)
-        return
-      }
-      this.select(this.titles[0], defaultSetting)
-    },
-    appendSubscriber(handler) {
-      this.subscribers.push(handler)
-    },
-    isSelected(value) {
-      return value === this.selected
-    },
-    select(item, defaultSetting = false) {
-      if (this.disabled && !defaultSetting) return
-      const { value, label } = item
-      if (!defaultSetting && this.selected !== item.value) {
-        this.$emit('label-selected', { label, value })
-      }
-      this.selected = item.value
-      this.subscribers.forEach(func => {
-        if (typeof func !== 'function') return
-        func()
-      })
-    },
-  },
+})
+
+const emit = defineEmits(['label-selected'])
+const titles = ref([])
+const selected = ref('')
+const subscribers = []
+const children = []
+let mounted = false
+
+const isSelected = (value) => value === selected.value
+
+const select = (item, defaultSetting = false) => {
+  if (!item || (props.disabled && !defaultSetting)) return
+  const { value, label } = item
+  if (!defaultSetting && selected.value !== value) {
+    emit('label-selected', { label, value })
+  }
+  selected.value = value
+  subscribers.forEach(handler => {
+    if (typeof handler === 'function') handler()
+  })
 }
+
+const appendTabs = (defaultSetting) => {
+  titles.value = children.map(item => {
+    const { label, value, active, icon, hidden } = item
+    return { label, value, active, icon, hidden }
+  })
+  const activeTab = titles.value.find(item => selected.value == item.value)
+  select(activeTab || titles.value[0], defaultSetting)
+}
+
+const appendSubscriber = (handler) => {
+  subscribers.push(handler)
+}
+
+const registerTab = (item, handler) => {
+  children.push(item)
+  appendSubscriber(handler)
+  if (mounted) appendTabs(false)
+}
+
+const unregisterTab = (item, handler) => {
+  const childIndex = children.indexOf(item)
+  if (childIndex !== -1) children.splice(childIndex, 1)
+  const subscriberIndex = subscribers.indexOf(handler)
+  if (subscriberIndex !== -1) subscribers.splice(subscriberIndex, 1)
+  if (mounted) appendTabs(false)
+}
+
+provide(AP_TABS_KEY, {
+  prerender: computed(() => props.prerender),
+  isSelected,
+  appendTabs,
+  registerTab,
+  unregisterTab,
+})
+
+onMounted(() => {
+  mounted = true
+  appendTabs(true)
+})
+
+onBeforeUnmount(() => {
+  mounted = false
+})
+
+defineExpose({ appendTabs, appendSubscriber, isSelected, select })
 </script>
 
 <style lang="postcss" scoped>

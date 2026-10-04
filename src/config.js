@@ -1,4 +1,4 @@
-import { inject } from 'vue'
+import { computed, inject } from 'vue'
 import { createPrimaryStyle } from './theme.js'
 
 export const ADS_CONFIG_KEY = Symbol('ADS_CONFIG')
@@ -38,7 +38,7 @@ export const DEFAULTS = {
   },
 }
 
-export function createADSConfig(options = {}) {
+export const createADSConfig = (options = {}) => {
   const defaultOverrides = Object.fromEntries(Object.entries(DEFAULTS).map(([group, values]) => [
     group,
     Object.fromEntries(
@@ -61,31 +61,24 @@ export function createADSConfig(options = {}) {
 
 const fallbackConfig = createADSConfig()
 
-export function projectDefault(group, key) {
+export const projectDefault = (group, key) => {
   return inject(ADS_CONFIG_KEY, fallbackConfig).defaults[group][key]
 }
 
-export function appConfig(app) {
+export const appConfig = (app) => {
   return app._context.provides[ADS_CONFIG_KEY] || fallbackConfig
 }
 
-export function normalizePrimaryType(type) {
+export const normalizePrimaryType = (type) => {
   return typeof type === 'string' ? type.replace(/^primary(?= |$)/, 'default') : type
 }
 
-export const primaryThemeMixin = {
-  inject: {
-    adsConfig: {
-      from: ADS_CONFIG_KEY,
-      default: () => fallbackConfig,
-    },
-  },
-  computed: {
-    adsThemeStyle() {
-      return this.adsConfig.themeStyle
-    },
-    adsType() {
-      return normalizePrimaryType(this.type)
-    },
-  },
+export const useADSConfig = () => inject(ADS_CONFIG_KEY, fallbackConfig)
+
+export const usePrimaryTheme = (props = {}) => {
+  const adsConfig = useADSConfig()
+  const adsThemeStyle = computed(() => adsConfig.themeStyle)
+  const adsType = computed(() => normalizePrimaryType(props.type))
+
+  return { adsConfig, adsThemeStyle, adsType }
 }
