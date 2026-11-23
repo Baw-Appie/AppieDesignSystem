@@ -21,7 +21,7 @@ function mouseY(event) {
   else return null
 }
 
-function createListener(value, vue) {
+function createListener(targetEl, vue) {
   return async (event) => {
     event.preventDefault()
     event.stopPropagation()
@@ -31,8 +31,12 @@ function createListener(value, vue) {
       menu.setAttribute('style', 'opacity: 0; visibility: hidden')
     }
 
+    // 리스너 생성 시점의 값이 아니라, updated 훅에서 갱신된 최신 값을 사용한다.
+    const binding = BoundContextMenus.get(targetEl)
+    if (!binding) return
+
     const content = {
-      menus: value,
+      menus: binding.value,
       mouseX: mouseX(event),
       mouseY: mouseY(event)
     }
@@ -47,23 +51,26 @@ function createListener(value, vue) {
 
 function bind(vue) {
   return (el, { value }) => {
-    const listener = createListener(value, vue)
-    BoundContextMenus.set(el, listener)
+    const listener = createListener(el, vue)
+    BoundContextMenus.set(el, { listener, value })
     el.addEventListener("contextmenu", listener)
   }
 }
 
 function unbind(vue) {
   return (el) => {
-    let listener = BoundContextMenus.get(el)
-    if (listener) el.removeEventListener("contextmenu", listener)
+    const binding = BoundContextMenus.get(el)
+    if (binding) el.removeEventListener("contextmenu", binding.listener)
     BoundContextMenus.delete(el)
   }
 }
 
 function update(vue) {
   return (el, { value, oldValue }) => {
+    if (value === oldValue) return
 
+    const binding = BoundContextMenus.get(el)
+    if (binding) binding.value = value
   }
 }
 

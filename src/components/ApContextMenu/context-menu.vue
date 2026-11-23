@@ -39,8 +39,14 @@ const contextMenuLocationStyle = computed(() => {
     top: `${props.mouseY}px`,
     left: `${props.mouseX}px`,
   }
-  if (props.mouseX + rem2px(15) > window.innerWidth) result.left = `${props.mouseX - rem2px(14)}px`
-  if (props.mouseY + rem2px(16) > window.innerHeight) result.top = `${props.mouseY - rem2px(16)}px`
+
+  // mouseX/Y는 페이지 좌표(pageX/Y)이므로, 뷰포트 경계와 비교할 때는 스크롤 양을 빼서 뷰포트 좌표로 변환한다.
+  // 메뉴 자체는 absolute 배치이므로 top/left에는 페이지 좌표를 그대로 사용한다.
+  const viewportX = props.mouseX - window.scrollX
+  const viewportY = props.mouseY - window.scrollY
+
+  if (viewportX + rem2px(15) > window.innerWidth) result.left = `${props.mouseX - rem2px(14)}px`
+  if (viewportY + rem2px(16) > window.innerHeight) result.top = `${props.mouseY - rem2px(16)}px`
   return result
 })
 
