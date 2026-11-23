@@ -61,7 +61,7 @@ const emit = defineEmits(['update:page'])
 const pageNum = ref(0)
 
 const pageCount = computed(() => {
-  const listLen = props.listLength || props.listArray?.length
+  const listLen = props.listLength || props.listArray?.length || 0
   const listSize = props.pageSize
   let page = Math.floor(listLen / listSize)
   if (listLen % listSize > 0) page += 1
@@ -70,10 +70,20 @@ const pageCount = computed(() => {
 
 const getPaginatedData = computed(() => {
   if (props.paginatedData) return props.paginatedData
+  if (!props.listArray) return []
   const start = pageNum.value * props.pageSize
   const end = start + props.pageSize
   return props.listArray.slice(start, end)
 })
+
+// 페이지 번호를 0 ~ (pageCount - 1) 범위로 맞춘다.
+// 데이터가 아직 없거나 비어 있을 때(pageCount 0)는 상한을 두지 않아
+// 서버 페이징에서 로딩 중 listLength가 잠시 비어도 페이지가 0으로 초기화되지 않는다.
+const clampPage = (value) => {
+  const page = Math.max(Number.isFinite(value) ? Math.floor(value) : 0, 0)
+  if (pageCount.value === 0) return page
+  return Math.min(page, pageCount.value - 1)
+}
 
 const nextPage = () => {
   if (pageNum.value >= pageCount.value - 1) return
@@ -86,7 +96,12 @@ const prevPage = () => {
 }
 
 watch(() => props.page, (newValue) => {
-  pageNum.value = newValue
+  pageNum.value = clampPage(newValue)
+}, { immediate: true })
+
+watch(pageCount, () => {
+  const page = clampPage(pageNum.value)
+  if (page !== pageNum.value) pageNum.value = page
 })
 
 watch(pageNum, (newValue) => {
