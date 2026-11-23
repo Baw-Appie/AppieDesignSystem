@@ -50,8 +50,12 @@ const appendTabs = (defaultSetting) => {
     const { label, value, active, icon, hidden } = item
     return { label, value, active, icon, hidden }
   })
-  const activeTab = titles.value.find(item => selected.value == item.value)
-  select(activeTab || titles.value[0], defaultSetting)
+  const currentTab = titles.value.find(item => selected.value == item.value)
+  const activeTab = titles.value.find(item => item.active)
+  const nextTab = defaultSetting
+    ? activeTab || currentTab
+    : currentTab || activeTab
+  select(nextTab || titles.value[0], defaultSetting)
 }
 
 const appendSubscriber = (handler) => {
@@ -125,8 +129,8 @@ defineExpose({ appendTabs, appendSubscriber, isSelected, select })
         height: 3px;
     }
     & .icon {
-        width: .14rem;
-        height: .14rem;
+        width: 1rem;
+        height: 1rem;
         margin-right: .3rem;
     }
     &:not(.active):hover {
