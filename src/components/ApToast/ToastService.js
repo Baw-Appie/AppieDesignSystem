@@ -25,15 +25,24 @@ const insertToArea = (area, el, id) => {
   }, 20)
 }
 
-const destroyToast = (id, all) => {
-  const el = all ? initArea() : document.querySelector(`#ap-toast-${id}`)
-  if (!el) return
+const removeToastElement = (el) => {
+  if (!el || el.classList.contains('closing')) return
   // el.setAttribute('style', 'opacity: 0; visibility: hidden')
   el.classList.add('closing')
   const timer = setTimeout(() => {
-    el.parentElement.removeChild(el)
+    el.remove()
     clearTimeout(timer)
   }, 500)
+}
+
+const destroyToast = (id) => {
+  removeToastElement(document.querySelector(`#ap-toast-${id}`))
+}
+
+const destroyAllToasts = () => {
+  const area = document.querySelector('.ap-toast-area')
+  if (!area) return
+  Array.from(area.children).forEach(removeToastElement)
 }
 
 const createToast = async (options, vue) => {
@@ -84,7 +93,7 @@ const hooks = (vue) => ({
   },
 
   closeAll() {
-    destroyToast(0, true)
+    destroyAllToasts()
   },
 })
 
