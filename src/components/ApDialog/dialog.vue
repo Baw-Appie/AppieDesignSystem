@@ -66,12 +66,9 @@ const props = defineProps({
     type: Function,
     default: () => {}
   },
-  el: {
-    type: Object,
-  }
 })
 
-const emit = defineEmits(['update:active'])
+const emit = defineEmits(['update:active', 'closed'])
 const adsConfig = useADSConfig()
 const active = ref(false)
 const formData = reactive({})
@@ -87,8 +84,9 @@ const selectPlaceholder = (form) => {
 const dismiss = () => {
   emit('update:active', false)
   active.value = false
+  // 닫힘 애니메이션이 끝난 뒤 closed를 알린다. DialogService는 이를 받아 render(null, el)로 언마운트한다.
   setTimeout(() => {
-    props.el?.remove()
+    emit('closed')
   }, 150)
 }
 

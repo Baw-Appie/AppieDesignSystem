@@ -14,11 +14,13 @@ const props = defineProps({
   menus: Array,
   mouseX: Number,
   mouseY: Number,
-  el: Object,
 })
 
+const emit = defineEmits(['close'])
+
+// 실제 언마운트(render(null, el))와 DOM 제거는 ContextMenuService가 close 이벤트를 받아 처리한다.
 const removeContextMenu = () => {
-  props.el.remove()
+  emit('close')
 }
 
 const handleClick = (item) => {

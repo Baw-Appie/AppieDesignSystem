@@ -9,6 +9,21 @@ const directiveHooks = {
 
 const BoundContextMenus = new Map()
 
+// 현재 열려 있는 컨텍스트 메뉴의 컨테이너 엘리먼트 목록
+const OpenedContextMenus = new Set()
+
+// render(null, el)로 언마운트해야 beforeUnmount 훅(v-click-outside의 document 리스너 해제 등)이 실행된다.
+function destroyContextMenu(el) {
+  if (!OpenedContextMenus.has(el)) return
+  OpenedContextMenus.delete(el)
+  render(null, el)
+  el.remove()
+}
+
+function destroyAllContextMenus() {
+  Array.from(OpenedContextMenus).forEach(destroyContextMenu)
+}
+
 function mouseX(event) {
   if (event.pageX) return event.pageX;
   if (event.clientX) return event.clientX + (document.documentElement.scrollLeft || document.body.scrollLeft)
@@ -26,10 +41,9 @@ function createListener(targetEl, vue) {
     event.preventDefault()
     event.stopPropagation()
 
-    const openedMenus = document.querySelectorAll(".context-menu")
-    for(let menu of openedMenus) {
-      menu.setAttribute('style', 'opacity: 0; visibility: hidden')
-    }
+    // 우클릭은 click 이벤트를 발생시키지 않아 기존 메뉴의 click-outside가 동작하지 않으므로,
+    // 새 메뉴를 열기 전에 기존 메뉴를 직접 언마운트한다.
+    destroyAllContextMenus()
 
     // 리스너 생성 시점의 값이 아니라, updated 훅에서 갱신된 최신 값을 사용한다.
     const binding = BoundContextMenus.get(targetEl)
@@ -41,10 +55,13 @@ function createListener(targetEl, vue) {
       mouseY: mouseY(event)
     }
 
-    let el = document.createElement('div')
-    let instance = h(ContextMenu, Object.assign(content, { el }))
+    const el = document.createElement('div')
+    const instance = h(ContextMenu, Object.assign(content, {
+      onClose: () => destroyContextMenu(el),
+    }))
     instance.appContext = vue._context
-    ;render(instance, el)
+    OpenedContextMenus.add(el)
+    render(instance, el)
     window.document.body.appendChild(el)
   }
 }

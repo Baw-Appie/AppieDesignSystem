@@ -25,11 +25,21 @@ const insertToArea = (area, el, id) => {
   }, 20)
 }
 
+// 토스트 루트 엘리먼트 → render()에 사용한 컨테이너
+// 루트 엘리먼트만 토스트 영역으로 옮겨 붙이므로, 언마운트하려면 원래 컨테이너가 필요하다.
+const ToastContainers = new WeakMap()
+
 const removeToastElement = (el) => {
   if (!el || el.classList.contains('closing')) return
   // el.setAttribute('style', 'opacity: 0; visibility: hidden')
   el.classList.add('closing')
   const timer = setTimeout(() => {
+    const container = ToastContainers.get(el)
+    if (container) {
+      // render(null, container)는 beforeUnmount 훅을 실행하고, 영역에 붙어 있는 루트 엘리먼트도 함께 제거한다.
+      ToastContainers.delete(el)
+      render(null, container)
+    }
     el.remove()
     clearTimeout(timer)
   }, 500)
@@ -51,6 +61,7 @@ const createToast = async (options, vue) => {
   childTree.appContext = vue._context
   const div = document.createElement('div')
   render(childTree, div)
+  ToastContainers.set(childTree.el, div)
   instance = proxyRefs(childTree.component.exposed)
   insertToArea(initArea(), childTree.el, childTree.component.uid)
   instance.close = () => destroyToast(childTree.component.uid)
