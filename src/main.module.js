@@ -1,7 +1,6 @@
 import "./main.module.css";
-import { inject } from "vue";
 import vClickOutside from "v-click-outside"
-import { ADS_CONFIG_KEY, createADSConfig } from './config.js'
+import { ADS_CONFIG_KEY, ADS_CURRENT_APP_KEY, createADSConfig } from './config.js'
 
 import ApButton from './components/ApButton.vue'
 import ApBigButton from './components/ApBigButton.vue'
@@ -59,12 +58,8 @@ export default {
       app.component(component.name, component);
     });
 
-    app.provide('__ADS_CURRENT_APP__', app)
+    app.provide(ADS_CURRENT_APP_KEY, app)
   }
-}
-
-export function _useADSCurrentApp() {
-  return inject('__ADS_CURRENT_APP__')
 }
 
 export { useDialog } from './components/ApDialog/DialogService.js'

@@ -1219,9 +1219,9 @@
 import { computed, onMounted, provide, reactive, ref } from 'vue'
 import colors from 'tailwindcss/colors'
 import pkg from '../package.json'
-import { ADS_CONFIG_KEY, DEFAULTS } from './config.js'
+import { ADS_CONFIG_KEY, DEFAULTS, _useADSCurrentApp } from './config.js'
 import { createPrimaryStyle } from './theme.js'
-import { _useADSCurrentApp, useToast } from './main.module.js'
+import { useToast } from './main.module.js'
 import { discoverDesignSystem } from './demo/introspector.js'
 import {
   composeResolvedProps,

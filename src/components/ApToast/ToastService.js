@@ -1,7 +1,6 @@
-import { _useADSCurrentApp } from '../../main.module.js'
 import Toast from './toast.vue'
 import { h, proxyRefs, render } from 'vue'
-import { appConfig } from '../../config.js'
+import { _useADSCurrentApp, appConfig } from '../../config.js'
 
 const initArea = () => {
   const area = document.querySelector('.ap-toast-area')

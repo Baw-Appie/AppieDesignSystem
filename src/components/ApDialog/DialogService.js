@@ -1,4 +1,4 @@
-import { _useADSCurrentApp } from '../../main.module.js'
+import { _useADSCurrentApp } from '../../config.js'
 import Dialog from './dialog.vue'
 import { h, render } from 'vue'
 

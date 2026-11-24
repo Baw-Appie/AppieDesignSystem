@@ -2,6 +2,7 @@ import { computed, inject } from 'vue'
 import { createPrimaryStyle } from './theme.js'
 
 export const ADS_CONFIG_KEY = Symbol('ADS_CONFIG')
+export const ADS_CURRENT_APP_KEY = Symbol('ADS_CURRENT_APP')
 
 export const DEFAULTS = {
   dialog: {
@@ -74,6 +75,8 @@ export const normalizePrimaryType = (type) => {
 }
 
 export const useADSConfig = () => inject(ADS_CONFIG_KEY, fallbackConfig)
+
+export const _useADSCurrentApp = () => inject(ADS_CURRENT_APP_KEY)
 
 export const usePrimaryTheme = (props = {}) => {
   const adsConfig = useADSConfig()
