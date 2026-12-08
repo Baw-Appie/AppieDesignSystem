@@ -11,7 +11,7 @@ ap-modal(v-show="active")
           span {{ form.label }}
       template(v-else)
         p.form-label {{ form.label }}
-        ap-select(v-if="form.inputType == 'select'" :placeholder="selectPlaceholder(form)" v-model="formData[form.id]" :options="form.options")
+        ap-select(v-if="form.inputType == 'select'" :placeholder="selectPlaceholder(form)" v-model="formData[form.id]" :options="form.options" :items="form.items")
         ap-input(v-else :inputType="form.inputType || 'text'" :type="form.type || 'default'" :placeholder="form.placeholder || ''" v-model="formData[form.id]")
   template(#footer)
     .button-flex

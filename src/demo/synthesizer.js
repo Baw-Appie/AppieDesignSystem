@@ -116,13 +116,13 @@ export function synthesizeInitialState(entry, activeDefaults = {}) {
 }
 
 function synthesizeSampleStructuredValue(entry, prop) {
-  if (prop.name === 'options' && prop.types.includes('Object')) {
-    return {
-      starter: 'Starter Workspace (무료)',
-      pro: 'Pro Design System (추천)',
-      enterprise: 'Enterprise Cloud (무제한)',
-      custom: 'Custom Dedicated Cluster',
-    }
+  if (entry.id === 'ap-select' && prop.name === 'items') {
+    return [
+      { value: 'starter', label: 'Starter Workspace (무료)' },
+      { value: 'pro', label: 'Pro Design System (추천)' },
+      { value: 'enterprise', label: 'Enterprise Cloud (무제한)' },
+      { value: 'custom', label: 'Custom Dedicated Cluster' },
+    ]
   }
 
   if (prop.name === 'listArray') {

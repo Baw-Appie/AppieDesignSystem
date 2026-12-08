@@ -2,9 +2,9 @@
 .mainBlock(v-click-outside='clickedOutside' @keydown='handleKeydown' tabindex='0' :style="adsThemeStyle" ref="root")
     ap-input(inputType="custom" @click='showOptions = !showOptions' :class="showOptions ? 'focus' : ''")
       .flex-center.pr-6
-        template(v-if="icon && !hideIconTemp")
-          img.iconStyle(:src="icon+modelValue+'.svg'" :class="iconReverse ? 'iconReverse' : ''" @error="iconError")
-        span.truncate {{ modelValue && modelValue != "" && options[modelValue] ? options[modelValue] : placeholder }}
+        template(v-if="selectedItem?.icon && !hideIconTemp")
+          img.iconStyle(:src="selectedItem.icon" :class="iconReverse ? 'iconReverse' : ''" @error="iconError")
+        span.truncate {{ selectedItem?.label || placeholder }}
     .downIcon(:class="showOptions ? 'rotate' : ''")
       svg(aria-hidden='true' focusable='false' role='img' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512')
         path(fill='currentColor' d='M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z')
@@ -12,12 +12,13 @@
       .popup(v-show='showOptions' style="top: 110%; z-index: 5000;")
         ap-input.mb-2(v-if="searchable" ref="searchInput" v-model="searchQuery" :placeholder="searchPlaceholder" autocomplete="off")
         .itemList(style="max-height: 15rem; overflow-y: scroll;")
-          .itemStyle(v-for='(key, index) in optionKeys' :key='key' @click='handleClick(key)' :class="{ 'focused': index === focusedOptionIndex }")
+          .itemStyle(v-for='(item, index) in filteredItems' :key='item.value' @click='handleClick(item.value)' :class="{ 'focused': index === focusedOptionIndex }")
             .flex-center
-              template(v-if="icon")
-                img.iconStyle(:src="icon+key+'.svg'" :class="iconReverse ? 'iconReverse' : ''" @error="iconErrorIndex")
-              span.truncate {{ options[key] || "&nbsp;" }}
-          .px-3.py-2.text-sm.text-gray-500(v-if="!optionKeys.length") {{ noSearchResultText }}
+              template(v-if="hasIcons")
+                img.iconStyle(v-if="item.icon" :src="item.icon" :class="iconReverse ? 'iconReverse' : ''" @error="iconErrorIndex")
+                span.iconStyle(v-else)
+              span.truncate {{ item.label || "&nbsp;" }}
+          .px-3.py-2.text-sm.text-gray-500(v-if="!filteredItems.length") {{ noSearchResultText }}
 </template>
 
 <script setup>
@@ -28,12 +29,18 @@ defineOptions({ name: 'ApSelect' })
 
 const props = defineProps({
   modelValue: {
-    type: String,
+    type: [String, Number],
     required: false,
   },
+  // [{ value, label, icon }] 형태의 목록. 지정하면 options / icon 대신 사용한다.
+  items: {
+    type: Array,
+    required: false,
+  },
+  // { [value]: label } 형태의 레거시 목록. items가 없을 때만 사용한다.
   options: {
     type: Object,
-    required: true,
+    required: false,
   },
   placeholder: {
     type: String,
@@ -52,6 +59,7 @@ const props = defineProps({
     type: String,
     default: () => projectDefault('select', 'noSearchResultText'),
   },
+  // 레거시 options 전용: icon + value + '.svg' 경로의 아이콘을 표시한다.
   icon: {
     type: String,
     required: false,
@@ -75,12 +83,32 @@ const searchQuery = ref('')
 const hideIconTemp = ref(false)
 const focusedOptionIndex = ref(-1)
 
-const optionKeys = computed(() => {
-  const keys = Object.keys(props.options)
+const normalizedItems = computed(() => {
+  if (props.items) {
+    return props.items.map(item => ({
+      value: item.value,
+      label: item.label,
+      icon: item.icon,
+    }))
+  }
+
+  const options = props.options || {}
+  return Object.keys(options).map(key => ({
+    value: key,
+    label: options[key],
+    icon: props.icon ? props.icon + key + '.svg' : undefined,
+  }))
+})
+
+const selectedItem = computed(() => normalizedItems.value.find(item => item.value === props.modelValue))
+
+const hasIcons = computed(() => normalizedItems.value.some(item => item.icon))
+
+const filteredItems = computed(() => {
   const query = searchQuery.value.trim().toLowerCase()
-  return props.searchable && query
-    ? keys.filter(key => String(props.options[key] ?? '').toLowerCase().includes(query))
-    : keys
+  if (!props.searchable || !query) return normalizedItems.value
+
+  return normalizedItems.value.filter(item => String(item.label ?? '').toLowerCase().includes(query))
 })
 
 const reset = () => {
@@ -91,7 +119,6 @@ const handleClick = (item) => {
   emit('update:modelValue', item)
   emit('chosen', item)
   showOptions.value = !showOptions.value
-  hideIconTemp.value = false
   focusedOptionIndex.value = -1
   if (props.searchable) root.value.focus()
 }
@@ -112,12 +139,12 @@ const iconErrorIndex = (event) => {
 
 const handleKeydown = (event) => {
   if (event.isComposing || event.keyCode === 229 || (event.key === ' ' && event.target.tagName === 'INPUT')) return
-  const keys = optionKeys.value
+  const items = filteredItems.value
 
   if (!showOptions.value && (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowDown')) {
     event.preventDefault()
     showOptions.value = true
-    focusedOptionIndex.value = keys.length ? 0 : -1
+    focusedOptionIndex.value = items.length ? 0 : -1
     return
   }
 
@@ -126,17 +153,17 @@ const handleKeydown = (event) => {
   switch (event.key) {
   case 'ArrowDown':
     event.preventDefault()
-    focusedOptionIndex.value = keys.length ? (focusedOptionIndex.value + 1) % keys.length : -1
+    focusedOptionIndex.value = items.length ? (focusedOptionIndex.value + 1) % items.length : -1
     break
   case 'ArrowUp':
     event.preventDefault()
-    focusedOptionIndex.value = focusedOptionIndex.value <= 0 ? keys.length - 1 : focusedOptionIndex.value - 1
+    focusedOptionIndex.value = focusedOptionIndex.value <= 0 ? items.length - 1 : focusedOptionIndex.value - 1
     break
   case 'Enter':
   case ' ':
     event.preventDefault()
-    if (focusedOptionIndex.value >= 0 && focusedOptionIndex.value < keys.length) {
-      handleClick(keys[focusedOptionIndex.value])
+    if (focusedOptionIndex.value >= 0 && focusedOptionIndex.value < items.length) {
+      handleClick(items[focusedOptionIndex.value].value)
     }
     break
   case 'Escape':
@@ -153,8 +180,12 @@ watch(showOptions, (isOpen) => {
   else if (props.searchable) nextTick(() => searchInput.value?.focus())
 })
 
-watch(optionKeys, (keys) => {
-  focusedOptionIndex.value = showOptions.value && keys.length ? 0 : -1
+watch(filteredItems, (items) => {
+  focusedOptionIndex.value = showOptions.value && items.length ? 0 : -1
+})
+
+watch(() => selectedItem.value?.icon, () => {
+  hideIconTemp.value = false
 })
 
 onMounted(() => {
