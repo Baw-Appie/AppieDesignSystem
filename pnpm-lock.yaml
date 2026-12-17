@@ -7,13 +7,6 @@ settings:
 importers:
 
   .:
-    dependencies:
-      v-click-outside:
-        specifier: ^3.2.0
-        version: 3.2.0
-      xss:
-        specifier: ^1.0.15
-        version: 1.0.15
     devDependencies:
       '@tailwindcss/forms':
         specifier: ^0.5.8
@@ -45,6 +38,9 @@ importers:
       tailwindcss:
         specifier: ^3.4.10
         version: 3.4.19
+      v-click-outside:
+        specifier: ^3.2.0
+        version: 3.2.0
       vite:
         specifier: ^5.4.2
         version: 5.4.21
@@ -54,6 +50,9 @@ importers:
       vue:
         specifier: ^3.4.38
         version: 3.5.42
+      xss:
+        specifier: ^1.0.15
+        version: 1.0.15
 
 packages:
 
