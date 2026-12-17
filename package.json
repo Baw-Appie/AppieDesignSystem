@@ -8,6 +8,10 @@
     "build": "vite build",
     "prepublishOnly": "vite build"
   },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
   "main": "./dist/designsystem3.es.mjs",
   "files": [
     "dist"
