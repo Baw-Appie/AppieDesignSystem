@@ -8,6 +8,10 @@
     "build": "vite build",
     "prepublishOnly": "vite build"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Baw-Appie/AppieDesignSystem.git"
+  },
   "publishConfig": {
     "access": "public"
   },
