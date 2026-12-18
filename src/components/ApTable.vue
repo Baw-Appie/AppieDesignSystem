@@ -76,9 +76,9 @@ const getPaginatedData = computed(() => {
   return props.listArray.slice(start, end)
 })
 
-// 페이지 번호를 0 ~ (pageCount - 1) 범위로 맞춘다.
-// 데이터가 아직 없거나 비어 있을 때(pageCount 0)는 상한을 두지 않아
-// 서버 페이징에서 로딩 중 listLength가 잠시 비어도 페이지가 0으로 초기화되지 않는다.
+// Clamp the page number to the range 0 ~ (pageCount - 1).
+// When there is no data yet or it is empty (pageCount 0), no upper bound is applied,
+// so the page is not reset to 0 while listLength is briefly empty during server-side pagination loading.
 const clampPage = (value) => {
   const page = Math.max(Number.isFinite(value) ? Math.floor(value) : 0, 0)
   if (pageCount.value === 0) return page

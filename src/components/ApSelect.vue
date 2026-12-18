@@ -32,12 +32,12 @@ const props = defineProps({
     type: [String, Number],
     required: false,
   },
-  // [{ value, label, icon }] 형태의 목록. 지정하면 options / icon 대신 사용한다.
+  // List in the form [{ value, label, icon }]. When provided, it is used instead of options / icon.
   items: {
     type: Array,
     required: false,
   },
-  // { [value]: label } 형태의 레거시 목록. items가 없을 때만 사용한다.
+  // Legacy list in the form { [value]: label }. Used only when items is not provided.
   options: {
     type: Object,
     required: false,
@@ -59,7 +59,7 @@ const props = defineProps({
     type: String,
     default: () => projectDefault('select', 'noSearchResultText'),
   },
-  // 레거시 options 전용: icon + value + '.svg' 경로의 아이콘을 표시한다.
+  // Legacy options only: shows the icon at the path icon + value + '.svg'.
   icon: {
     type: String,
     required: false,

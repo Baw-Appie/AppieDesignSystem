@@ -9,8 +9,8 @@ const hooks = vue => ({
         ? { message: content, canCancel: false }
         : { ...content }
       const el = document.createElement('div')
-      // el.remove()만 하면 컴포넌트가 언마운트되지 않아 beforeUnmount 훅
-      // (내부 ApSelect의 v-click-outside 리스너 해제 등)이 실행되지 않는다.
+      // Calling only el.remove() does not unmount the component, so beforeUnmount hooks
+      // (e.g. removing the inner ApSelect's v-click-outside listener) would not run.
       const destroy = () => {
         render(null, el)
         el.remove()

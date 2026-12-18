@@ -9,10 +9,10 @@ const directiveHooks = {
 
 const BoundContextMenus = new Map()
 
-// 현재 열려 있는 컨텍스트 메뉴의 컨테이너 엘리먼트 목록
+// Container elements of the context menus that are currently open
 const OpenedContextMenus = new Set()
 
-// render(null, el)로 언마운트해야 beforeUnmount 훅(v-click-outside의 document 리스너 해제 등)이 실행된다.
+// Unmounting with render(null, el) is required for beforeUnmount hooks (e.g. removing v-click-outside document listeners) to run.
 function destroyContextMenu(el) {
   if (!OpenedContextMenus.has(el)) return
   OpenedContextMenus.delete(el)
@@ -41,11 +41,11 @@ function createListener(targetEl, vue) {
     event.preventDefault()
     event.stopPropagation()
 
-    // 우클릭은 click 이벤트를 발생시키지 않아 기존 메뉴의 click-outside가 동작하지 않으므로,
-    // 새 메뉴를 열기 전에 기존 메뉴를 직접 언마운트한다.
+    // A right-click does not fire a click event, so the existing menu's click-outside does not trigger;
+    // unmount any existing menus manually before opening a new one.
     destroyAllContextMenus()
 
-    // 리스너 생성 시점의 값이 아니라, updated 훅에서 갱신된 최신 값을 사용한다.
+    // Use the latest value refreshed by the updated hook, not the value captured when the listener was created.
     const binding = BoundContextMenus.get(targetEl)
     if (!binding) return
 

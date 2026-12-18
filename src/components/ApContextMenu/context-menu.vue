@@ -18,7 +18,7 @@ const props = defineProps({
 
 const emit = defineEmits(['close'])
 
-// 실제 언마운트(render(null, el))와 DOM 제거는 ContextMenuService가 close 이벤트를 받아 처리한다.
+// The actual unmount (render(null, el)) and DOM removal are handled by ContextMenuService when it receives the close event.
 const removeContextMenu = () => {
   emit('close')
 }
@@ -42,8 +42,8 @@ const contextMenuLocationStyle = computed(() => {
     left: `${props.mouseX}px`,
   }
 
-  // mouseX/Y는 페이지 좌표(pageX/Y)이므로, 뷰포트 경계와 비교할 때는 스크롤 양을 빼서 뷰포트 좌표로 변환한다.
-  // 메뉴 자체는 absolute 배치이므로 top/left에는 페이지 좌표를 그대로 사용한다.
+  // mouseX/Y are page coordinates (pageX/Y), so subtract the scroll offset to convert them to viewport coordinates when comparing against the viewport bounds.
+  // The menu itself is absolutely positioned, so top/left use the page coordinates as-is.
   const viewportX = props.mouseX - window.scrollX
   const viewportY = props.mouseY - window.scrollY
 

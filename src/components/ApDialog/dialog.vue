@@ -84,7 +84,7 @@ const selectPlaceholder = (form) => {
 const dismiss = () => {
   emit('update:active', false)
   active.value = false
-  // 닫힘 애니메이션이 끝난 뒤 closed를 알린다. DialogService는 이를 받아 render(null, el)로 언마운트한다.
+  // Emit closed after the close animation finishes. DialogService receives it and unmounts with render(null, el).
   setTimeout(() => {
     emit('closed')
   }, 150)

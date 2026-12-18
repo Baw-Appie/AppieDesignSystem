@@ -24,8 +24,8 @@ const insertToArea = (area, el, id) => {
   }, 20)
 }
 
-// 토스트 루트 엘리먼트 → render()에 사용한 컨테이너
-// 루트 엘리먼트만 토스트 영역으로 옮겨 붙이므로, 언마운트하려면 원래 컨테이너가 필요하다.
+// Toast root element → container used with render()
+// Only the root element is moved into the toast area, so the original container is needed to unmount it.
 const ToastContainers = new WeakMap()
 
 const removeToastElement = (el) => {
@@ -35,7 +35,7 @@ const removeToastElement = (el) => {
   const timer = setTimeout(() => {
     const container = ToastContainers.get(el)
     if (container) {
-      // render(null, container)는 beforeUnmount 훅을 실행하고, 영역에 붙어 있는 루트 엘리먼트도 함께 제거한다.
+      // render(null, container) runs beforeUnmount hooks and also removes the root element attached to the toast area.
       ToastContainers.delete(el)
       render(null, container)
     }
