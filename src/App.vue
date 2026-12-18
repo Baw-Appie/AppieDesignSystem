@@ -20,7 +20,7 @@
               </span>
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400 truncate">
-              {{ pkgName }} · 동적 컴포넌트 플레이그라운드 & API 탐색기
+              {{ pkgName }} · Dynamic Component Playground & API Explorer
             </p>
           </div>
         </div>
@@ -78,7 +78,7 @@
               @click="activeView = 'workbench'"
             >
               <img :src="assets['icon-playground']" alt="Workbench" class="w-4 h-4 rounded object-cover" />
-              <span>컴포넌트 테스트 ({{ system.entries.length }})</span>
+              <span>Component Playground ({{ system.entries.length }})</span>
             </button>
             <button
               type="button"
@@ -91,7 +91,7 @@
               @click="activeView = 'config'"
             >
               <img :src="assets['icon-theme']" alt="Config" class="w-4 h-4 rounded object-cover" />
-              <span>전역 테마 & 기본값 ({{ modifiedDefaultsCount }})</span>
+              <span>Global Theme & Defaults ({{ modifiedDefaultsCount }})</span>
             </button>
           </div>
         </div>
@@ -112,7 +112,7 @@
           <input
             v-model="sidebarQuery"
             type="text"
-            placeholder="컴포넌트 / 속성 검색..."
+            placeholder="Search components / props..."
             class="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 focus:outline-none focus:ring-2 focus:ring-sky-500"
           />
         </div>
@@ -133,12 +133,12 @@
             "
             @click="activeView = 'config'"
           >
-            <span>테마 & 기본값 (ADS_CONFIG)</span>
+            <span>Theme & Defaults (ADS_CONFIG)</span>
             <span
               class="px-1.5 py-0.5 text-[10px] rounded-md"
               :class="activeView === 'config' ? 'bg-white/20 text-white' : 'bg-slate-200 dark:bg-zinc-800 text-slate-600 dark:text-slate-400'"
             >
-              {{ system.palettes.length }}색
+              {{ system.palettes.length }} colors
             </span>
           </button>
         </div>
@@ -177,7 +177,7 @@
               <div class="flex items-center gap-1 shrink-0">
                 <span
                   v-if="item.usesPrimaryTheme"
-                  title="Primary 테마 연동 컴포넌트"
+                  title="Linked to the Primary theme"
                   class="w-2 h-2 rounded-full"
                   :style="{ backgroundColor: selectedPrimary ? getPaletteHex(selectedPrimary, 400) : '#38bdf8' }"
                 />
@@ -257,15 +257,15 @@
                 <img :src="assets['icon-theme']" alt="Theme" class="w-10 h-10 rounded-xl object-cover" />
                 <div>
                   <h2 class="text-xl font-extrabold">
-                    Primary 테마 팔레트 실시간 설정 (<code>theme.primary</code>)
+                    Live Primary Theme Palette (<code>theme.primary</code>)
                   </h2>
                   <p class="text-xs text-slate-500 dark:text-slate-400">
-                    <code>src/theme.js</code>의 <code>PRIMARY_PALETTE_NAMES</code> ({{ system.palettes.length }}색상)와 <code>PRIMARY_SHADES</code>를 동적으로 불러와 전체 컴포넌트에 즉시 반영합니다.
+                    Loads <code>PRIMARY_PALETTE_NAMES</code> ({{ system.palettes.length }} colors) and <code>PRIMARY_SHADES</code> from <code>src/theme.js</code> dynamically and applies them to every component instantly.
                   </p>
                 </div>
               </div>
               <ap-button type="dismiss" @click="resetGlobalConfig">
-                전체 설정 초기화
+                Reset All Settings
               </ap-button>
             </div>
 
@@ -285,7 +285,7 @@
                   <span class="w-4 h-4 rounded-full bg-sky-500 inline-block" />
                   <span class="w-4 h-4 rounded-full bg-blue-500 inline-block -ml-1.5" />
                 </div>
-                <div class="text-xs truncate">unset (기존)</div>
+                <div class="text-xs truncate">unset (original)</div>
               </button>
 
               <button
@@ -317,7 +317,7 @@
             <!-- Active Shade Tokens Visualization -->
             <div class="pt-2">
               <div class="text-xs font-bold text-slate-500 dark:text-slate-400 mb-2">
-                생성된 CSS 채널 토큰 (<code>createPrimaryStyle('{{ selectedPrimary || 'undefined' }}')</code>):
+                Generated CSS channel tokens (<code>createPrimaryStyle('{{ selectedPrimary || 'undefined' }}')</code>):
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-11 gap-2">
                 <div
@@ -346,7 +346,7 @@
             <!-- Live Multi-Component Theme Preview Strip -->
             <div class="p-4 rounded-2xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 space-y-4">
               <div class="text-xs font-bold text-slate-500 dark:text-slate-400">
-                Primary 테마 연동 컴포넌트 실시간 동시 미리보기:
+                Live preview of Primary theme-linked components:
               </div>
               <div class="flex flex-wrap items-center gap-3">
                 <ap-button type="default">Default Button</ap-button>
@@ -354,15 +354,15 @@
                 <ap-big-button type="default">Big Button Gradient</ap-big-button>
               </div>
               <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-center">
-                <ap-input placeholder="Primary Focus & Checkbox 테스트" />
+                <ap-input placeholder="Primary Focus & Checkbox Test" />
                 <ap-select
                   v-model="themePreviewSelect"
-                  :options="{ a: '옵션 A (선택 강조 확인)', b: '옵션 B', c: '옵션 C' }"
+                  :options="{ a: 'Option A (check selection highlight)', b: 'Option B', c: 'Option C' }"
                 />
                 <ap-date-picker v-model="themePreviewDate" />
               </div>
               <ap-alert type="default" icon="fas fa-palette">
-                현재 선택된 Primary 팔레트(<strong>{{ selectedPrimary || 'unset (기본 sky/blue)' }}</strong>)가 모든 기본 컴포넌트에 즉시 적용됩니다.
+                The selected Primary palette (<strong>{{ selectedPrimary || 'unset (default sky/blue)' }}</strong>) is applied instantly to every default component.
               </ap-alert>
             </div>
           </div>
@@ -372,18 +372,18 @@
             <div class="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h3 class="text-lg font-extrabold">
-                  프로젝트 기본값 동적 설정 (<code>defaults.*</code>)
+                  Project Defaults Editor (<code>defaults.*</code>)
                 </h3>
                 <p class="text-xs text-slate-500 dark:text-slate-400">
-                  <code>src/config.js</code>의 <code>DEFAULTS</code> 객체를 순회하여 생성된 편집기입니다. 값을 수정하면 모든 컴포넌트와 <code>useDialog()</code>·<code>useToast()</code> 서비스의 기본 문구/동작이 즉시 변경됩니다.
+                  An editor generated by iterating over the <code>DEFAULTS</code> object in <code>src/config.js</code>. Changing a value instantly updates the default text and behavior of every component and of the <code>useDialog()</code>·<code>useToast()</code> services.
                 </p>
               </div>
               <div class="flex items-center gap-2">
                 <ap-button type="info light" @click="applyKoreanDefaultsPreset">
-                  한국어 프리셋 일괄 적용
+                  Apply Korean Preset
                 </ap-button>
                 <ap-button type="dismiss" @click="resetDefaultsOnly">
-                  기본값(English) 복원
+                  Restore Defaults (English)
                 </ap-button>
               </div>
             </div>
@@ -399,7 +399,7 @@
                     defaults.{{ groupName }}
                   </span>
                   <span class="text-[11px] text-slate-400">
-                    {{ Object.keys(groupValues).length }}개 항목
+                    {{ Object.keys(groupValues).length }} items
                   </span>
                 </div>
 
@@ -413,7 +413,7 @@
                       {{ keyName }}
                     </label>
                     <span class="text-[10px] font-mono text-slate-400">
-                      기본: {{ JSON.stringify(fallbackVal) }}
+                      Default: {{ JSON.stringify(fallbackVal) }}
                     </span>
                   </div>
 
@@ -467,7 +467,7 @@
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2 text-xs font-bold text-sky-400">
                   <img :src="assets['icon-code']" alt="Code" class="w-4 h-4 rounded object-cover" />
-                  <span>현재 전역 설정 설치 코드 (<code>main.js</code>)</span>
+                  <span>Install code for the current global config (<code>main.js</code>)</span>
                 </div>
                 <button
                   type="button"
@@ -475,7 +475,7 @@
                   @click="copyText(installConfigSnippet)"
                 >
                   <img :src="assets['icon-copy']" alt="Copy" class="w-3.5 h-3.5 rounded object-cover" />
-                  <span>코드 복사</span>
+                  <span>Copy Code</span>
                 </button>
               </div>
               <pre class="text-xs font-mono overflow-x-auto leading-relaxed">{{ installConfigSnippet }}</pre>
@@ -522,16 +522,16 @@
                     v-if="activeEntry.usesPrimaryTheme"
                     class="px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400 font-semibold border border-sky-500/20"
                   >
-                    Primary 테마 연동 ({{ selectedPrimary || 'default' }})
+                    Linked to Primary theme ({{ selectedPrimary || 'default' }})
                   </span>
                   <span
                     v-if="activeEntry.usesADSConfig"
                     class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/20"
                   >
-                    ADS_CONFIG 프로젝트 기본값 연동
+                    Linked to ADS_CONFIG project defaults
                   </span>
                   <span class="text-slate-400">
-                    Props {{ activeEntry.props.length }}개 · Slots {{ activeEntry.slots.length }}개 · Emits {{ activeEntry.emits.length }}개
+                    {{ activeEntry.props.length }} Props · {{ activeEntry.slots.length }} Slots · {{ activeEntry.emits.length }} Emits
                   </span>
                 </div>
               </div>
@@ -545,7 +545,7 @@
                 @click="resetActiveEntryState"
               >
                 <img :src="assets['icon-reset']" alt="Reset" class="w-4 h-4 rounded object-cover" />
-                <span>옵션 초기화</span>
+                <span>Reset Options</span>
               </button>
             </div>
           </div>
@@ -561,13 +561,13 @@
                   <div class="flex items-center gap-2">
                     <img :src="assets['icon-playground']" alt="Stage" class="w-4 h-4 rounded object-cover" />
                     <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
-                      실시간 인터랙티브 샌드박스 (Live Preview)
+                      Interactive Sandbox (Live Preview)
                     </span>
                   </div>
 
                   <!-- Canvas Background Switcher -->
                   <div class="flex items-center gap-1 text-[11px]">
-                    <span class="text-slate-400 mr-1">배경:</span>
+                    <span class="text-slate-400 mr-1">Background:</span>
                     <button
                       v-for="bg in ['auto', 'light', 'dark']"
                       :key="bg"
@@ -615,7 +615,7 @@
                   class="px-5 py-3 border-t border-slate-200 dark:border-zinc-800 bg-slate-50/90 dark:bg-zinc-900/90 rounded-b-2xl flex flex-wrap items-center justify-between gap-2 text-xs"
                 >
                   <div class="flex flex-wrap items-center gap-3">
-                    <span class="font-bold text-slate-500">실시간 양방향 바인딩 상태:</span>
+                    <span class="font-bold text-slate-500">Live two-way binding state:</span>
                     <div
                       v-for="vm in activeEntry.vModels"
                       :key="vm.prop"
@@ -639,10 +639,10 @@
                 <div class="flex items-center justify-between">
                   <div>
                     <h3 class="text-sm font-extrabold">
-                      컴포넌트 노출 메서드 실행기 (<code>defineExpose</code>)
+                      Exposed Method Runner (<code>defineExpose</code>)
                     </h3>
                     <p class="text-xs text-slate-500 dark:text-slate-400">
-                      컴포넌트 코드의 <code>defineExpose</code>에서 자동 감지된 메서드입니다. 클릭하면 상단 인스턴스에서 즉시 호출합니다.
+                      Methods auto-detected from <code>defineExpose</code> in the component code. Click one to call it on the instance above.
                     </p>
                   </div>
                 </div>
@@ -665,7 +665,7 @@
                   <div class="flex items-center gap-2">
                     <img :src="assets['icon-code']" alt="Code" class="w-4 h-4 rounded object-cover" />
                     <span class="text-xs font-bold text-sky-400">
-                      실시간 옵션 기반 코드 생성기
+                      Live Code Generator
                     </span>
                   </div>
 
@@ -690,7 +690,7 @@
                       @click="copyText(displayedCode)"
                     >
                       <img :src="assets['icon-copy']" alt="Copy" class="w-3.5 h-3.5 rounded object-cover" />
-                      <span>복사</span>
+                      <span>Copy</span>
                     </button>
                   </div>
                 </div>
@@ -703,7 +703,7 @@
                   <div class="flex items-center gap-2">
                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
                     <h3 class="text-sm font-extrabold">
-                      실시간 이벤트 & 액션 로그 ({{ eventLogs.length }})
+                      Live Event & Action Log ({{ eventLogs.length }})
                     </h3>
                   </div>
                   <button
@@ -712,7 +712,7 @@
                     @click="eventLogs = []"
                   >
                     <img :src="assets['icon-reset']" alt="Clear" class="w-3.5 h-3.5 rounded object-cover" />
-                    <span>로그 비우기</span>
+                    <span>Clear Log</span>
                   </button>
                 </div>
 
@@ -720,7 +720,7 @@
                   v-if="eventLogs.length === 0"
                   class="text-xs text-slate-400 py-4 text-center border border-dashed border-slate-200 dark:border-zinc-800 rounded-xl"
                 >
-                  샌드박스의 컴포넌트를 클릭하거나 값을 변경하면 발생한 이벤트(<code>{{ activeEntry.emits.join(', ') || 'click' }}</code>)가 이곳에 실시간 기록됩니다.
+                  Click the component in the sandbox or change its value, and the emitted events (<code>{{ activeEntry.emits.join(', ') || 'click' }}</code>) are logged here in real time.
                 </div>
                 <div v-else class="space-y-1.5 max-h-48 overflow-y-auto font-mono text-xs">
                   <div
@@ -748,10 +748,10 @@
                   <img :src="assets['icon-playground']" alt="Options" class="w-6 h-6 rounded-lg object-cover" />
                   <div>
                     <h3 class="text-base font-extrabold">
-                      사용 가능 옵션 컨트롤러 ({{ editableProps.length }} Props)
+                      Option Controls ({{ editableProps.length }} Props)
                     </h3>
                     <p class="text-[11px] text-slate-500 dark:text-slate-400">
-                      옵션을 변경하면 좌측 결과물과 코드가 실시간으로 업데이트됩니다.
+                      Changing an option updates the preview and code on the left in real time.
                     </p>
                   </div>
                 </div>
@@ -767,7 +767,7 @@
                 <input
                   v-model="propFilterQuery"
                   type="text"
-                  placeholder="옵션(Prop) 이름 필터링..."
+                  placeholder="Filter options (props) by name..."
                   class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800"
                 />
               </div>
@@ -779,10 +779,10 @@
               >
                 <div class="flex items-center justify-between text-xs">
                   <span class="font-bold text-amber-600 dark:text-amber-400">
-                    options.duration (ToastService 옵션)
+                    options.duration (ToastService option)
                   </span>
                   <span class="text-[11px] font-mono text-slate-400">
-                    ADS_CONFIG 기본: {{ customDefaults.toast.duration }}ms (0 = 자동종료 해제)
+                    ADS_CONFIG default: {{ customDefaults.toast.duration }}ms (0 = no auto-close)
                   </span>
                 </div>
                 <div class="flex items-center gap-2">
@@ -790,7 +790,7 @@
                     v-model.number="toastDurationOverride"
                     type="number"
                     step="500"
-                    :placeholder="`기본값 (${customDefaults.toast.duration})`"
+                    :placeholder="`Default (${customDefaults.toast.duration})`"
                     class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-800"
                   />
                   <button
@@ -798,7 +798,7 @@
                     class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/10 text-amber-600 border border-amber-500/30 shrink-0"
                     @click="toastDurationOverride = 0"
                   >
-                    0 (영구 유지)
+                    0 (keep open)
                   </button>
                 </div>
               </div>
@@ -834,7 +834,7 @@
                     <span
                       v-if="prop.configBinding"
                       class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
-                      :title="`미지정(undefined) 시 전역 ${prop.configBinding.path} 값을 사용합니다.`"
+                      :title="`When unset (undefined), the global ${prop.configBinding.path} value is used.`"
                     >
                       {{ prop.configBinding.path }}
                     </span>
@@ -842,7 +842,7 @@
                       v-else-if="prop.defaultValue !== undefined"
                       class="text-[10px] font-mono text-slate-400"
                     >
-                      기본: {{ JSON.stringify(prop.defaultValue) }}
+                      Default: {{ JSON.stringify(prop.defaultValue) }}
                     </span>
                   </div>
 
@@ -871,7 +871,7 @@
                       class="pt-1.5 border-t border-slate-200/70 dark:border-zinc-800 flex flex-wrap items-center gap-2"
                     >
                       <span class="text-[11px] text-slate-400 font-medium">
-                        조합 가능한 모디파이어:
+                        Combinable modifiers:
                       </span>
                       <button
                         v-for="mod in prop.modifiers"
@@ -893,7 +893,7 @@
                   <!-- CONTROL KIND 2: BOOLEAN SWITCH -->
                   <div v-else-if="prop.controlKind === 'boolean'" class="flex items-center justify-between">
                     <span class="text-xs text-slate-500">
-                      현재 상태: <strong class="font-mono">{{ Boolean(activeState.propValues[prop.name]) }}</strong>
+                      Current state: <strong class="font-mono">{{ Boolean(activeState.propValues[prop.name]) }}</strong>
                     </span>
                     <button
                       type="button"
@@ -926,7 +926,7 @@
                       class="px-2 py-1 text-xs rounded border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800"
                       @click="activeState.propValues[prop.name] = undefined"
                     >
-                      해제
+                      Unset
                     </button>
                   </div>
 
@@ -944,7 +944,7 @@
                         class="px-2 py-0.5 rounded bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700"
                         @click="activeState.propValues[prop.name] = new Date()"
                       >
-                        오늘
+                        Today
                       </button>
                       <button
                         type="button"
@@ -965,7 +965,7 @@
                         class="px-2 py-0.5 rounded bg-rose-500/10 text-rose-600 border border-rose-500/20"
                         @click="activeState.propValues[prop.name] = null"
                       >
-                        null (비우기)
+                        null (clear)
                       </button>
                     </div>
                   </div>
@@ -976,21 +976,21 @@
                       v-if="prop.itemSchema.length > 0"
                       class="text-[11px] text-slate-500 dark:text-slate-400"
                     >
-                      감지된 아이템 속성:
+                      Detected item properties:
                       <code class="text-sky-600 dark:text-sky-400">{{ prop.itemSchema.join(', ') }}</code>
                     </div>
                     <textarea
                       v-model="activeState.jsonTextMap[prop.name]"
                       rows="5"
                       class="w-full p-2.5 text-xs font-mono rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900"
-                      placeholder="JSON 형식으로 입력..."
+                      placeholder="Enter as JSON..."
                       @input="onJsonControlInput(prop.name)"
                     />
                     <div
                       v-if="jsonErrors[prop.name]"
                       class="text-[11px] text-rose-500 font-medium"
                     >
-                      JSON 구문 오류: {{ jsonErrors[prop.name] }}
+                      JSON syntax error: {{ jsonErrors[prop.name] }}
                     </div>
                   </div>
 
@@ -1002,8 +1002,8 @@
                         type="text"
                         :placeholder="
                           prop.configBinding
-                            ? `전역 기본값 사용 중: ${customDefaults[prop.configBinding.group][prop.configBinding.key]}`
-                            : '값 입력...'
+                            ? `Using global default: ${customDefaults[prop.configBinding.group][prop.configBinding.key]}`
+                            : 'Enter a value...'
                         "
                         class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900"
                       />
@@ -1011,10 +1011,10 @@
                         v-if="prop.configBinding && activeState.propValues[prop.name] !== undefined"
                         type="button"
                         class="px-2 py-1.5 text-[11px] rounded-lg bg-slate-200 dark:bg-zinc-800 shrink-0"
-                        title="개별 재정의를 해제하고 전역 ADS_CONFIG 기본값을 사용합니다"
+                        title="Remove the override and use the global ADS_CONFIG default"
                         @click="activeState.propValues[prop.name] = undefined"
                       >
-                        기본값 사용
+                        Use Default
                       </button>
                     </div>
 
@@ -1037,7 +1037,7 @@
                         class="px-2 py-0.5 rounded bg-rose-500/10 text-rose-600"
                         @click="activeState.propValues[prop.name] = undefined"
                       >
-                        아이콘 없음
+                        No Icon
                       </button>
                     </div>
                   </div>
@@ -1049,7 +1049,7 @@
                   class="pt-4 border-t border-slate-200 dark:border-zinc-800 space-y-3"
                 >
                   <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400">
-                    동적 감지된 슬롯 ({{ activeEntry.slots.length }} Slots)
+                    Detected Slots ({{ activeEntry.slots.length }} Slots)
                   </div>
                   <div
                     v-for="slot in activeEntry.slots"
@@ -1066,7 +1066,7 @@
                           type="checkbox"
                           class="rounded text-sky-500"
                         />
-                        <span>활성화</span>
+                        <span>Enable</span>
                       </label>
                     </div>
                     <input
@@ -1088,10 +1088,10 @@
           >
             <div>
               <h3 class="text-lg font-extrabold">
-                자동 생성된 옵션 조합 갤러리 (Dynamic Variant Matrix)
+                Auto-generated Variant Gallery (Dynamic Variant Matrix)
               </h3>
               <p class="text-xs text-slate-500 dark:text-slate-400">
-                컴포넌트 정의에서 추출한 Enum 값과 모디파이어 조합을 자동으로 나열합니다. 원하는 결과물 카드를 클릭하면 상단 샌드박스에 즉시 적용됩니다.
+                Automatically lists the enum values and modifier combinations extracted from the component definition. Click a card to apply it to the sandbox above.
               </p>
             </div>
 
@@ -1122,7 +1122,7 @@
                       class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400 opacity-80 group-hover:opacity-100 hover:bg-sky-500 hover:text-white transition shrink-0"
                       @click="applyVariantToSandbox(group.propName, variant)"
                     >
-                      샌드박스 적용
+                      Apply to Sandbox
                     </button>
                   </div>
 
@@ -1147,10 +1147,10 @@
               <img :src="assets['icon-code']" alt="API" class="w-6 h-6 rounded-lg object-cover" />
               <div>
                 <h3 class="text-lg font-extrabold">
-                  자동 추출 API 명세표 ({{ activeEntry.displayName }})
+                  Auto-extracted API Reference ({{ activeEntry.displayName }})
                 </h3>
                 <p class="text-xs text-slate-500 dark:text-slate-400">
-                  런타임 컴포넌트 객체와 소스코드 분석을 통해 동적으로 생성된 API 레퍼런스입니다.
+                  An API reference generated dynamically by analyzing the runtime component object and its source code.
                 </p>
               </div>
             </div>
@@ -1159,10 +1159,10 @@
               <table class="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr class="border-b border-slate-200 dark:border-zinc-800 text-slate-500 uppercase">
-                    <th class="py-2.5 px-3">Prop 이름</th>
-                    <th class="py-2.5 px-3">타입</th>
-                    <th class="py-2.5 px-3">기본값 / ADS_CONFIG 연동</th>
-                    <th class="py-2.5 px-3">허용 옵션 (Validator / 분기)</th>
+                    <th class="py-2.5 px-3">Prop Name</th>
+                    <th class="py-2.5 px-3">Type</th>
+                    <th class="py-2.5 px-3">Default / ADS_CONFIG Binding</th>
+                    <th class="py-2.5 px-3">Allowed Values (Validator / Branches)</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-200/70 dark:divide-zinc-800 font-mono">
@@ -1336,14 +1336,14 @@ const applyKoreanDefaultsPreset = () => {
   Object.assign(customDefaults.modal, {
     dismissText: '닫기',
   })
-  toast.success('한국어 기본값 프리셋이 전체 컴포넌트에 적용되었습니다.')
+  toast.success('Korean default preset applied to all components.')
 }
 
 const resetDefaultsOnly = () => {
   for (const [group, values] of Object.entries(DEFAULTS)) {
     Object.assign(customDefaults[group], values)
   }
-  toast.show('프로젝트 기본값이 초기 상태(English)로 복원되었습니다.')
+  toast.show('Project defaults restored to the initial state (English).')
 }
 
 const resetGlobalConfig = () => {
@@ -1569,7 +1569,7 @@ const resetActiveEntryState = () => {
     customDefaults
   )
   toastDurationOverride.value = undefined
-  toast.show(`${activeEntry.value.displayName} 옵션이 초기화되었습니다.`)
+  toast.show(`${activeEntry.value.displayName} options have been reset.`)
 }
 
 const buildVariantProps = (propName, variant) => {
@@ -1592,7 +1592,7 @@ const applyVariantToSandbox = (propName, variant) => {
   if (propName !== 'boolean' && activeState.value.activeModifiers[propName]) {
     activeState.value.activeModifiers[propName] = [...(variant.modifiers || [])]
   }
-  toast.success(`${variant.label} 옵션이 상단 샌드박스에 적용되었습니다.`)
+  toast.success(`${variant.label} options applied to the sandbox above.`)
 }
 
 const formatModelValueDisplay = (val) => {
@@ -1607,9 +1607,9 @@ const formatModelValueDisplay = (val) => {
 const copyText = async (text) => {
   try {
     await navigator.clipboard.writeText(text)
-    toast.success('코드가 클립보드에 복사되었습니다!')
+    toast.success('Code copied to clipboard!')
   } catch {
-    toast.warning('클립보드 복사에 실패했습니다.')
+    toast.warning('Failed to copy to clipboard.')
   }
 }
 

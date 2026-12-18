@@ -53,17 +53,17 @@ export function synthesizeInitialState(entry, activeDefaults = {}) {
 
     // Sensible initial values for optional props that are primary to a component's visual demo
     if (entry.id === 'ap-toast' && prop.name === 'text') {
-      propValues[prop.name] = '변경 사항이 성공적으로 저장되었습니다.'
+      propValues[prop.name] = 'Your changes have been saved successfully.'
     } else if (entry.id === 'ap-toast' && prop.name === 'type') {
       propValues[prop.name] = 'success'
     } else if (entry.id === 'ap-toast' && prop.name === 'action') {
-      propValues[prop.name] = '실행 취소'
+      propValues[prop.name] = 'Undo'
     } else if (entry.id === 'ap-dialog' && prop.name === 'title') {
-      propValues[prop.name] = '프로젝트 설정 업데이트'
+      propValues[prop.name] = 'Update Project Settings'
     } else if (entry.id === 'ap-dialog' && prop.name === 'message') {
-      propValues[prop.name] = '아래 양식을 입력하고 확인 버튼을 눌러 결과를 테스트하세요.'
+      propValues[prop.name] = 'Fill out the form below and press the confirm button to test the result.'
     } else if (entry.id === 'ap-input' && prop.name === 'placeholder') {
-      propValues[prop.name] = '텍스트를 입력하세요...'
+      propValues[prop.name] = 'Enter text...'
     } else if (entry.id === 'ap-input' && prop.name === 'radioValue') {
       propValues[prop.name] = 'option_a'
     } else if (entry.id === 'ap-tabs-item' && prop.name === 'label') {
@@ -83,15 +83,15 @@ export function synthesizeInitialState(entry, activeDefaults = {}) {
     if (slot.name === 'default') {
       slotValues.default =
         entry.id === 'ap-alert'
-          ? '시스템 점검 안내: 모든 컴포넌트 옵션이 실시간으로 반영됩니다.'
+          ? 'System notice: all component options are reflected in real time.'
           : entry.id === 'ap-popover'
-            ? '여기에 마우스를 올려보세요 (Hover Me)'
+            ? 'Hover over me'
             : `${entry.displayName} Action`
     } else if (slot.name === 'header') {
       slotValues.header = `${entry.displayName} Header Title`
     } else if (slot.name === 'body') {
       slotValues.body =
-        '이 영역은 동적으로 추출된 #body 슬롯 콘텐츠입니다. 우측 옵션 패널에서 자유롭게 수정할 수 있습니다.'
+        'This is dynamically extracted #body slot content. You can edit it freely in the options panel on the right.'
     } else if (slot.name === 'footer') {
       slotValues.footer = ''
       slotEnabled.footer = false // Use component's default footer unless user enables custom footer
@@ -99,7 +99,7 @@ export function synthesizeInitialState(entry, activeDefaults = {}) {
       slotValues.icon = 'fas fa-bolt'
       slotEnabled.icon = true
     } else if (slot.name === 'checkboxLabel') {
-      slotValues.checkboxLabel = '커스텀 체크박스 라벨 슬롯 (#checkboxLabel)'
+      slotValues.checkboxLabel = 'Custom checkbox label slot (#checkboxLabel)'
       slotEnabled.checkboxLabel = false
     } else {
       slotValues[slot.name] = `${slot.name} slot content`
@@ -118,21 +118,21 @@ export function synthesizeInitialState(entry, activeDefaults = {}) {
 function synthesizeSampleStructuredValue(entry, prop) {
   if (entry.id === 'ap-select' && prop.name === 'items') {
     return [
-      { value: 'starter', label: 'Starter Workspace (무료)' },
-      { value: 'pro', label: 'Pro Design System (추천)' },
-      { value: 'enterprise', label: 'Enterprise Cloud (무제한)' },
+      { value: 'starter', label: 'Starter Workspace (Free)' },
+      { value: 'pro', label: 'Pro Design System (Recommended)' },
+      { value: 'enterprise', label: 'Enterprise Cloud (Unlimited)' },
       { value: 'custom', label: 'Custom Dedicated Cluster' },
     ]
   }
 
   if (prop.name === 'listArray') {
     return [
-      { id: 'ADS-101', name: '김애피 (Appie)', role: 'Design Lead', status: 'Active' },
-      { id: 'ADS-102', name: '박성민 (Min)', role: 'Frontend Eng', status: 'Active' },
-      { id: 'ADS-103', name: '이서연 (Seoyeon)', role: 'Product Designer', status: 'Review' },
-      { id: 'ADS-104', name: '최지훈 (Jihun)', role: 'Core Maintainer', status: 'Active' },
-      { id: 'ADS-105', name: '정하늘 (Haneul)', role: 'QA Engineer', status: 'Pending' },
-      { id: 'ADS-106', name: '강도윤 (Doyun)', role: 'DX Specialist', status: 'Active' },
+      { id: 'ADS-101', name: 'Appie Kim', role: 'Design Lead', status: 'Active' },
+      { id: 'ADS-102', name: 'Sungmin Park', role: 'Frontend Eng', status: 'Active' },
+      { id: 'ADS-103', name: 'Seoyeon Lee', role: 'Product Designer', status: 'Review' },
+      { id: 'ADS-104', name: 'Jihun Choi', role: 'Core Maintainer', status: 'Active' },
+      { id: 'ADS-105', name: 'Haneul Jung', role: 'QA Engineer', status: 'Pending' },
+      { id: 'ADS-106', name: 'Doyun Kang', role: 'DX Specialist', status: 'Active' },
     ]
   }
 
@@ -141,29 +141,29 @@ function synthesizeSampleStructuredValue(entry, prop) {
     return [
       {
         id: 'projectName',
-        label: '프로젝트 이름',
-        placeholder: '예: Appie Next',
+        label: 'Project Name',
+        placeholder: 'e.g. Appie Next',
         type: 'default',
         inputType: 'text',
         value: 'Appie Design System',
       },
       {
         id: 'plan',
-        label: '요금제 선택',
+        label: 'Select a Plan',
         inputType: 'select',
         value: 'pro',
         options: { starter: 'Starter', pro: 'Pro', enterprise: 'Enterprise' },
       },
       {
         id: 'notes',
-        label: '배포 메모',
-        placeholder: '전달할 메모를 입력하세요',
+        label: 'Deployment Notes',
+        placeholder: 'Enter a note to include',
         inputType: 'textarea',
         value: '',
       },
       {
         id: 'agreeTerms',
-        label: '배포 정책 및 가이드라인에 동의합니다',
+        label: 'I agree to the deployment policy and guidelines',
         inputType: 'checkbox',
         type: 'success',
         value: true,
@@ -173,10 +173,10 @@ function synthesizeSampleStructuredValue(entry, prop) {
 
   if (prop.itemSchema.includes('label') && prop.itemSchema.includes('handler')) {
     return [
-      { icon: 'fas fa-copy', label: '컴포넌트 코드 복사' },
-      { icon: 'fas fa-magic', label: '기본 옵션으로 초기화' },
-      { icon: 'fas fa-palette', label: '테마 팔레트 전환' },
-      { icon: 'fas fa-trash', label: '캐시 비우기' },
+      { icon: 'fas fa-copy', label: 'Copy Component Code' },
+      { icon: 'fas fa-magic', label: 'Reset to Default Options' },
+      { icon: 'fas fa-palette', label: 'Switch Theme Palette' },
+      { icon: 'fas fa-trash', label: 'Clear Cache' },
     ]
   }
 
@@ -216,8 +216,8 @@ export function generateVariantGroups(entry) {
 
       groups.push({
         id: `enum-${prop.name}`,
-        title: `${prop.name} 옵션 프리뷰 (${baseOptions.length}종)`,
-        description: `컴포넌트 코드에서 자동 추출된 '${prop.name}' 속성 값별 렌더링 결과입니다. 카드를 클릭하면 상단 플레이그라운드에 즉시 적용됩니다.`,
+        title: `${prop.name} option preview (${baseOptions.length} variants)`,
+        description: `Rendered result for each value of the '${prop.name}' prop, auto-extracted from the component code. Click a card to apply it to the playground above.`,
         propName: prop.name,
         items: baseOptions.map(opt => ({
           label: `${prop.name}="${opt}"`,
@@ -231,8 +231,8 @@ export function generateVariantGroups(entry) {
         for (const mod of prop.modifiers) {
           groups.push({
             id: `mod-${prop.name}-${mod}`,
-            title: `${prop.name} + '${mod}' 모디파이어 조합`,
-            description: `스타일시트에서 감지된 '.${mod}' 클래스 모디파이어와 기본 '${prop.name}' 값의 조합입니다.`,
+            title: `${prop.name} + '${mod}' modifier combination`,
+            description: `Combination of the '.${mod}' class modifier detected in the stylesheet and the base '${prop.name}' value.`,
             propName: prop.name,
             items: baseOptions.map(opt => ({
               label: `${prop.name}="${opt} ${mod}"`,
@@ -253,8 +253,8 @@ export function generateVariantGroups(entry) {
   if (booleanProps.length > 0) {
     groups.push({
       id: 'boolean-states',
-      title: `상태 옵션 (Boolean Props: ${booleanProps.map(p => p.name).join(', ')})`,
-      description: 'Boolean 타입 옵션을 활성화했을 때의 상태 변화입니다.',
+      title: `State options (Boolean Props: ${booleanProps.map(p => p.name).join(', ')})`,
+      description: 'State changes when Boolean options are enabled.',
       propName: 'boolean',
       items: booleanProps.map(bProp => ({
         label: `:${bProp.name}="true"`,
@@ -283,7 +283,7 @@ export function generateCodeSnippet(entry, propValues, activeModifiers, slotValu
   if (entry.category === 'directive' && entry.companionService) {
     const dir = entry.companionService.directiveName || 'ap-context-menu'
     const menus = propValues.menus || []
-    return `<template>\n  <ap-button v-${dir}="menus">\n    우클릭 메뉴 테스트\n  </ap-button>\n</template>\n\n<script setup>\nconst menus = ${JSON.stringify(menus, null, 2)}\n</script>`
+    return `<template>\n  <ap-button v-${dir}="menus">\n    Right-click Menu Test\n  </ap-button>\n</template>\n\n<script setup>\nconst menus = ${JSON.stringify(menus, null, 2)}\n</script>`
   }
 
   const tag = entry.kebabName

@@ -9,14 +9,14 @@
           :type="getMethodButtonType(method.name)"
           @click="invokeServiceMethod(method.name)"
         >
-          {{ entry.companionService.composableName }}().{{ method.name }}() 실행
+          Run {{ entry.companionService.composableName }}().{{ method.name }}()
         </ap-button>
         <ap-button
           v-if="entry.id === 'ap-dialog'"
           type="info light"
           @click="invokeDialogStringAlert"
         >
-          dialog.alert('문자열 호출') 테스트
+          Test dialog.alert('string call')
         </ap-button>
       </div>
 
@@ -26,7 +26,7 @@
         class="relative py-6 px-4 w-full rounded-xl bg-slate-900/90 border border-slate-700/80 flex flex-col items-center justify-center gap-3 overflow-hidden"
       >
         <div class="text-xs text-slate-400">
-          실시간 컴포넌트 인라인 프리뷰 (상단 버튼 클릭 시 실제 Body 토스트 호출)
+          Inline component preview (the buttons above show real toasts on the body)
         </div>
         <component
           :is="entry.component"
@@ -43,7 +43,7 @@
         class="rounded-xl bg-slate-900 text-slate-100 p-4 border border-slate-700 text-xs font-mono"
       >
         <div class="text-sky-400 font-semibold mb-1">
-          마지막 서비스 Promise 반환 결과 (Resolved Value):
+          Last service Promise result (Resolved Value):
         </div>
         <pre class="overflow-x-auto">{{ JSON.stringify(lastServiceResult, null, 2) }}</pre>
       </div>
@@ -62,10 +62,10 @@
           class="w-14 h-14 rounded-2xl object-cover shadow-md border border-sky-400/40"
         />
         <div class="font-bold text-base">
-          이 영역에서 마우스 우클릭(Right-Click) 해보세요!
+          Right-click anywhere in this area!
         </div>
         <p class="text-xs text-gray-500 dark:text-gray-400">
-          현재 설정된 메뉴 항목 {{ executableMenus.length }}개가 우클릭 좌표에 동적으로 렌더링됩니다.
+          The {{ executableMenus.length }} configured menu items are rendered at the right-click position.
         </p>
       </div>
     </div>
@@ -78,17 +78,17 @@
             :type="modalOpen ? 'dismiss' : 'default'"
             @click="modalOpen = !modalOpen"
           >
-            {{ modalOpen ? '인라인 모달 닫기' : '인라인 모달 다시 열기' }}
+            {{ modalOpen ? 'Close Inline Modal' : 'Reopen Inline Modal' }}
           </ap-button>
           <ap-button
             type="info light"
             @click="fullscreenModalOpen = true"
           >
-            전체화면(Fullscreen) 모달로 테스트
+            Test as Fullscreen Modal
           </ap-button>
         </div>
         <span class="text-xs text-gray-500 dark:text-gray-400">
-          autoClose 활성화 시 하단 버튼 클릭으로 close 이벤트가 발생합니다.
+          When autoClose is enabled, clicking a footer button emits the close event.
         </span>
       </div>
 
@@ -124,7 +124,7 @@
           <template v-if="slotEnabled.footer" #footer>
             <div class="flex justify-end gap-2">
               <ap-button type="dismiss" @click="handleModalClose('custom-footer')">
-                {{ slotValues.footer || '커스텀 닫기' }}
+                {{ slotValues.footer || 'Custom Close' }}
               </ap-button>
             </div>
           </template>
@@ -134,9 +134,9 @@
         v-else
         class="h-40 rounded-2xl border border-dashed border-gray-300 dark:border-gray-700 flex flex-col items-center justify-center gap-2 text-sm text-gray-500"
       >
-        <span>모달이 닫혔습니다 (@close 이벤트 발생)</span>
+        <span>Modal closed (@close event emitted)</span>
         <ap-button type="default light" @click="modalOpen = true">
-          모달 다시 열기
+          Reopen Modal
         </ap-button>
       </div>
 
@@ -183,7 +183,7 @@
             />
             <div>
               <div class="font-bold text-sm">
-                선택된 탭: {{ tab.label }} (value: <code>{{ tab.value }}</code>)
+                Selected tab: {{ tab.label }} (value: <code>{{ tab.value }}</code>)
               </div>
               <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
                 {{ tab.content }}
@@ -198,7 +198,7 @@
         v-if="interactive"
         class="pt-3 border-t border-gray-200 dark:border-zinc-800 flex flex-wrap items-center gap-2 text-xs"
       >
-        <span class="font-semibold text-gray-500">하위 {{ entry.childComponent.displayName }} 동적 제어:</span>
+        <span class="font-semibold text-gray-500">Child {{ entry.childComponent.displayName }} controls:</span>
         <button
           v-for="(tab, idx) in tabItems"
           :key="idx"
@@ -211,14 +211,14 @@
           "
           @click="tab.hidden = !tab.hidden"
         >
-          {{ tab.label }} ({{ tab.hidden ? '숨김' : '표시중' }})
+          {{ tab.label }} ({{ tab.hidden ? 'hidden' : 'visible' }})
         </button>
         <button
           type="button"
           class="px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/30 font-medium hover:bg-sky-500/20 transition"
           @click="addTabItem"
         >
-          + 탭 아이템 추가
+          + Add Tab Item
         </button>
       </div>
     </div>
@@ -226,7 +226,7 @@
     <!-- 5. Child Component Requiring Parent Wrapper (ApTabsItem) -->
     <div v-else-if="entry.injectsKey && entry.parentComponent" class="space-y-2">
       <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">
-        * <code>{{ entry.displayName }}</code>은(는) <code>{{ entry.parentComponent.displayName }}</code> 컨텍스트 내부에서 동작하므로 부모 컨테이너와 함께 렌더링됩니다.
+        * <code>{{ entry.displayName }}</code> works inside the <code>{{ entry.parentComponent.displayName }}</code> context, so it is rendered together with its parent container.
       </div>
       <component :is="entry.parentComponent.component" @label-selected="e => emitLog('label-selected', e)">
         <component
@@ -238,16 +238,16 @@
           :active="resolvedProps.active"
         >
           <div class="p-4 mt-2 rounded-xl bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800">
-            {{ slotValues.default || '현재 테스트 중인 ApTabsItem 슬롯 콘텐츠입니다.' }}
+            {{ slotValues.default || 'Slot content of the ApTabsItem under test.' }}
           </div>
         </component>
         <component
           :is="entry.component"
-          label="비교용 두번째 탭 (Sibling)"
+          label="Second Tab for Comparison (Sibling)"
           value="sibling"
         >
           <div class="p-4 mt-2 rounded-xl bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800">
-            두 번째 비교 탭 콘텐츠입니다.
+            Content of the second tab for comparison.
           </div>
         </component>
       </component>
@@ -291,7 +291,7 @@
                 type="danger small"
                 @click="emitLog('row-action', { row })"
               >
-                선택
+                Select
               </ap-button>
             </td>
           </tr>
@@ -307,7 +307,7 @@
         :text="resolvedProps.text || 'Popover Message'"
       >
         <ap-button type="default">
-          {{ slotValues.default || '여기에 마우스를 올려보세요' }}
+          {{ slotValues.default || 'Hover over here' }}
         </ap-button>
       </component>
     </div>
@@ -326,7 +326,7 @@
           :radioValue="resolvedProps.radioValue || 'option_a'"
           v-on="dynamicEventListeners"
         />
-        <span>라디오 1 ({{ resolvedProps.radioValue || 'option_a' }})</span>
+        <span>Radio 1 ({{ resolvedProps.radioValue || 'option_a' }})</span>
       </label>
       <label class="inline-flex items-center gap-2 cursor-pointer text-sm">
         <component
@@ -336,7 +336,7 @@
           radioValue="option_b"
           v-on="dynamicEventListeners"
         />
-        <span>라디오 2 (option_b)</span>
+        <span>Radio 2 (option_b)</span>
       </label>
     </div>
 
@@ -414,19 +414,19 @@ const tabItems = ref([
     label: 'Overview',
     value: 'overview',
     hidden: false,
-    content: '컴포넌트의 주요 상태와 프리뷰를 확인하는 기본 탭입니다.',
+    content: 'The default tab for checking the main states and preview of the component.',
   },
   {
     label: 'Tokens & Theme',
     value: 'tokens',
     hidden: false,
-    content: 'Primary 색상 토큰과 다크모드 스타일이 자동 적용됩니다.',
+    content: 'Primary color tokens and dark mode styles are applied automatically.',
   },
   {
     label: 'Accessibility',
     value: 'a11y',
     hidden: false,
-    content: '키보드 내비게이션 및 포커스 제어를 지원합니다.',
+    content: 'Supports keyboard navigation and focus control.',
   },
 ])
 
@@ -436,7 +436,7 @@ const addTabItem = () => {
     label: `Tab ${index}`,
     value: `tab_${index}`,
     hidden: false,
-    content: `동적으로 추가된 ${index}번째 탭 콘텐츠입니다.`,
+    content: `Content of dynamically added tab ${index}.`,
   })
 }
 
@@ -457,7 +457,7 @@ const executableMenus = computed(() => {
       emitLog('context-menu-select', { index: idx, label: item.label })
       toast.show({
         type: 'info',
-        text: `컨텍스트 메뉴 실행: ${item.label}`,
+        text: `Context menu action: ${item.label}`,
       })
     },
   }))
@@ -543,15 +543,15 @@ const invokeServiceMethod = async (methodName) => {
     const options = {
       ...props.resolvedProps,
     }
-    emitLog(`dialog.${methodName}() 호출`, options)
+    emitLog(`dialog.${methodName}() called`, options)
     const result = await dialog[methodName](options)
     lastServiceResult.value = result
-    emitLog(`dialog.${methodName}() 완료`, result)
+    emitLog(`dialog.${methodName}() resolved`, result)
   }
 }
 
 const invokeDialogStringAlert = async () => {
-  const msg = props.resolvedProps.message || '문자열로 호출하면 canCancel 설정과 무관하게 취소 버튼이 숨겨집니다.'
+  const msg = props.resolvedProps.message || 'When called with a string, the cancel button is hidden regardless of the canCancel setting.'
   emitLog("dialog.alert('string')", msg)
   const res = await dialog.alert(msg)
   lastServiceResult.value = res
@@ -560,14 +560,14 @@ const invokeDialogStringAlert = async () => {
 const callExposedMethod = (methodName) => {
   const instance = compRef.value
   if (!instance || typeof instance[methodName] !== 'function') {
-    toast.warning(`현재 상태에서 ${methodName}() 메서드를 직접 호출할 수 없습니다.`)
+    toast.warning(`The ${methodName}() method cannot be called directly in the current state.`)
     return
   }
   try {
     const result = instance[methodName]()
     emitLog(`${methodName}()`, { returned: result })
   } catch (err) {
-    emitLog(`${methodName}() [안내]`, { note: '인자가 필요한 내부 핸들러입니다.' })
+    emitLog(`${methodName}() [note]`, { note: 'This is an internal handler that requires arguments.' })
   }
 }
 
