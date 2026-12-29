@@ -75,7 +75,7 @@
                   ? 'bg-slate-900 text-white border-slate-900 dark:bg-sky-500 dark:border-sky-400'
                   : 'bg-white dark:bg-zinc-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-zinc-700 hover:bg-slate-100'
               "
-              @click="activeView = 'workbench'"
+              @click="navigateTo('workbench')"
             >
               <img :src="assets['icon-playground']" alt="Workbench" class="w-4 h-4 rounded object-cover" />
               <span>Component Playground ({{ system.entries.length }})</span>
@@ -88,7 +88,7 @@
                   ? 'bg-slate-900 text-white border-slate-900 dark:bg-sky-500 dark:border-sky-400'
                   : 'bg-white dark:bg-zinc-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-zinc-700 hover:bg-slate-100'
               "
-              @click="activeView = 'config'"
+              @click="navigateTo('config')"
             >
               <img :src="assets['icon-theme']" alt="Config" class="w-4 h-4 rounded object-cover" />
               <span>Global Theme & Defaults ({{ modifiedDefaultsCount }})</span>
@@ -131,7 +131,7 @@
                 ? 'bg-sky-500 text-white shadow-sm'
                 : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-zinc-800'
             "
-            @click="activeView = 'config'"
+            @click="navigateTo('config')"
           >
             <span>Theme & Defaults (ADS_CONFIG)</span>
             <span
@@ -1216,13 +1216,14 @@
 </template>
 
 <script setup>
-import { computed, onMounted, provide, reactive, ref } from 'vue'
+import { computed, onMounted, provide, reactive, ref, watch } from 'vue'
 import colors from 'tailwindcss/colors'
 import pkg from '../package.json'
 import { ADS_CONFIG_KEY, DEFAULTS, _useADSCurrentApp } from './config.js'
 import { createPrimaryStyle } from './theme.js'
 import { useToast } from './main.module.js'
 import { discoverDesignSystem } from './demo/introspector.js'
+import { useDemoNavigation } from './demo/navigation.js'
 import {
   composeResolvedProps,
   generateCodeSnippet,
@@ -1372,12 +1373,11 @@ const themePreviewSelect = ref('a')
 const themePreviewDate = ref(new Date(2026, 9, 23))
 
 // 4. Explorer & Workbench State
-const activeView = ref('workbench')
+const { activeView, activeEntryId, navigateTo } = useDemoNavigation(system.entries)
 const sidebarQuery = ref('')
 const propFilterQuery = ref('')
 const stageBg = ref('auto')
 const codeFormat = ref('html')
-const activeEntryId = ref(system.entries[0]?.id || 'ap-button')
 const dynamicPreviewRef = ref(null)
 const toastDurationOverride = ref(undefined)
 const eventLogs = ref([])
@@ -1417,10 +1417,13 @@ const activeEntry = computed(() =>
 
 const activeState = computed(() => stateByEntryId[activeEntryId.value])
 
-const selectEntry = (id) => {
-  activeEntryId.value = id
-  activeView.value = 'workbench'
+watch(activeEntryId, () => {
   propFilterQuery.value = ''
+})
+
+const selectEntry = (id) => {
+  propFilterQuery.value = ''
+  navigateTo('workbench', id)
 }
 
 const editableProps = computed(() => {
