@@ -268,162 +268,241 @@ export function generateVariantGroups(entry) {
   return groups
 }
 
-export function generateCodeSnippet(entry, propValues, activeModifiers, slotValues, slotEnabled, lang = 'html') {
+export function generateCodeSnippet(
+  entry,
+  propValues,
+  activeModifiers,
+  slotValues,
+  slotEnabled,
+  lang = 'html',
+  toastDuration,
+) {
   const resolved = composeResolvedProps(entry, propValues, activeModifiers)
+  const isPug = lang === 'pug'
 
   if (entry.category === 'service' && entry.companionService) {
-    const svc = entry.companionService
-    const composable = svc.composableName || 'useService'
-    const firstMethod = svc.methods[0]?.name || 'show'
-    const payload = { ...resolved }
-    delete payload.modelValue
-    return `import { ${composable} } from '@baw-appie/designsystem'\n\nconst service = ${composable}()\n\nawait service.${firstMethod}(${JSON.stringify(payload, null, 2)})`
+    const { composableName, methods } = entry.companionService
+    const method = methods[0]?.name || 'show'
+    delete resolved.modelValue
+    if (entry.id === 'ap-toast' && toastDuration !== undefined) {
+      resolved.duration = toastDuration
+    }
+    const markup = isPug
+      ? ['button(type="button" @click="runExample") Run example']
+      : ['<button type="button" @click="runExample">Run example</button>']
+    return formatExample(markup, isPug, [
+      `import { ${composableName} } from '@baw-appie/designsystem'`,
+      '',
+      `const service = ${composableName}()`,
+      `const options = ${serializeExampleValue(resolved)}`,
+      `const runExample = () => service.${method}(options)`,
+    ])
   }
 
   if (entry.category === 'directive' && entry.companionService) {
-    const dir = entry.companionService.directiveName || 'ap-context-menu'
-    const menus = propValues.menus || []
-    return `<template>\n  <ap-button v-${dir}="menus">\n    Right-click Menu Test\n  </ap-button>\n</template>\n\n<script setup>\nconst menus = ${JSON.stringify(menus, null, 2)}\n</script>`
+    const directive = entry.companionService.directiveName
+    const markup = isPug
+      ? [`ap-button(buttonType="button" v-${directive}="menus") Right-click to open the menu`]
+      : [`<ap-button buttonType="button" v-${directive}="menus">Right-click to open the menu</ap-button>`]
+    const menuItems = Array.isArray(resolved.menus) ? resolved.menus : []
+    return formatExample(markup, isPug, [
+      `const menuItems = ${serializeExampleValue(menuItems)}`,
+      'const menus = menuItems.map(item => ({',
+      '  ...item,',
+      '  handler: () => console.info(item.label),',
+      '}))',
+    ])
   }
 
-  const tag = entry.kebabName
   const isModal = entry.id === 'ap-modal'
-  const isPug = lang === 'pug'
   const attrParts = isModal ? ['v-if="open"', '@close="open = false"'] : []
+  const declarations = []
+  if (entry.vModels.length || isModal) {
+    declarations.push("import { ref } from 'vue'", '')
+  }
+  if (isModal) declarations.push('const open = ref(false)')
 
-  // Add v-model if component supports it
-  for (const vm of entry.vModels) {
-    attrParts.push(`${vm.directive}="${vm.prop === 'modelValue' ? 'value' : vm.prop}"`)
+  for (const { prop, directive } of entry.vModels) {
+    const name = prop === 'modelValue' ? 'value' : prop
+    attrParts.push(`${directive}="${name}"`)
+    declarations.push(`const ${name} = ref(${serializeExampleValue(resolved[prop])})`)
   }
 
-  for (const [key, val] of Object.entries(resolved)) {
-    if (entry.vModels.some(vm => vm.prop === key)) continue
-    const propMeta = entry.props.find(p => p.name === key)
-    if (propMeta && val === propMeta.defaultValue && !propMeta.required) continue
+  for (const [key, value] of Object.entries(resolved)) {
+    if (entry.vModels.some(model => model.prop === key)) continue
+    const prop = entry.props.find(item => item.name === key)
+    if (prop && value === prop.defaultValue && !prop.required) continue
 
-    if (typeof val === 'boolean') {
-      attrParts.push(val ? key : `:${key}="false"`)
-    } else if (typeof val === 'number') {
-      attrParts.push(`:${key}="${val}"`)
-    } else if (typeof val === 'object' && val !== null) {
-      attrParts.push(`:${key}="${key}Data"`)
-    } else if (typeof val === 'string') {
-      if (isModal && isPug) {
-        attrParts.push(`${key}=${JSON.stringify(val)}`)
-      } else {
-        attrParts.push(`${key}="${isModal ? escapeModalTemplateText(val) : val}"`)
-      }
+    if (typeof value === 'string') {
+      attrParts.push(isPug
+        ? `${key}=${serializeExampleValue(value)}`
+        : `${key}="${escapeTemplateText(value)}"`)
+    } else if (value === null || typeof value === 'number' || typeof value === 'boolean') {
+      attrParts.push(`:${key}="${value}"`)
+    } else if (typeof value === 'object') {
+      const name = `${key}Data`
+      attrParts.push(`:${key}="${name}"`)
+      declarations.push(`const ${name} = ${serializeExampleValue(value)}`)
     }
   }
 
-  const activeSlots = entry.slots.filter(s => slotEnabled[s.name])
-  const attrString = attrParts.length ? (isPug ? `(${attrParts.join(' ')})` : ` ${attrParts.join(' ')}`) : ''
+  const slotNames = entry.slots.filter(slot => slotEnabled[slot.name]).map(slot => slot.name)
+  const attributes = attrParts.length
+    ? isPug ? `(${attrParts.join(' ')})` : ` ${attrParts.join(' ')}`
+    : ''
 
   if (isModal) {
-    return generateModalSnippet(attrString, activeSlots, slotValues, resolved, isPug)
+    return generateModalSnippet(attributes, slotNames, slotValues, resolved, isPug, declarations)
   }
 
-  if (isPug) {
-    if (entry.id === 'ap-tabs') {
-      return `ap-tabs${attrString}\n  ap-tabs-item(label="Overview" value="overview")\n    p Overview content\n  ap-tabs-item(label="Settings" value="settings")\n    p Settings content`
-    }
-    if (activeSlots.length === 0) {
-      return `${tag}${attrString}`
-    }
-    if (activeSlots.length === 1 && activeSlots[0].name === 'default') {
-      return `${tag}${attrString} ${slotValues.default || ''}`
-    }
-    const slotLines = activeSlots.map(s => {
-      if (s.name === 'default') return `  | ${slotValues.default || ''}`
-      return `  template(#${s.name})\n    | ${slotValues[s.name] || ''}`
-    })
-    return `${tag}${attrString}\n${slotLines.join('\n')}`
-  }
-
-  // HTML format
+  let children
   if (entry.id === 'ap-tabs') {
-    return `<ap-tabs${attrString}>\n  <ap-tabs-item label="Overview" value="overview">\n    <p>Overview content</p>\n  </ap-tabs-item>\n  <ap-tabs-item label="Settings" value="settings">\n    <p>Settings content</p>\n  </ap-tabs-item>\n</ap-tabs>`
+    children = isPug
+      ? [
+          'ap-tabs-item(label="Overview" value="overview")',
+          '  p Overview content',
+          'ap-tabs-item(label="Settings" value="settings")',
+          '  p Settings content',
+        ]
+      : [
+          '<ap-tabs-item label="Overview" value="overview">',
+          '  <p>Overview content</p>',
+          '</ap-tabs-item>',
+          '<ap-tabs-item label="Settings" value="settings">',
+          '  <p>Settings content</p>',
+          '</ap-tabs-item>',
+        ]
+  } else if (entry.id === 'ap-table' && slotNames.length) {
+    const firstRow = (resolved.paginatedData ?? resolved.listArray)?.[0]
+    const columns = firstRow && typeof firstRow === 'object' ? Object.keys(firstRow) : ['id', 'name', 'role']
+    declarations.push(`const columns = ${serializeExampleValue(columns)}`)
+    children = generateTableSlots(slotNames, isPug)
+  } else {
+    children = slotNames.flatMap(name => {
+      const text = escapeTemplateText(slotValues[name] ?? '')
+      return name === 'default'
+        ? [isPug ? `| ${text}` : text]
+        : componentMarkup('template', isPug ? `(#${name}="")` : ` #${name}`, [isPug ? `| ${text}` : text], isPug)
+    })
   }
-  if (activeSlots.length === 0) {
-    return `<${tag}${attrString} />`
-  }
-  if (activeSlots.length === 1 && activeSlots[0].name === 'default') {
-    return `<${tag}${attrString}>${slotValues.default || ''}</${tag}>`
-  }
-  const htmlSlots = activeSlots.map(s => {
-    if (s.name === 'default') return `  ${slotValues.default || ''}`
-    return `  <template #${s.name}>\n    ${slotValues[s.name] || ''}\n  </template>`
-  })
-  return `<${tag}${attrString}>\n${htmlSlots.join('\n')}\n</${tag}>`
+
+  const markup = componentMarkup(entry.kebabName, attributes, children, isPug)
+  const template = entry.parentComponent
+    ? componentMarkup(entry.parentComponent.kebabName, '', markup, isPug)
+    : markup
+  return formatExample(template, isPug, declarations)
 }
 
-function escapeModalTemplateText(value) {
+function serializeExampleValue(value) {
+  if (value instanceof Date) {
+    return Number.isNaN(value.getTime())
+      ? 'new Date(NaN)'
+      : `new Date(${JSON.stringify(value.toISOString())})`
+  }
+  if (
+    (typeof File !== 'undefined' && value instanceof File) ||
+    (typeof FileList !== 'undefined' && value instanceof FileList)
+  ) {
+    return 'null'
+  }
+  return JSON.stringify(value, null, 2)?.replaceAll('<', '\\u003c') ?? 'undefined'
+}
+
+function escapeTemplateText(value) {
   return value
     .replaceAll('&', '&amp;')
     .replaceAll('"', '&quot;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
     .replaceAll('{', '&#123;')
+    .replaceAll('#[', '&#35;[')
     .replace(/\r\n?|\n/g, '&#10;')
 }
 
-function generateModalSnippet(attributes, activeSlots, slotValues, resolved, isPug) {
-  const manualClose = resolved.autoClose === false
-  const slotNames = activeSlots.map(slot => slot.name)
-  const hasCustomFooter = slotNames.includes('footer')
-  if (manualClose && !hasCustomFooter) slotNames.push('footer')
+function componentMarkup(tag, attributes, children, isPug) {
+  const indented = children.map(line => `  ${line}`)
+  if (isPug) return [`${tag}${attributes}`, ...indented]
+  if (children.length === 0) return [`<${tag}${attributes} />`]
+  return [`<${tag}${attributes}>`, ...indented, `</${tag}>`]
+}
 
-  const slotMarkup = slotNames.map(name => {
+function formatExample(markup, isPug, declarations) {
+  const example = [
+    isPug ? '<template lang="pug">' : '<template>',
+    ...markup.map(line => `  ${line}`),
+    '</template>',
+  ]
+  if (declarations.length) {
+    example.push('', '<script setup>', ...declarations, '</script>')
+  }
+  return example.join('\n')
+}
+
+function generateTableSlots(slotNames, isPug) {
+  const markup = []
+  if (slotNames.includes('header')) {
+    markup.push(...(isPug
+      ? [
+          'template(#header="")',
+          '  tr',
+          '    th(v-for="column in columns" :key="column") {{ column }}',
+        ]
+      : [
+          '<template #header>',
+          '  <tr>',
+          '    <th v-for="column in columns" :key="column">{{ column }}</th>',
+          '  </tr>',
+          '</template>',
+        ]))
+  }
+  if (slotNames.includes('body')) {
+    markup.push(...(isPug
+      ? [
+          'template(#body="{ data }")',
+          '  tr(v-for="(row, index) in data" :key="index")',
+          '    td(v-for="column in columns" :key="column") {{ row?.[column] }}',
+        ]
+      : [
+          '<template #body="{ data }">',
+          '  <tr v-for="(row, index) in data" :key="index">',
+          '    <td v-for="column in columns" :key="column">{{ row?.[column] }}</td>',
+          '  </tr>',
+          '</template>',
+        ]))
+  }
+  return markup
+}
+
+function generateModalSnippet(attributes, slotNames, slotValues, resolved, isPug, declarations) {
+  const manualClose = resolved.autoClose === false
+  const hasCustomFooter = slotNames.includes('footer')
+  const shownSlots = manualClose && !hasCustomFooter ? [...slotNames, 'footer'] : slotNames
+
+  const slotMarkup = shownSlots.flatMap(name => {
     const value = slotValues[name] || ''
-    const text = escapeModalTemplateText(value)
-    let content = isPug ? `| ${text}` : text
+    const text = escapeTemplateText(value)
+    let content = [isPug ? `| ${text}` : text]
     if (name === 'icon') {
       const icon = value || 'fas fa-bolt'
-      content = isPug
-        ? `i(class=${JSON.stringify(icon)})`
-        : `<i class="${escapeModalTemplateText(icon)}" />`
+      content = [isPug
+        ? `i(class=${serializeExampleValue(icon)})`
+        : `<i class="${escapeTemplateText(icon)}" />`]
     } else if (name === 'footer') {
       const label = hasCustomFooter ? value || 'Custom Close' : resolved.dismissText || 'Close'
-      const escapedLabel = escapeModalTemplateText(label)
+      const escapedLabel = escapeTemplateText(label)
       const close = manualClose ? ' @click="open = false"' : ''
       content = isPug
-        ? `ap-button(type="dismiss" buttonType="button"${close})\n          | ${escapedLabel}`
-        : `<ap-button type="dismiss" buttonType="button"${close}>${escapedLabel}</ap-button>`
+        ? [`ap-button(type="dismiss" buttonType="button"${close})`, `  | ${escapedLabel}`]
+        : [`<ap-button type="dismiss" buttonType="button"${close}>${escapedLabel}</ap-button>`]
     }
 
-    return isPug
-      ? `      template(#${name}="")\n        ${content}`
-      : `      <template #${name}>\n        ${content}\n      </template>`
+    return componentMarkup('template', isPug ? `(#${name}="")` : ` #${name}`, content, isPug)
   })
 
-  const htmlModal = slotMarkup.length
-    ? [`    <ap-modal${attributes}>`, ...slotMarkup, '    </ap-modal>']
-    : [`    <ap-modal${attributes} />`]
-  const template = isPug
-    ? [
-        '<template lang="pug">',
-        '  button(type="button" @click="open = true") Open modal',
-        '  transition(name="modal" appear)',
-        `    ap-modal${attributes}`,
-        ...slotMarkup,
-        '</template>',
-      ]
-    : [
-        '<template>',
-        '  <button type="button" @click="open = true">Open modal</button>',
-        '  <Transition name="modal" appear>',
-        ...htmlModal,
-        '  </Transition>',
-        '</template>',
-      ]
-
-  return [
-    ...template,
-    '',
-    '<script setup>',
-    "import { ref } from 'vue'",
-    '',
-    'const open = ref(false)',
-    '</script>',
-  ].join('\n')
+  const modal = componentMarkup('ap-modal', attributes, slotMarkup, isPug)
+  const transition = componentMarkup('transition', isPug ? '(name="modal" appear)' : ' name="modal" appear', modal, isPug)
+  const trigger = isPug
+    ? 'button(type="button" @click="open = true") Open modal'
+    : '<button type="button" @click="open = true">Open modal</button>'
+  return formatExample([trigger, ...transition], isPug, declarations)
 }

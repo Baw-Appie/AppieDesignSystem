@@ -1491,7 +1491,8 @@ const displayedCode = computed(() => {
     activeState.value.activeModifiers,
     activeState.value.slotValues,
     activeState.value.slotEnabled,
-    codeFormat.value
+    codeFormat.value,
+    toastDurationOverride.value,
   )
 })
 
