@@ -72,20 +72,23 @@ onMounted(() => {
   width: 100%;
   height: 100%;
   background-color: rgba(0, 0, 0, .5);
-  display: table;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
   transition: opacity .3s ease;
   z-index: 3000;
 }
 
 .modal-wrapper {
-  display: table-cell;
-  vertical-align: middle;
+  display: flex;
+  min-height: 100%;
+  padding: 1rem 0;
+  box-sizing: border-box;
 }
 
 .modal-container {
   width: 30rem;
   max-width: 90vw;
-  margin: 0px auto;
+  margin: auto;
   padding: 20px 20px;
   border-radius: 15px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, .33);
