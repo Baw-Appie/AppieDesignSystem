@@ -1234,13 +1234,13 @@ import DynamicPreview from './demo/DynamicPreview.vue'
 defineOptions({ name: 'App' })
 
 // 1. Dynamically load all generated image assets from src/assets/demo/
-const rawAssetModules = import.meta.glob('./assets/demo/*.jpg', {
+const rawAssetModules = import.meta.glob('./assets/demo/*.webp', {
   eager: true,
   import: 'default',
 })
 const assets = Object.fromEntries(
   Object.entries(rawAssetModules).map(([path, url]) => {
-    const fileName = path.split('/').pop().replace(/\.jpg$/, '')
+    const fileName = path.split('/').pop().replace(/\.webp$/, '')
     return [fileName, url]
   })
 )
