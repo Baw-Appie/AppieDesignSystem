@@ -148,6 +148,37 @@ defineOptions({ name: 'ApDatePicker' })
 
 const DEFAULT_TIME_STEP = 15
 
+const createCalendarDate = (year, month, day = 1) => {
+  const date = new Date(0)
+  date.setHours(0, 0, 0, 0)
+  // The numeric Date constructor maps years 0–99 to 1900–1999.
+  date.setFullYear(year, month, day)
+  return date
+}
+
+const parseDate = (value) => {
+  if (value == null || value === '') return null
+
+  const dateOnly = typeof value === 'string' ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(value) : null
+  if (dateOnly) {
+    const [, year, month, day] = dateOnly
+    const monthIndex = Number(month) - 1
+    const dayOfMonth = Number(day)
+    const date = createCalendarDate(Number(year), monthIndex, dayOfMonth)
+    return date.getMonth() === monthIndex && date.getDate() === dayOfMonth ? date : null
+  }
+
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? null : date
+}
+
+const calendarDay = (date) => new Date(date).setHours(0, 0, 0, 0)
+
+const parseCalendarDay = (value) => {
+  const date = parseDate(value)
+  return date === null ? null : calendarDay(date)
+}
+
 const props = defineProps({
   todayText: {
     type: String,
@@ -209,6 +240,8 @@ const selectedHour = ref(0)
 const selectedMinute = ref(0)
 const displayedHour = computed(() => props.use24HourTime ? selectedHour.value : (selectedHour.value % 12 || 12))
 const selectedPeriod = computed(() => selectedHour.value >= 12 ? 'PM' : 'AM')
+const minDay = computed(() => parseCalendarDay(props.minDate))
+const maxDay = computed(() => parseCalendarDay(props.maxDate))
 const weekdays = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
 
 const syncSelectedTime = (date) => {
@@ -221,16 +254,17 @@ const formattedDate = computed(() => {
 
   const date = selectedDate.value
   const year = date.getFullYear()
+  const yearText = year < 0 ? String(year) : String(year).padStart(4, '0')
   const month = String(date.getMonth() + 1).padStart(2, '0')
   const day = String(date.getDate()).padStart(2, '0')
 
   let dateStr = ''
   if (props.format === 'MM/DD/YYYY') {
-    dateStr = `${month}/${day}/${year}`
+    dateStr = `${month}/${day}/${yearText}`
   } else if (props.format === 'DD/MM/YYYY') {
-    dateStr = `${day}/${month}/${year}`
+    dateStr = `${day}/${month}/${yearText}`
   } else {
-    dateStr = `${year}-${month}-${day}`
+    dateStr = `${yearText}-${month}-${day}`
   }
 
   if (props.enableTimePicker) {
@@ -249,7 +283,7 @@ const formattedDate = computed(() => {
 const currentYear = computed(() => currentDate.value.getFullYear())
 const currentMonth = computed(() => currentDate.value.getMonth())
 const currentMonthName = computed(() => {
-  return new Date(currentYear.value, currentMonth.value).toLocaleString('default', { month: 'long' })
+  return createCalendarDate(currentYear.value, currentMonth.value).toLocaleString('default', { month: 'long' })
 })
 
 const isToday = (date) => {
@@ -267,21 +301,21 @@ const isSelected = (date) => {
 }
 
 const isDisabled = (date) => {
-  if (props.minDate && date < new Date(props.minDate)) return true
-  if (props.maxDate && date > new Date(props.maxDate)) return true
-  return false
+  const day = calendarDay(date)
+  return (minDay.value !== null && day < minDay.value) ||
+    (maxDay.value !== null && day > maxDay.value)
 }
 
 const calendarDays = computed(() => {
   const days = []
-  const firstDayOfMonth = new Date(currentYear.value, currentMonth.value, 1)
-  const lastDayOfMonth = new Date(currentYear.value, currentMonth.value + 1, 0)
+  const firstDayOfMonth = createCalendarDate(currentYear.value, currentMonth.value)
+  const lastDayOfMonth = createCalendarDate(currentYear.value, currentMonth.value + 1, 0)
   const firstWeekDay = firstDayOfMonth.getDay()
-  const previousMonth = new Date(currentYear.value, currentMonth.value, 0)
+  const previousMonth = createCalendarDate(currentYear.value, currentMonth.value, 0)
 
   for (let i = firstWeekDay - 1; i >= 0; i--) {
     const day = previousMonth.getDate() - i
-    const date = new Date(currentYear.value, currentMonth.value - 1, day)
+    const date = createCalendarDate(currentYear.value, currentMonth.value - 1, day)
     days.push({
       day,
       date,
@@ -293,7 +327,7 @@ const calendarDays = computed(() => {
   }
 
   for (let day = 1; day <= lastDayOfMonth.getDate(); day++) {
-    const date = new Date(currentYear.value, currentMonth.value, day)
+    const date = createCalendarDate(currentYear.value, currentMonth.value, day)
     days.push({
       day,
       date,
@@ -306,7 +340,7 @@ const calendarDays = computed(() => {
 
   const remainingDays = 42 - days.length
   for (let day = 1; day <= remainingDays; day++) {
-    const date = new Date(currentYear.value, currentMonth.value + 1, day)
+    const date = createCalendarDate(currentYear.value, currentMonth.value + 1, day)
     days.push({
       day,
       date,
@@ -349,11 +383,11 @@ const closeCalendar = () => {
 }
 
 const prevMonth = () => {
-  currentDate.value = new Date(currentYear.value, currentMonth.value - 1, 1)
+  currentDate.value = createCalendarDate(currentYear.value, currentMonth.value - 1)
 }
 
 const nextMonth = () => {
-  currentDate.value = new Date(currentYear.value, currentMonth.value + 1, 1)
+  currentDate.value = createCalendarDate(currentYear.value, currentMonth.value + 1)
 }
 
 const applyTimeToDate = () => {
@@ -428,8 +462,8 @@ const setPeriod = (period) => {
 }
 
 watch(() => props.modelValue, (value) => {
-  const date = value == null || value === '' ? null : new Date(value)
-  if (!date || Number.isNaN(date.getTime())) {
+  const date = parseDate(value)
+  if (!date) {
     selectedDate.value = null
     return
   }
