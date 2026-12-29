@@ -86,11 +86,11 @@
           <!-- Hours selector -->
           <select 
             class="ap-date-picker__time-select" 
-            :value="selectedHour"
+            :value="displayedHour"
             @change="setHour($event.target.value)"
           >
             <option v-for="hour in hourOptions" :key="hour" :value="hour">
-              {{ use24HourTime ? String(hour).padStart(2, '0') : (hour === 0 ? '12' : hour) }}
+              {{ use24HourTime ? String(hour).padStart(2, '0') : hour }}
             </option>
           </select>
           
@@ -146,6 +146,8 @@ import { projectDefault, usePrimaryTheme } from '../config.js'
 
 defineOptions({ name: 'ApDatePicker' })
 
+const DEFAULT_TIME_STEP = 15
+
 const props = defineProps({
   todayText: {
     type: String,
@@ -193,7 +195,7 @@ const props = defineProps({
   },
   timeStep: {
     type: Number,
-    default: 15  // minutes
+    default: DEFAULT_TIME_STEP
   }
 })
 
@@ -201,12 +203,18 @@ const emit = defineEmits(['update:modelValue', 'change'])
 const { adsThemeStyle } = usePrimaryTheme(props)
 const root = ref(null)
 const isOpen = ref(false)
-const currentDate = ref(props.modelValue ? new Date(props.modelValue) : new Date())
-const selectedDate = ref(props.modelValue ? new Date(props.modelValue) : null)
-const selectedHour = ref(props.modelValue ? new Date(props.modelValue).getHours() : 0)
-const selectedMinute = ref(props.modelValue ? new Date(props.modelValue).getMinutes() : 0)
-const selectedPeriod = ref(props.modelValue ? (new Date(props.modelValue).getHours() >= 12 ? 'PM' : 'AM') : 'AM')
+const currentDate = ref(new Date())
+const selectedDate = ref(null)
+const selectedHour = ref(0)
+const selectedMinute = ref(0)
+const displayedHour = computed(() => props.use24HourTime ? selectedHour.value : (selectedHour.value % 12 || 12))
+const selectedPeriod = computed(() => selectedHour.value >= 12 ? 'PM' : 'AM')
 const weekdays = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
+
+const syncSelectedTime = (date) => {
+  selectedHour.value = date.getHours()
+  selectedMinute.value = date.getMinutes()
+}
 
 const formattedDate = computed(() => {
   if (!selectedDate.value) return ''
@@ -226,14 +234,12 @@ const formattedDate = computed(() => {
   }
 
   if (props.enableTimePicker) {
-    let hours = selectedHour.value
     const minutes = String(selectedMinute.value).padStart(2, '0')
     if (props.use24HourTime) {
-      hours = String(hours).padStart(2, '0')
+      const hours = String(displayedHour.value).padStart(2, '0')
       dateStr += ` ${hours}:${minutes}`
     } else {
-      hours = hours % 12 || 12
-      dateStr += ` ${hours}:${minutes} ${selectedPeriod.value}`
+      dateStr += ` ${displayedHour.value}:${minutes} ${selectedPeriod.value}`
     }
   }
 
@@ -323,8 +329,14 @@ const hourOptions = computed(() => {
 })
 
 const minuteOptions = computed(() => {
+  const { timeStep } = props
+  const step = Number.isInteger(timeStep) && timeStep > 0 ? timeStep : DEFAULT_TIME_STEP
   const minutes = []
-  for (let i = 0; i < 60; i += props.timeStep) minutes.push(i)
+  for (let minute = 0; minute < 60; minute += step) minutes.push(minute)
+  if (!minutes.includes(selectedMinute.value)) {
+    minutes.push(selectedMinute.value)
+    minutes.sort((a, b) => a - b)
+  }
   return minutes
 })
 
@@ -347,19 +359,9 @@ const nextMonth = () => {
 const applyTimeToDate = () => {
   if (!selectedDate.value) return
   const dateWithTime = new Date(selectedDate.value)
-  let hour = selectedHour.value
-  if (!props.use24HourTime) {
-    if (selectedPeriod.value === 'PM' && hour < 12) {
-      hour += 12
-    } else if (selectedPeriod.value === 'AM' && hour === 12) {
-      hour = 0
-    }
-  }
-
-  dateWithTime.setHours(hour)
-  dateWithTime.setMinutes(selectedMinute.value)
-  dateWithTime.setSeconds(0)
+  dateWithTime.setHours(selectedHour.value, selectedMinute.value, 0)
   selectedDate.value = dateWithTime
+  syncSelectedTime(dateWithTime)
   emit('update:modelValue', dateWithTime)
   emit('change', dateWithTime)
 }
@@ -382,11 +384,7 @@ const setToday = () => {
   if (isDisabled(today)) return
   selectedDate.value = today
   currentDate.value = today
-  if (props.enableTimePicker) {
-    selectedHour.value = today.getHours()
-    selectedMinute.value = today.getMinutes()
-    selectedPeriod.value = today.getHours() >= 12 ? 'PM' : 'AM'
-  }
+  if (props.enableTimePicker) syncSelectedTime(today)
   emit('update:modelValue', selectedDate.value)
   emit('change', selectedDate.value)
   if (!props.enableTimePicker) closeCalendar()
@@ -404,30 +402,42 @@ const handleClickOutside = (event) => {
 }
 
 const setHour = (hour) => {
-  selectedHour.value = parseInt(hour)
+  const value = parseInt(hour, 10)
+  if (!Number.isInteger(value) || value < 0 || value > 23) return
+
+  selectedHour.value = !props.use24HourTime && value <= 12
+    ? value % 12 + (selectedPeriod.value === 'PM' ? 12 : 0)
+    : value
   applyTimeToDate()
 }
 
 const setMinute = (minute) => {
-  selectedMinute.value = parseInt(minute)
+  const value = parseInt(minute, 10)
+  if (!Number.isInteger(value) || value < 0 || value >= 60) return
+
+  selectedMinute.value = value
   applyTimeToDate()
 }
 
 const setPeriod = (period) => {
-  selectedPeriod.value = period
+  if (period !== 'AM' && period !== 'PM') return
+  if (!props.use24HourTime) {
+    selectedHour.value = selectedHour.value % 12 + (period === 'PM' ? 12 : 0)
+  }
   applyTimeToDate()
 }
 
-watch(() => props.modelValue, (newVal) => {
-  selectedDate.value = newVal ? new Date(newVal) : null
-  if (newVal) {
-    currentDate.value = new Date(newVal)
-    const date = new Date(newVal)
-    selectedHour.value = date.getHours()
-    selectedMinute.value = date.getMinutes()
-    selectedPeriod.value = date.getHours() >= 12 ? 'PM' : 'AM'
+watch(() => props.modelValue, (value) => {
+  const date = value == null || value === '' ? null : new Date(value)
+  if (!date || Number.isNaN(date.getTime())) {
+    selectedDate.value = null
+    return
   }
-})
+
+  selectedDate.value = date
+  currentDate.value = date
+  syncSelectedTime(date)
+}, { immediate: true })
 
 onMounted(() => {
   document.addEventListener('click', handleClickOutside)
