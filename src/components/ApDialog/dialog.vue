@@ -107,8 +107,8 @@ onMounted(() => {
   confirmButton.value?.focus()
   nextTick(() => {
     for (const form of props.forms) {
-      const value = form.inputType == 'checkbox' ? form.value || false : form.value || ''
-      formData[form.id] = value
+      const fallback = form.inputType === 'checkbox' ? false : ''
+      formData[form.id] = form.value ?? fallback
     }
   })
 })
