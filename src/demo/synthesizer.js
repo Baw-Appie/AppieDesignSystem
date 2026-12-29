@@ -287,7 +287,9 @@ export function generateCodeSnippet(entry, propValues, activeModifiers, slotValu
   }
 
   const tag = entry.kebabName
-  const attrParts = []
+  const isModal = entry.id === 'ap-modal'
+  const isPug = lang === 'pug'
+  const attrParts = isModal ? ['v-if="open"', '@close="open = false"'] : []
 
   // Add v-model if component supports it
   for (const vm of entry.vModels) {
@@ -306,14 +308,22 @@ export function generateCodeSnippet(entry, propValues, activeModifiers, slotValu
     } else if (typeof val === 'object' && val !== null) {
       attrParts.push(`:${key}="${key}Data"`)
     } else if (typeof val === 'string') {
-      attrParts.push(`${key}="${val}"`)
+      if (isModal && isPug) {
+        attrParts.push(`${key}=${JSON.stringify(val)}`)
+      } else {
+        attrParts.push(`${key}="${isModal ? escapeModalTemplateText(val) : val}"`)
+      }
     }
   }
 
   const activeSlots = entry.slots.filter(s => slotEnabled[s.name])
-  const attrString = attrParts.length ? (lang === 'pug' ? `(${attrParts.join(' ')})` : ` ${attrParts.join(' ')}`) : ''
+  const attrString = attrParts.length ? (isPug ? `(${attrParts.join(' ')})` : ` ${attrParts.join(' ')}`) : ''
 
-  if (lang === 'pug') {
+  if (isModal) {
+    return generateModalSnippet(attrString, activeSlots, slotValues, resolved, isPug)
+  }
+
+  if (isPug) {
     if (entry.id === 'ap-tabs') {
       return `ap-tabs${attrString}\n  ap-tabs-item(label="Overview" value="overview")\n    p Overview content\n  ap-tabs-item(label="Settings" value="settings")\n    p Settings content`
     }
@@ -345,4 +355,75 @@ export function generateCodeSnippet(entry, propValues, activeModifiers, slotValu
     return `  <template #${s.name}>\n    ${slotValues[s.name] || ''}\n  </template>`
   })
   return `<${tag}${attrString}>\n${htmlSlots.join('\n')}\n</${tag}>`
+}
+
+function escapeModalTemplateText(value) {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('"', '&quot;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('{', '&#123;')
+    .replace(/\r\n?|\n/g, '&#10;')
+}
+
+function generateModalSnippet(attributes, activeSlots, slotValues, resolved, isPug) {
+  const manualClose = resolved.autoClose === false
+  const slotNames = activeSlots.map(slot => slot.name)
+  const hasCustomFooter = slotNames.includes('footer')
+  if (manualClose && !hasCustomFooter) slotNames.push('footer')
+
+  const slotMarkup = slotNames.map(name => {
+    const value = slotValues[name] || ''
+    const text = escapeModalTemplateText(value)
+    let content = isPug ? `| ${text}` : text
+    if (name === 'icon') {
+      const icon = value || 'fas fa-bolt'
+      content = isPug
+        ? `i(class=${JSON.stringify(icon)})`
+        : `<i class="${escapeModalTemplateText(icon)}" />`
+    } else if (name === 'footer') {
+      const label = hasCustomFooter ? value || 'Custom Close' : resolved.dismissText || 'Close'
+      const escapedLabel = escapeModalTemplateText(label)
+      const close = manualClose ? ' @click="open = false"' : ''
+      content = isPug
+        ? `ap-button(type="dismiss" buttonType="button"${close})\n          | ${escapedLabel}`
+        : `<ap-button type="dismiss" buttonType="button"${close}>${escapedLabel}</ap-button>`
+    }
+
+    return isPug
+      ? `      template(#${name}="")\n        ${content}`
+      : `      <template #${name}>\n        ${content}\n      </template>`
+  })
+
+  const htmlModal = slotMarkup.length
+    ? [`    <ap-modal${attributes}>`, ...slotMarkup, '    </ap-modal>']
+    : [`    <ap-modal${attributes} />`]
+  const template = isPug
+    ? [
+        '<template lang="pug">',
+        '  button(type="button" @click="open = true") Open modal',
+        '  transition(name="modal" appear)',
+        `    ap-modal${attributes}`,
+        ...slotMarkup,
+        '</template>',
+      ]
+    : [
+        '<template>',
+        '  <button type="button" @click="open = true">Open modal</button>',
+        '  <Transition name="modal" appear>',
+        ...htmlModal,
+        '  </Transition>',
+        '</template>',
+      ]
+
+  return [
+    ...template,
+    '',
+    '<script setup>',
+    "import { ref } from 'vue'",
+    '',
+    'const open = ref(false)',
+    '</script>',
+  ].join('\n')
 }

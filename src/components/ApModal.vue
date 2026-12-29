@@ -1,5 +1,5 @@
 <template lang="pug">
-transition(name='modal')
+transition(name='modal' appear)
   .modal-mask(:style="adsThemeStyle")
     .modal-wrapper
       .modal-container
@@ -149,36 +149,14 @@ onMounted(() => {
   @apply text-sm text-gray-600;
 }
 
-.modal-enter,
-.modal-enter-from, /* vue3 */
-.modal-leave-active {
+.modal-enter-from,
+.modal-leave-to {
   opacity: 0;
 }
 
-.modal-enter .modal-container,
-.modal-enter-from .modal-container, /* vue3 */
-.modal-leave-active .modal-container {
-  -webkit-transform: scale(1.1);
+.modal-enter-from .modal-container,
+.modal-leave-to .modal-container {
   transform: scale(1.1);
-}
-
-.modal-enter-active,
-.modal-enter-from-active, /* vue3 */
-.modal-leave-active {
-    transition: opacity .3s ease;
-    .animation-content,
-    .animation-content {
-        transition: transform .3s ease;
-    }
-}
-.modal-enter,
-.modal-enter-from, /* vue3 */
-.modal-leave-active {
-    opacity: 0;
-    .animation-content,
-    .animation-content {
-        transform: scale(1.05);
-    }
 }
 
 @media (prefers-color-scheme: dark) {

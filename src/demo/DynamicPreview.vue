@@ -93,17 +93,62 @@
       </div>
 
       <!-- Contained transform stage scopes position:fixed inside the preview box -->
-      <div
-        v-if="modalOpen"
-        class="relative w-full h-80 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 shadow-inner"
-        style="transform: translateZ(0)"
-      >
+      <Transition name="modal-preview" mode="out-in">
+        <div
+          v-if="modalOpen"
+          class="modal-preview-stage relative w-full h-80 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 shadow-inner"
+          style="transform: translateZ(0)"
+        >
+          <component
+            :is="entry.component"
+            :key="modalRenderKey"
+            ref="compRef"
+            v-bind="resolvedProps"
+            @close="handleModalClose('inline')"
+          >
+            <template v-if="slotEnabled.icon" #icon>
+              <i :class="slotValues.icon || 'fas fa-bolt'" />
+            </template>
+            <template v-if="slotEnabled.header" #header>
+              <h3 class="text-xl font-bold">{{ slotValues.header }}</h3>
+            </template>
+            <template v-if="slotEnabled.body" #body>
+              <div class="flex items-center gap-3">
+                <img
+                  :src="sampleAvatar"
+                  alt="Avatar"
+                  class="w-11 h-11 rounded-xl object-cover shrink-0"
+                />
+                <p>{{ slotValues.body }}</p>
+              </div>
+            </template>
+            <template v-if="slotEnabled.footer" #footer>
+              <div class="flex justify-end gap-2">
+                <ap-button type="dismiss" @click="handleModalClose('custom-footer')">
+                  {{ slotValues.footer || 'Custom Close' }}
+                </ap-button>
+              </div>
+            </template>
+          </component>
+        </div>
+        <div
+          v-else
+          class="h-40 rounded-2xl border border-dashed border-gray-300 dark:border-gray-700 flex flex-col items-center justify-center gap-2 text-sm text-gray-500"
+        >
+          <span>Modal closed (@close event emitted)</span>
+          <ap-button type="default light" @click="modalOpen = true">
+            Reopen Modal
+          </ap-button>
+        </div>
+      </Transition>
+
+      <!-- Fullscreen Modal -->
+      <Transition name="modal" appear>
         <component
           :is="entry.component"
-          :key="modalRenderKey"
-          ref="compRef"
+          v-if="fullscreenModalOpen"
           v-bind="resolvedProps"
-          @close="handleModalClose('inline')"
+          @close="fullscreenModalOpen = false; emitLog('close', { mode: 'fullscreen' })"
         >
           <template v-if="slotEnabled.icon" #icon>
             <i :class="slotValues.icon || 'fas fa-bolt'" />
@@ -112,51 +157,10 @@
             <h3 class="text-xl font-bold">{{ slotValues.header }}</h3>
           </template>
           <template v-if="slotEnabled.body" #body>
-            <div class="flex items-center gap-3">
-              <img
-                :src="sampleAvatar"
-                alt="Avatar"
-                class="w-11 h-11 rounded-xl object-cover shrink-0"
-              />
-              <p>{{ slotValues.body }}</p>
-            </div>
-          </template>
-          <template v-if="slotEnabled.footer" #footer>
-            <div class="flex justify-end gap-2">
-              <ap-button type="dismiss" @click="handleModalClose('custom-footer')">
-                {{ slotValues.footer || 'Custom Close' }}
-              </ap-button>
-            </div>
+            <p>{{ slotValues.body }}</p>
           </template>
         </component>
-      </div>
-      <div
-        v-else
-        class="h-40 rounded-2xl border border-dashed border-gray-300 dark:border-gray-700 flex flex-col items-center justify-center gap-2 text-sm text-gray-500"
-      >
-        <span>Modal closed (@close event emitted)</span>
-        <ap-button type="default light" @click="modalOpen = true">
-          Reopen Modal
-        </ap-button>
-      </div>
-
-      <!-- Fullscreen Modal -->
-      <component
-        :is="entry.component"
-        v-if="fullscreenModalOpen"
-        v-bind="resolvedProps"
-        @close="fullscreenModalOpen = false; emitLog('close', { mode: 'fullscreen' })"
-      >
-        <template v-if="slotEnabled.icon" #icon>
-          <i :class="slotValues.icon || 'fas fa-bolt'" />
-        </template>
-        <template v-if="slotEnabled.header" #header>
-          <h3 class="text-xl font-bold">{{ slotValues.header }}</h3>
-        </template>
-        <template v-if="slotEnabled.body" #body>
-          <p>{{ slotValues.body }}</p>
-        </template>
-      </component>
+      </Transition>
     </div>
 
     <!-- 4. Parent Container with Provide/Inject Children (ApTabs) -->
@@ -584,3 +588,13 @@ defineExpose({
   callExposedMethod,
 })
 </script>
+
+<style scoped>
+.modal-preview-stage.modal-preview-leave-active {
+  transition: opacity .3s ease;
+}
+
+.modal-preview-stage.modal-preview-leave-to {
+  opacity: 0;
+}
+</style>
